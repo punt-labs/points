@@ -1,0 +1,2450 @@
+results:
+    - mission: m-2026-10-18-023
+      round: 1
+      created_at: "2026-10-18T19:05:04Z"
+      author: gstack-architect
+      verdict: pass
+      confidence: 0.98
+      files_changed: []
+      evidence:
+        - name: Validated actual child session ses_eaf9fb524ffe8xDuIFkhDlrzqj, mission 023, round 1, and gstack-architect envelope
+          status: pass
+        - name: F1 destination ownership, cleanup obligations, retained results, and link/rename tombstones specified
+          status: pass
+        - name: F2 finite paired CrashState and both-map PowerLoss relation specified
+          status: pass
+        - name: F3 exhaustive event table and total mutually exclusive route producer predicates specified
+          status: pass
+        - name: All accepted mission-022 contract, security, schemas, TTF, and bounded nodes retained without operator decisions
+          status: pass
+      prose: |
+        --- ethos-result ---
+        mission: m-2026-10-18-023
+        round: 1
+        author: gstack-architect
+        --- end-ethos-result ---
+
+        # Recommended design
+
+        Retain the ratified Slice 1 design: an explicit-file OpenCode V2 configuration writer with **ordered durable backup publication and one configuration commit point**:
+
+        **validate → observe → normalize → stage → publish and sync required backup → commit config → confirm durability → clean up → report**
+
+        This is the complete superseding correction artifact for mission 022. It corrects exactly:
+
+        - **F1:** destination ownership, active cleanup obligations, retained result names, and link/rename tombstones.
+        - **F2:** a finite, executable `CrashState` relation pairing namespace and file images, and a `PowerLoss` transition updating both.
+        - **F3:** exhaustive route producer classification, deterministic selection nullability, and totality/exclusivity tests and proofs.
+
+        All other accepted product, security, schema, formal, test, provenance, and bounded-delivery requirements remain in force and are restated below. There are no new operator decisions.
+
+        ```yaml
+        ticket: points-yy5.1.4
+        parent: points-yy5.1
+        result_type: complete_superseding_correction_design
+        corrects: [F1, F2, F3]
+        files_changed: []
+        git_mutations: []
+        ethos_mutations: []
+        pr_mutations: []
+        implementation_authorized: false
+        open_operator_decisions: []
+        independent_evaluation: pending
+        ```
+
+        ## 1. Authority, provenance, and repository reconciliation
+
+        ### 1.1 Current mission and consumed evidence
+
+        The governing contract is:
+
+        `.punt-labs/ethos/missions/m-2026-10-18-023/contract.yaml`
+
+        It allocates mission 023, round 1, worker `gstack-architect`, evaluator `gstack-reviewer`, and one correction round.
+
+        I read:
+
+        - The authoritative `docs/spec/points.target.spec.tex` first.
+        - The full persisted mission-022 result:
+          `.punt-labs/ethos/missions/m-2026-10-18-022/results.yaml`.
+        - The validated evaluator artifact:
+          `.tmp/mission022-review.md`.
+        - The mission-022 correction event:
+          `.punt-labs/ethos/missions/m-2026-10-18-022/log-no-session-1792349846010313039-1792349846010313039.jsonl`.
+        - Its supplied projection, `.tmp/correction-022.yaml`.
+        - Mission 022’s contract and the current sanitized Bead projection.
+        - `DESIGN.md`, ADRs 0001–0007, `docs/TESTPLAN.md`, `docs/WORKFLOW.md`, and `.opencode/skills/incremental-delivery/SKILL.md`.
+        - Current implementation and relevant existing patterns in `cmd/points/main.go`, `internal/doc.go`, `.bin/check-live-models.sh`, and `Makefile`.
+
+        Mission 022’s saved result records its validated worker child session as:
+
+        ```text
+        ses_eafa965d4ffewgAM587yQECtqE
+        ```
+
+        The correction event establishes:
+
+        > The leader closed mission 022 as failed after the first reflection wrapper was rejected for unsupported fields; terminal-state enforcement then prevented reflection persistence. The validated evaluator artifact remains at `.tmp/mission022-review.md`, extracted from session `ses_eafa2f091ffeh56lAHfjwwfcsr`, and its F1–F3 findings are authoritative inputs to the successor mission.
+
+        Therefore:
+
+        - Mission 022’s terminal state is **failed**.
+        - Its Ethos reflection list is empty.
+        - The validated evaluator artifact is evidence of the evaluation; it is **not** a durably persisted Ethos reflection.
+        - Mission 022’s worker `pass` label does not establish independent acceptance.
+        - The current leader must persist this result, then persist the evaluator-authored reflection **before** terminal close.
+
+        The current mission’s child session identifier was not supplied to this worker. The leader must validate the **actual mission-023 dispatch session** against this exact leading envelope; no historical child session may substitute.
+
+        ### 1.2 Retained historical provenance
+
+        Mission 022 retained the following predecessor provenance, which remains part of this handoff:
+
+        ```text
+        mission-019 worker child session:
+          ses_eafb28b13ffeKvyJWRWYtrDD3H
+
+        historical extractor invocation:
+          .bin/extract-subagent-result.sh ses_eafb28b13ffeKvyJWRWYtrDD3H m-2026-10-18-019 1 gstack-architect .tmp/mission019-design.md
+        ```
+
+        Its recorded outcome was successful extraction, with wrong-mission and wrong-round controls rejected. Mission 022’s contract supplies that evidence; the literal invocation was also retained in:
+
+        `.punt-labs/ethos/missions/m-2026-10-18-021/contract.yaml:31`
+
+        That abandoned contract is historical command evidence only, not a current identity or envelope authority.
+
+        The predecessor material consumed by mission 022 was:
+
+        - `.punt-labs/ethos/missions/m-2026-10-18-019/results.yaml`
+        - `.punt-labs/ethos/missions/m-2026-10-18-019/reflections.yaml`
+        - `.tmp/mission019-design.md`
+        - `.tmp/mission018-correct.md`
+        - `.punt-labs/ethos/missions/m-2026-10-18-018/contract.yaml`
+
+        These historical consumption and extraction claims are carried from the full persisted mission-022 result; they are not represented as commands rerun during this mission.
+
+        The current extractor requires matching exported session ID and agent, latest completed assistant text selected by timestamp, and exactly one matching leading envelope and trailer. Historical extraction does not imply that older unenveloped text would pass the current extractor unchanged.
+
+        ### 1.3 Current sanitized Bead projection
+
+        The supplied projection was read and is reproduced so substantive scope does not depend on a temporary file surviving:
+
+        ```json
+        {
+          "id": "points-yy5.1.4",
+          "title": "Slice 1 formal predecessor — observed state, live verify, and OpenCode V2 rendering",
+          "status": "in_progress",
+          "priority": 0,
+          "description": "Correct and reverify the authoritative Z design before Slice 1 implementation. Separate raw observed config from invariant-bearing valid state so verification failure is reachable; model local and live verify findings; update OpenCode V2 provider/default/model registration rendering; separate registration from picker view; define exact two-model static fixture membership/refusals; preserve agents and unrelated config; encode explicit --config/--base-url and literal credential reference ownership.",
+          "design": "Formal predecessor consumes ratified product contract from m-2026-10-18-009 and Bead points-yy5.1. Use gstack-architect for design, gstack-reviewer evaluator, then gstack-implementer for accepted spec/doc edits. No Go implementation until this child closes.",
+          "acceptance_criteria": "Architect/reviewer design accepted; docs/spec/points.target.spec.tex updated before product code; fuzz type-check and ProB invariant/deadlock/reachability checks pass with non-vacuous witnesses for VerifyFail/refusals; TTF partitions and docs/TESTPLAN.md cover local+live findings, two-model A->B switch, malformed/unsupported/incoherent observations, preservation/no-op failures, and installed-binary/real-harness evidence; DESIGN/affected ADRs reflect explicit-file/source endpoint, current OpenCode V2 representation, registration-vs-picker, agent ownership, and live-verification scope.",
+          "parent": "points-yy5.1"
+        }
+        ```
+
+        Ratified decisions remain:
+
+        | Concern | Fixed ruling |
+        |---|---|
+        | Endpoint | Explicit `--config`; explicit deployment-root `--base-url` for route |
+        | HTTP | HTTPS and loopback HTTP normally allowed; other HTTP requires invocation-scoped `--allow-insecure-http`; points never follows redirects |
+        | Correctable routing conflicts | Back up original, correct owned routing overlays, emit stable warning |
+        | Format and parent | Strict JSON; existing safe parent; no JSONC conversion or implicit parent creation |
+        | Failure boundary | No pre-commit config publication; truthful committed outcomes afterward; no automatic rollback |
+
+        ### 1.4 Reconciliation with current code
+
+        The repository remains a scaffold:
+
+        - `cmd/points/main.go:52–54` returns unimplemented for route/status/verify.
+        - `internal/doc.go` gives architecture boundaries, not an existing transaction implementation.
+        - `Makefile`’s `spec` target runs fuzz, not ProB.
+
+        Retain existing patterns:
+
+        - Pure route calculation separated from adapters.
+        - OpenCode V2 `providers`/`settings` with the Responses package.
+        - Safe projection of non-secret effective configuration facts.
+        - Authenticated `/v1/models` lookup.
+
+        `.bin/check-live-models.sh` demonstrates these native patterns. Its development-agent policy, credential-format restrictions, timeout, and shell implementation do not become product policy.
+
+        The predecessor’s external OpenCode schema/runtime inspection remains historical evidence. This mission did not rerun that inspection.
+
+        ## 2. Reasoning and rejected alternatives
+
+        ### Reasoning
+
+        A route command must establish the requested endpoint, credential reference, transport, registration, and default. Preserving route-affecting overrides can silently defeat that guarantee.
+
+        Recoverability requires an exact backup without taking ownership of unrelated configuration. Backup and config are separate directory entries; ordinary filesystem primitives cannot atomically publish both as a pair. Therefore the contract remains:
+
+        > A conflicting correction makes its exact backup durable before atomically publishing the replacement config.
+
+        Publication, directory-sync acknowledgement, cleanup, and reporting are distinct facts.
+
+        The three corrections make those facts executable:
+
+        - **F1:** ownership evidence is not cleanup permission. Linking a backup creates destination ownership and a pre-commit cleanup obligation; committing deliberately converts final names into retained results.
+        - **F2:** a crash restores namespace and images together. A namespace-only transition cannot prove byte/mode completeness.
+        - **F3:** outcome production follows typed events and commit history, not an ambiguous interpretation of error text, error code alone, or whether temporary files happened to remain.
+
+        ### Rejected alternatives
+
+        Continue to reject:
+
+        - Refusing safely correctable routing conflicts.
+        - Overwriting conflicts without backup.
+        - Replacing entire provider/model objects instead of owned leaves.
+        - Renaming the original away before replacement.
+        - Streaming into final config or backup.
+        - Reusing, rotating, truncating, replacing, or silently deleting an existing backup.
+        - Claiming atomicity across config and backup.
+        - Automatic post-commit restoration.
+        - Persisting HTTP consent or following redirects.
+        - JSONC conversion or implicit directory creation.
+        - A journal, ownership sidecar, selection cache, recovery daemon, or general transaction platform.
+        - Verification over invariant-bearing state only.
+        - Accepting every model of a served provider.
+        - Rewriting user/maintenance-agent model pins.
+        - Treating catalog membership or answer text as generation-identity proof.
+        - Horizontal module completion before the public CLI runs.
+
+        Specifically reject these F1–F3 shortcuts:
+
+        - Treating `owned(path)` alone as authority to unlink a retained result.
+        - Forgetting rename-source deletion obligations because the source is visibly absent.
+        - Choosing crash images independently of the restored identities.
+        - Constraining crash namespaces to exclude inconvenient partial-stage states.
+        - Classifying every mutation-free failure as refusal.
+        - Inferring outcome solely from the sorted first finding.
+        - Adding a new public field merely to resolve an internal producer ambiguity.
+
+        ## 3. Retained product contract
+
+        ### 3.1 Commands and exact fixture
+
+        ```text
+        points route --harness opencode --source bifrost --model MODEL \
+          --config PATH --base-url URL [--allow-insecure-http] [--json]
+
+        points status --harness opencode --config PATH [--json]
+
+        points verify --harness opencode --config PATH \
+          [--allow-insecure-http] [--json]
+        ```
+
+        Selectable model tokens are exactly:
+
+        ```text
+        bedrock/gpt-5.6-sol
+        openai/gpt-6-astra
+        ```
+
+        No alias, prefix match, case folding, substitution, or third model is accepted. A same-provider unsupported model is refused.
+
+        Missing, unknown, duplicate, or conflicting scalar flags and unsupported harness/source combinations are usage errors.
+
+        - Route is offline: no credential resolution or catalog request.
+        - Status reads the explicit file only: no credential resolution or network.
+        - Verify reads that file, checks local coherence, then makes at most one authenticated catalog attempt.
+        - Verify has no alternate endpoint override.
+
+        Other harnesses, discovery, caches, picker filtering, environment backends, `list`, and `unroute` remain outside Slice 1.
+
+        ### 3.2 Endpoint and invocation authorization
+
+        For canonical deployment root `R`:
+
+        ```text
+        OpenCode base URL: R/openai/v1
+        Catalog URL:       R/v1/models
+        Responses URL:     R/openai/v1/responses
+        ```
+
+        Remove one optional trailing slash. Reject supplied `/openai/v1` and `/v1/models` endpoint forms rather than stripping them.
+
+        Require absolute HTTP(S), a nonempty hostname, and a valid optional port. Reject userinfo, query, fragment, controls, backslashes, dot segments, encoded separators, and encoded dot-segment ambiguity before normalization can conceal them. Never echo rejected raw URLs.
+
+        Verify derives the root only from a valid observed managed base URL ending in `/openai/v1`.
+
+        | Transport | Route | Verify |
+        |---|---|---|
+        | HTTPS | Allowed | Normal certificate/hostname verification |
+        | Literal loopback HTTP | Allowed | Allowed |
+        | Exact `localhost` HTTP | Allowed | Connect only to loopback |
+        | Other HTTP without consent | Refuse before writes | Fail without request |
+        | Other HTTP with consent | Allow with warning | Allow with warning |
+
+        Loopback includes parsed `127.0.0.0/8`, `::1`, correctly parsed mapped loopback, and case-normalized `localhost` with at most one final DNS root dot. Arbitrary DNS names do not acquire the exemption through current DNS resolution.
+
+        Consent lasts one invocation. It does not disable TLS checks or change OpenCode’s redirect behavior.
+
+        ### 3.3 Live verification
+
+        After local coherence and HTTP authorization:
+
+        1. Resolve `BIFROST_VK` in memory.
+        2. Reject missing/empty or invalid HTTP-header values.
+        3. Attempt exactly once:
+
+           ```text
+           GET R/v1/models
+           Authorization: Bearer <BIFROST_VK>
+           ```
+
+        4. Require a successful bounded response whose root is an object and whose `data` is an array of objects with string `id` fields.
+        5. Test exact selected-token membership.
+
+        Client restrictions:
+
+        - No redirects, including same-origin.
+        - No retries.
+        - Ten-second total deadline including DNS and body consumption.
+        - Four-MiB maximum decoded body.
+        - No environment-derived proxy.
+        - Fresh bounded client/transport configuration without implicit retry.
+        - No credentials, authorization headers, raw response bodies, or raw URL-bearing HTTP errors in diagnostics.
+
+        An empty valid catalog means model absent. HTTP 401/403 means authentication failure. Redirects and other non-success statuses remain distinct.
+
+        Full verify requires local pass and live exact-model membership. This proves authenticated advertised availability at probe time, not execution identity.
+
+        ## 4. Rendering, normalization, and preservation
+
+        ### 4.1 Canonical selected route
+
+        For exact token `M` and root `R`, merge:
+
+        ```json
+        {
+          "model": "bifrost/M",
+          "providers": {
+            "bifrost": {
+              "package": "@opencode/ai/providers/openai-compatible/responses",
+              "env": ["BIFROST_VK"],
+              "settings": {
+                "baseURL": "R/openai/v1",
+                "apiKey": "{env:BIFROST_VK}"
+              },
+              "models": {
+                "M": {
+                  "modelID": "M",
+                  "disabled": false,
+                  "capabilities": {
+                    "tools": true
+                  }
+                }
+              }
+            }
+          }
+        }
+        ```
+
+        `M` and `R` are substitutions.
+
+        Register the selected model without pruning other registrations. Do not invent costs, context limits, variants, or picker filters. Do not write legacy singular `provider`, `options`, `agent`, or `small_model`; do not silently migrate unrelated legacy fields.
+
+        ### 4.2 One pure normalizer
+
+        Return:
+
+        ```text
+        newDocument
+        changedPaths
+        conflictPaths
+        ```
+
+        Paths are unique RFC 6901 pointers sorted by UTF-8 byte order. For example:
+
+        ```text
+        /providers/bifrost/models/bedrock~1gpt-5.6-sol/modelID
+        ```
+
+        Route planning and local verification share the ownership/coherence predicates.
+
+        Within `providers.bifrost`:
+
+        1. Set package, env, base URL, and credential reference.
+        2. Remove provider `canonical`.
+        3. Remove model-level package/base-URL/API-key overrides.
+        4. Remove corresponding endpoint/auth overrides from declared variants.
+        5. Remove route/auth-control headers at provider, model, and variant scopes, including nested settings header maps:
+           - Case-insensitive `authorization`, `proxy-authorization`, `host`, `api-key`, `x-api-key`, `openai-organization`, `openai-project`, `x-provider-api-keys`.
+           - Case-insensitive prefixes `x-bf-` and `x-bifrost-`.
+        6. Remove request-body model overrides:
+           - `body.model`
+           - `settings.body.model`
+           - `settings.extraBody.model`
+        7. Remove `settings.provider`.
+        8. Set selected registration `modelID=M`, `disabled=false`, `capabilities.tools=true`.
+        9. Set root default `bifrost/M`.
+
+        Apply routing-overlay removal to every existing Bifrost model declaration and its declared variants. Preserve unselected declarations’ own identity, disabled state, capabilities, and unrelated metadata.
+
+        Absent containers may be created. Wrong-type relevant existing containers produce `E_CONFIG_SHAPE`; do not discard them. This covers traversed maps, declarations, settings/header/body containers, selected capabilities, and variant arrays/objects. Do not cosmetically prune empty containers.
+
+        ### 4.3 Conflict and backup trigger
+
+        A conflict is an existing owned routing/registration value replaced or removed by normalization, excluding root-default assignment.
+
+        ```text
+        backupRequired ⇔ conflictPaths ≠ ∅
+        ```
+
+        No backup for absent config, missing-field additions, identical values, missing selected registration, or root-default-only A→B.
+
+        Replacing endpoint, credential reference, package/env, selected registration identity/disabled/tools values, or removing routing overlays requires backup.
+
+        The complete candidate must pass selected-route local coherence before staging.
+
+        ### 4.4 Preservation frame
+
+        Never mutate:
+
+        - `agents`, including maintenance-agent pins.
+        - Separate agent files.
+        - Sessions, model/variant selections, history, or approvals.
+        - Other providers.
+        - Unrelated root configuration, MCP, permissions, commands, skills, LSP, formatter, or CLI preferences.
+        - Unselected model metadata outside the enumerated routing-overlay leaves.
+
+        Preserve unrelated JSON semantically and numbers exactly; do not round-trip arbitrary numbers through `float64`.
+
+        A commit may reformat. A no-op preserves bytes, inode, mtime, and artifact count.
+
+        Status/verify certify only the explicit file’s selected route, not layered effective configuration, plugins, existing sessions, or every user-authored model declaration.
+
+        ## 5. Complete public schemas
+
+        ### 5.1 Shared rules and types
+
+        These are closed algebraic record schemas:
+
+        - Every displayed field is required.
+        - Null is permitted only where listed.
+        - Discriminators select exactly one variant.
+        - No undocumented fields.
+        - Arrays are never null.
+        - `schema_version` is integer `1`.
+        - Paths/pointers are ordinary strings serialized once.
+        - Human rendering JSON-quotes every externally derived printed string.
+
+        ```text
+        FixtureModel =
+          "bedrock/gpt-5.6-sol" | "openai/gpt-6-astra"
+
+        Phase = "input" | "local" | "live" | "write" | "report"
+
+        Transport = "https" | "loopback_http" | "insecure_http"
+
+        Context = {
+          harness: "opencode" | null,
+          source: "bifrost" | null,
+          config_path: AbsolutePath | null,
+          model: FixtureModel | null
+        }
+
+        Selection = {
+          source: "bifrost",
+          model: FixtureModel,
+          default_model: "bifrost/" + model,
+          deployment_root: ValidCanonicalRootURL,
+          base_url: deployment_root + "/openai/v1",
+          transport: Transport
+        }
+
+        PartialSelection = {
+          source: "bifrost",
+          model: FixtureModel | null,
+          default_model: CanonicalQualifiedFixtureModel | null,
+          deployment_root: ValidCanonicalRootURL | null,
+          base_url: ValidManagedBaseURL | null,
+          transport: Transport | null
+        }
+        ```
+
+        Context rules:
+
+        - Unsupported/unvalidated harness, source, and model tokens are null, not echoed.
+        - `config_path` is null until an explicit path can be represented lexically as absolute; non-null does not imply filesystem safety.
+        - Route context describes validated request facts.
+        - Read-command context describes safely established observation facts.
+        - No resolved credential or rejected raw URL appears.
+        - Partial model/default fields are both null or both non-null.
+        - Partial root/base/transport fields are all null or all valid/non-null.
+
+        Route `selection` is governed exactly by §6: it becomes non-null only at successful completion of the route input gate and is never subsequently erased.
+
+        ### 5.2 Findings and stable codes
+
+        ```text
+        Finding = Context & {
+          code: ErrorCode,
+          phase: Phase,
+          field: JSONPointer | null,
+          message: SafeDiagnostic
+        }
+        ```
+
+        Messages are explanatory, not machine semantics. They contain no old/new config values, credentials, full config, response bodies, or raw URL-bearing HTTP errors.
+
+        | Codes | Permitted phase |
+        |---|---|
+        | `E_USAGE`, `E_UNSUPPORTED_HARNESS`, `E_UNSUPPORTED_SOURCE` | input |
+        | `E_MODEL_NOT_IN_FIXTURE`, `E_BASE_URL_INVALID` | route input; observation local |
+        | `E_INSECURE_HTTP` | route input; verify live |
+        | `E_CONFIG_NOT_FOUND`, `E_CONFIG_UNREADABLE`, `E_CONFIG_FORMAT`, `E_CONFIG_SHAPE` | local |
+        | `E_ROUTE_NOT_CONFIGURED`, `E_TRANSPORT_MISMATCH`, `E_CREDENTIAL_REFERENCE_MISMATCH`, `E_MODEL_NOT_REGISTERED`, `E_ROUTE_OVERRIDE_CONFLICT` | local |
+        | `E_PARENT_MISSING`, `E_PATH_UNSAFE`, `E_WRITE_BUSY` | local |
+        | `E_BACKUP_EXISTS` | early collision local; publication collision write |
+        | `E_BACKUP_WRITE`, `E_CONFIG_CHANGED`, `E_CONFIG_WRITE`, `E_CLEANUP`, `E_DURABILITY` | write |
+        | `E_CREDENTIAL_MISSING`, `E_CREDENTIAL_INVALID`, `E_LIVE_REDIRECT`, `E_LIVE_TIMEOUT`, `E_LIVE_AUTH`, `E_LIVE_UNREACHABLE`, `E_LIVE_HTTP`, `E_LIVE_CATALOG`, `E_LIVE_MODEL_ABSENT` | live |
+        | `E_CANCELLED` | local, live, or write, according to the observing boundary |
+        | `E_REPORT` | report |
+
+        `field` is non-null only for a document-field finding. Missing registration identifies the expected registry pointer. CLI/filesystem/network findings normally use null.
+
+        Sort findings by phase order above, then code, then field with null before strings. Deduplicate identical records. Independent safe checks may accumulate findings; dependent checks are suppressed after missing/invalid prerequisites.
+
+        `E_ROUTE_OVERRIDE_CONFLICT` is an observation finding, not permission to refuse safely correctable route input.
+
+        ### 5.3 Warnings
+
+        ```text
+        Warning = OverwriteWarning | InsecureHTTPWarning
+
+        OverwriteWarning = Context & {
+          code: "W_ROUTE_OVERWRITE",
+          phase: "write",
+          message: "replaced Bifrost routing overrides",
+          backup_path: AbsolutePath,
+          conflict_paths: NonemptySortedUniqueJSONPointerArray
+        }
+
+        InsecureHTTPWarning = Context & {
+          code: "W_INSECURE_HTTP",
+          phase: "input" | "live",
+          message: "non-loopback HTTP explicitly authorized for this invocation",
+          purpose: "route_authorization" | "catalog_verification",
+          deployment_root: ValidCanonicalHTTPRootURL
+        }
+        ```
+
+        Constraints:
+
+        - Exactly one overwrite warning iff config committed and conflicts were nonempty.
+        - Backup path is exactly `<config_path>.points.bak`.
+        - The warning survives committed failures and never appears on pre-commit abort.
+        - Insecure warning occurs at most once when the invocation passes the relevant authorization gate.
+        - Route uses phase `input`, purpose `route_authorization`.
+        - Verify uses phase `live`, purpose `catalog_verification`.
+        - Status emits neither.
+        - Later failure does not erase an applicable authorization warning.
+        - Sort by phase and code.
+
+        Human templates:
+
+        ```text
+        warning[W_ROUTE_OVERWRITE]: replaced Bifrost routing overrides; backup=<JSON-string>; paths=<JSON-array>
+
+        warning[W_INSECURE_HTTP]: non-loopback HTTP explicitly authorized for this invocation; purpose=<purpose>; root=<JSON-string>
+        ```
+
+        ### 5.4 Residual artifacts
+
+        A deliberately retained committed backup is a result, not residue.
+
+        ```text
+        ArtifactKind = "config_stage" | "backup_stage" | "backup"
+        CrashPresence = "owned_present" | "owned_absent" | "uncertain"
+
+        ResidualBase = {
+          path: AbsolutePath,
+          kind: ArtifactKind,
+          crash_presence: CrashPresence
+        }
+
+        RetainedResidual = ResidualBase & {
+          state: "retained",
+          visible_presence: "present",
+          visible_identity: "owned",
+          reason: "unlink_failed"
+        }
+
+        UnconfirmedDeletionResidual = ResidualBase & {
+          state: "deletion_unconfirmed",
+          visible_presence: "absent",
+          visible_identity: "none",
+          reason: "directory_sync_failed",
+          crash_presence: "uncertain"
+        }
+
+        ReplacedResidual = ResidualBase & {
+          state: "replaced",
+          visible_presence: "present",
+          visible_identity: "different",
+          reason: "identity_changed"
+        }
+
+        UninspectedResidual = ResidualBase & {
+          state: "uninspected",
+          visible_presence: "unknown",
+          visible_identity: "unknown",
+          reason: "inspection_failed",
+          crash_presence: "uncertain"
+        }
+
+        Residual =
+          RetainedResidual | UnconfirmedDeletionResidual
+          | ReplacedResidual | UninspectedResidual
+        ```
+
+        Crash presence concerns the invocation-owned identity at that path:
+
+        - `owned_present`: every permitted crash restoration retains it there.
+        - `owned_absent`: every permitted restoration omits it there.
+        - `uncertain`: neither claim has been established.
+
+        Never remove a replacement based on pathname resemblance.
+
+        Residuals are unique per path, sorted by path then kind. Every residual implies `E_CLEANUP`; one finding may cover multiple residuals. Success has no residue.
+
+        A detected replacement remains reportable even if later directory sync proves the owned identity absent. Proving absence resolves a deletion obligation; it does not erase an already observed cleanup anomaly.
+
+        ### 5.5 Route result union
+
+        ```text
+        RouteBase = Context & {
+          schema_version: 1,
+          command: "route",
+          scope: "explicit_file",
+          selection: Selection | null,
+          backup_path: AbsolutePath | null,
+          warnings: Warning[],
+          findings: Finding[],
+          residual_artifacts: Residual[]
+        }
+
+        RouteResult =
+          RouteUnchanged | RouteCommitted | RouteRefused
+          | RouteFailedBeforeCommit | RouteFailedAfterCommit
+        ```
+
+        Every variant has every base field and these three discriminants:
+
+        | Variant | Required discriminants and constraints |
+        |---|---|
+        | `RouteUnchanged` | `outcome:"unchanged"`, `committed:false`, `durability:"not_applicable"`; selection non-null; backup null; findings/residuals empty |
+        | `RouteCommitted` | `outcome:"committed"`, `committed:true`, `durability:"confirmed"`; selection non-null; findings/residuals empty |
+        | `RouteRefused` | `outcome:"refused"`, `committed:false`, `durability:"not_applicable"`; findings nonempty; backup null; residuals empty; no namespace mutation |
+        | `RouteFailedBeforeCommit` | `outcome:"failed"`, `committed:false`, `durability:"not_applicable"`; findings nonempty; selection per §6; owned backup/residue may remain |
+        | `RouteFailedAfterCommit` | `outcome:"failed"`, `committed:true`, `durability:"confirmed"|"uncertain"`; selection non-null; findings nonempty |
+
+        These are shape constraints. The **exclusive producer predicates in §6** are also normative; satisfying a loose shape does not authorize a different outcome.
+
+        Selection describes the validated request, not installation success.
+
+        `backup_path` is non-null only for this invocation’s published backup whose owned identity remains published or whose final presence is uncertain. It is null for:
+
+        - No backup required.
+        - Another actor’s early/late collision entry.
+        - Fully confirmed cleanup.
+        - A replacement with durably established absence of the owned backup.
+
+        A committed conflicting correction always retains its backup path and overwrite warning. Post-commit cleanup never deletes that backup.
+
+        Durability describes config publication only, not cleanup.
+
+        ### 5.6 Local observation union
+
+        ```text
+        LocalNotRun = {
+          outcome: "not_run",
+          reason: "invalid_input" | "cancelled_before_observation",
+          state: null,
+          selection: null
+        }
+
+        LocalReadFailure = {
+          outcome: "fail",
+          reason: null,
+          state: "absent" | "unreadable" | "malformed",
+          selection: null
+        }
+
+        LocalUnmanaged = {
+          outcome: "not_applicable",
+          reason: "route_unmanaged",
+          state: "unmanaged",
+          selection: null
+        }
+
+        LocalIncoherent = {
+          outcome: "fail",
+          reason: null,
+          state: "incoherent",
+          selection: PartialSelection | null
+        }
+
+        LocalCoherent = {
+          outcome: "pass",
+          reason: null,
+          state: "coherent",
+          selection: Selection
+        }
+
+        LocalResult =
+          LocalNotRun | LocalReadFailure | LocalUnmanaged
+          | LocalIncoherent | LocalCoherent
+        ```
+
+        Classification:
+
+        - Missing read target: absent, `E_CONFIG_NOT_FOUND`.
+        - Unsafe/unavailable path, lock/read failure: unreadable, corresponding finding.
+        - Unsupported encoding, malformed JSON, non-object root: malformed, `E_CONFIG_FORMAT`.
+        - Supported document with missing default or a string default not selecting Bifrost: unmanaged.
+        - Invalid default type or selected Bifrost route with invalid relevant fields: incoherent.
+        - Exact selected route satisfying all local predicates: coherent.
+
+        Unmanaged does not inspect/certify arbitrary providers. A Bifrost-qualified unsupported token is incoherent with `E_MODEL_NOT_IN_FIXTURE`; do not echo its arbitrary value.
+
+        Local coherence does not require HTTP consent. Credential-delivery authorization is separate.
+
+        ### 5.7 Status union
+
+        ```text
+        StatusBase = Context & {
+          schema_version: 1,
+          command: "status",
+          scope: "explicit_file",
+          local: LocalResult,
+          warnings: [],
+          findings: Finding[],
+          residual_artifacts: []
+        }
+
+        StatusResult =
+          {StatusBase, outcome:"observed"}
+          | {StatusBase, outcome:"refused"}
+          | {StatusBase, outcome:"failed"}
+        ```
+
+        - Observed: local unmanaged/coherent, findings empty.
+        - Refused: invalid invocation, local not-run/invalid-input, findings nonempty.
+        - Failed: read/incoherence/cancellation/report failure, findings nonempty.
+        - Reporting failure retains computed observation.
+        - No live, committed, durability, or backup fields.
+
+        Unmanaged status succeeds without claiming coherence.
+
+        ### 5.8 Live union
+
+        ```text
+        LiveNotRun = {
+          outcome: "not_run",
+          reason:
+            "invalid_input" | "observation_failed" | "route_unmanaged"
+            | "local_failed" | "transport_not_authorized"
+            | "credential_missing" | "credential_invalid"
+            | "cancelled_before_request",
+          request_attempted: false,
+          catalog_url: ValidCatalogURL | null,
+          http_status: null,
+          model_present: null
+        }
+
+        LivePassed = {
+          outcome: "pass",
+          reason: null,
+          request_attempted: true,
+          catalog_url: ValidCatalogURL,
+          http_status: IntegerFrom200Through299,
+          model_present: true
+        }
+
+        LiveFailed = {
+          outcome: "fail",
+          reason:
+            "timeout" | "cancelled" | "unreachable" | "redirect"
+            | "authentication" | "http" | "invalid_catalog" | "model_absent",
+          request_attempted: true,
+          catalog_url: ValidCatalogURL,
+          http_status: IntegerFrom100Through599 | null,
+          model_present: false | null
+        }
+
+        LiveResult = LiveNotRun | LivePassed | LiveFailed
+        ```
+
+        Rules:
+
+        - Attempted means handed once to the bounded client, not proof a server received it.
+        - Catalog URL is null for input/observation/unmanaged/local failures.
+        - It is non-null for transport/credential failures after local pass.
+        - At cancellation, it is non-null only if local coherence and URL derivation completed.
+        - `model_present:false` only for model absence.
+        - Redirect: 3xx; authentication: 401/403; other HTTP: another non-2xx.
+        - Invalid catalog/model absence require received 2xx.
+        - Timeout/cancellation may retain received status; unreachable has null.
+        - Never return response body or advertised model list.
+
+        First failed gate determines not-run reason:
+
+        ```text
+        input → observation → managed-route classification → local coherence
+        → HTTP authorization → credential validation → request
+        ```
+
+        Cancellation terminates at its boundary. Preserve earlier findings; suppress later gates. Local failure never resolves credentials or attempts a request.
+
+        | Reason | Finding |
+        |---|---|
+        | Invalid input | Corresponding usage finding |
+        | Observation failed | Read/path/format finding |
+        | Unmanaged | `E_ROUTE_NOT_CONFIGURED` |
+        | Local failed | Local coherence findings |
+        | Transport unauthorized | `E_INSECURE_HTTP` |
+        | Missing/invalid credential | `E_CREDENTIAL_MISSING` / `E_CREDENTIAL_INVALID` |
+        | Cancellation | `E_CANCELLED` |
+        | Timeout | `E_LIVE_TIMEOUT` |
+        | Unreachable | `E_LIVE_UNREACHABLE` |
+        | Redirect | `E_LIVE_REDIRECT` |
+        | Authentication | `E_LIVE_AUTH` |
+        | HTTP | `E_LIVE_HTTP` |
+        | Invalid catalog | `E_LIVE_CATALOG` |
+        | Model absent | `E_LIVE_MODEL_ABSENT` |
+
+        ### 5.9 Verify union
+
+        ```text
+        VerifyBase = Context & {
+          schema_version: 1,
+          command: "verify",
+          scope: "explicit_file",
+          local: LocalResult,
+          live: LiveResult,
+          warnings: Warning[],
+          findings: Finding[],
+          residual_artifacts: []
+        }
+
+        VerifyResult =
+          {VerifyBase, outcome:"passed"}
+          | {VerifyBase, outcome:"refused"}
+          | {VerifyBase, outcome:"failed"}
+        ```
+
+        - Passed iff local pass, live pass, successful delivery, findings empty.
+        - Refused iff invalid invocation; local/live not run for invalid input.
+        - Failed for all other unsuccessful outcomes.
+        - Unmanaged verify: local not-applicable, live not-run/route-unmanaged, `E_ROUTE_NOT_CONFIGURED`.
+        - Reporting failure preserves local/live results; both may have passed while the command fails with `E_REPORT`.
+
+        ### 5.10 Exits and rendering
+
+        | Outcome | Exit |
+        |---|---:|
+        | Invalid syntax, unsupported harness/source combination | 2 |
+        | Route unchanged/committed; status coherent/unmanaged; verify passed | 0 |
+        | Other refusals/failures | 1 |
+        | Any reporting failure | 1 |
+
+        Unsupported model, invalid endpoint, missing consent, unsafe path, malformed file, and backup collision are semantic/operational failures, not syntax errors.
+
+        Human mode:
+
+        - Warnings/findings to stderr.
+        - Successful summaries to stdout.
+        - Findings use `error[CODE]: <safe message>` with separately labeled, JSON-quoted context.
+        - Route failures explicitly state committed, config durability, owned backup path, and residue.
+        - Status labels explicit-file scope and local state.
+        - Verify labels local/live outcomes and every not-run reason.
+        - No unqualified success line on failure.
+
+        JSON mode:
+
+        - One complete result object plus newline on stdout.
+        - No duplicate human warnings on stderr.
+
+        Broken output:
+
+        - Do not retry an overwrite warning.
+        - Do not roll back.
+        - Final in-memory result fails with `E_REPORT`.
+        - Attempt one remaining-stream diagnostic.
+        - Partial stdout is not successful JSON.
+
+        Route fallback:
+
+        ```text
+        {
+          schema_version: 1,
+          command: "route",
+          diagnostic: FindingWithEReport,
+          committed: boolean,
+          durability: "not_applicable" | "confirmed" | "uncertain"
+        }
+        ```
+
+        For status/verify omit the last two fields. This is a diagnostic, not a second result or repeated warning. If both streams fail, only exit 1 may be observable.
+
+        ## 6. F3 correction: exhaustive route producers
+
+        ### 6.1 Ordered gates and immutable selection
+
+        The route controller has these boundaries:
+
+        ```text
+        Input
+        → SafePath
+        → Lock
+        → Snapshot
+        → NormalizeAndValidateCandidate
+        → RequiredBackupEarlyCheck
+        → NoOp OR BeginWrite
+        → StageConfig
+        → StageAndPublishBackupWhenRequired
+        → Revalidate
+        → PublishConfig
+        → ConfirmConfigDurability
+        → Cleanup
+        → Report
+        ```
+
+        No-op bypasses backup-path inspection when no backup is required and bypasses all staging/publication.
+
+        The input gate validates syntax, supported harness/source, exact model, explicit lexical config path, root URL, and HTTP authorization.
+
+        ```text
+        inputAccepted = true
+        ```
+
+        is set only when that entire gate succeeds. Then `selection` is assigned once and retained.
+
+        ```text
+        selection ≠ null ⇔ inputAccepted
+        ```
+
+        Consequently:
+
+        - Input refusal: null selection.
+        - Cancellation before input acceptance: null selection.
+        - Every later path/lock/format/shape/backup refusal: populated selection.
+        - Every later operational failure: populated selection.
+        - Reporting failure preserves selection exactly.
+        - Individual context fields may already contain independently validated facts even while selection is null.
+
+        `BeginWrite` is an internal phase transition before the first staging attempt; it is not itself namespace mutation. Cancellation before it is phase `local`; cancellation at or after it is phase `write`.
+
+        ### 6.2 Typed terminal events, not code inference
+
+        Each error-producing event has one immutable class:
+
+        ```text
+        EventClass = refusal | operational
+        ```
+
+        The event also produces its fixed code and phase. This is internal producer metadata, not a new public JSON field.
+
+        - **Refusal:** invalid input or observed policy/format/shape/precondition rejection before writes.
+        - **Operational:** failed execution, cancellation, cleanup, durability, or reporting—even if no mutation occurred.
+
+        Thus an unreadable file and pre-staging cancellation are operational failures, not refusals.
+
+        All underlying errors at a named boundary map to its listed event. Do not invent an “other” public code or infer class from whether residue remains.
+
+        ### 6.3 Exhaustive event/code table
+
+        `R` means refusal class; `O` means operational class. `S0` means selection null; `S1` means populated selection. “Before” and “after” refer to config publication.
+
+        | ID | Route event | Code / phase | Class and selection |
+        |---|---|---|---|
+        | I1 | Missing/unknown/duplicate/conflicting flag, invalid scalar syntax, unusable explicit lexical config argument | `E_USAGE` / input | R, S0 |
+        | I2 | Unsupported harness | `E_UNSUPPORTED_HARNESS` / input | R, S0 |
+        | I3 | Unsupported source or supported-token combination not supported by Slice 1 | `E_UNSUPPORTED_SOURCE` / input | R, S0 |
+        | I4 | Model outside exact fixture | `E_MODEL_NOT_IN_FIXTURE` / input | R, S0 |
+        | I5 | Invalid deployment root, including endpoint-form ambiguity | `E_BASE_URL_INVALID` / input | R, S0 |
+        | I6 | Non-loopback HTTP without invocation consent | `E_INSECURE_HTTP` / input | R, S0 |
+        | L1 | Required immediate parent absent | `E_PARENT_MISSING` / local | R, S1 |
+        | L2 | Observed unsafe ancestry/target, symlink, wrong owner/type/link count/mode/ACL, or known unsupported safe-operation semantics | `E_PATH_UNSAFE` / local | R, S1 |
+        | L3 | Nonblocking route lock contended | `E_WRITE_BUSY` / local | R, S1 |
+        | L4 | Parent/target/backup-precheck metadata or file I/O unavailable; non-contention lock error; snapshot/read/descriptor-close failure | `E_CONFIG_UNREADABLE` / local | O, S1 |
+        | L5 | Strict-JSON violation, unsupported encoding, non-object root | `E_CONFIG_FORMAT` / local | R, S1 |
+        | L6 | Wrong-type relevant container in otherwise supported object | `E_CONFIG_SHAPE` / local | R, S1 |
+        | L7 | Required backup path already occupied at early preflight check | `E_BACKUP_EXISTS` / local | R, S1 |
+        | W1 | Internally produced candidate cannot establish the declared selected-route contract, or candidate serialization fails | `E_CONFIG_WRITE` / write | O, S1 |
+        | W2 | Config-stage nonce generation, exclusive-create attempts exhausted, create/write/short-write/mode/access-validation/file-sync/close failure | `E_CONFIG_WRITE` / write | O, S1 |
+        | W3 | Corresponding backup-stage preparation failure | `E_BACKUP_WRITE` / write | O, S1 |
+        | W4 | Backup publication finds destination occupied after the early check | `E_BACKUP_EXISTS` / write | O, S1 |
+        | W5 | Other backup-link publication failure or failure of the first parent sync confirming backup publication | `E_BACKUP_WRITE` / write | O, S1 |
+        | W6 | Backup-stage unlink/inspection failure or failed second parent sync confirming its removal | `E_CLEANUP` / write | O, S1; prevents commit |
+        | W7 | Snapshot/revalidation detects target existence, identity, bytes, ownership, link-count, mode, or supported-access change | `E_CONFIG_CHANGED` / write | O, S1 |
+        | W8 | Initially absent target becomes occupied at no-replace config publication | `E_CONFIG_CHANGED` / write | O, S1 |
+        | W9 | Other config rename/link failure; unexpected source-stage identity or late unavailable publication semantics | `E_CONFIG_WRITE` / write | O, S1 |
+        | D1 | Config publication succeeded; required publication directory sync failed | `E_DURABILITY` / write | O, S1, after |
+        | C1 | Cleanup unlink fails for an owned matching stage or abort-owned backup | `E_CLEANUP` / write | O, S1 |
+        | C2 | Cleanup inspection finds a different identity | `E_CLEANUP` / write | O, S1; replacement retained |
+        | C3 | Cleanup inspection cannot establish presence/identity | `E_CLEANUP` / write | O, S1 |
+        | C4 | Cleanup deletion directory sync fails | `E_CLEANUP` / write | O, S1 |
+        | C5 | Cleanup/final resource-release error without a named residue, including relevant close/unlock failure | `E_CLEANUP` / write | O, S1 |
+        | X1 | Cancellation observed before input gate completes | `E_CANCELLED` / local | O, S0, before |
+        | X2 | Cancellation after input acceptance but before `BeginWrite`, including a no-op before reporting | `E_CANCELLED` / local | O, S1, before |
+        | X3 | Cancellation at/after `BeginWrite`, before successful config publication | `E_CANCELLED` / write | O, S1, before |
+        | X4 | Config publication succeeded before cancellation was observed | `E_CANCELLED` / write | O, S1, after |
+        | O1 | Result preparation/encoding or output-stream delivery fails before commit, including delivery of a refusal or no-op | `E_REPORT` / report | O; preserve S0/S1 |
+        | O2 | Result preparation/encoding or output delivery fails after commit | `E_REPORT` / report | O, S1, after |
+
+        Clarifications needed for exhaustiveness:
+
+        - A missing route target is a legal absent-file observation, not `E_CONFIG_NOT_FOUND`.
+        - A target that disappears/changes after a snapshot is W7, not a second initial observation.
+        - Unsafe metadata detected on initial observation is L2. A change against an accepted snapshot is W7.
+        - Early inability to inspect a backup path is L4; occupancy is L7. During exclusive publication, occupancy is W4; other failure is W5.
+        - Config-stage failure is W2; backup-stage failure is W3, including randomness/attempt-budget failures.
+        - Successful file sync followed by close failure still prevents publication and maps to W2/W3.
+        - Pre-commit backup-publication sync failure is W5, not D1.
+        - Backup-stage removal and its sync are cleanup boundaries W6, not config durability.
+        - After failed config-publication sync, D1 remains in findings even if a later cleanup sync establishes durability. Final durability reports the evidence actually obtained; the failure is not erased.
+        - `E_CONFIG_WRITE` for an invalid internally generated candidate is an implementation failure, not a new refusal of otherwise repairable input.
+        - Any residual entails C1–C4/`E_CLEANUP`. Cleanup failure never replaces the initiating error.
+        - Detected replacement is never unlinked.
+        - No error is manufactured from correctable routing conflicts; they produce backup and, after commit, overwrite warning.
+        - When a syscall error has several properties, use the named semantic cases first: destination occupancy at no-replace publication; observed identity/snapshot mismatch; otherwise that boundary’s operational failure.
+        - A failed cleanup/resource-release operation may produce `E_CLEANUP` without residue.
+
+        The following shared codes have **no route producer**:
+
+        ```text
+        E_CONFIG_NOT_FOUND
+        E_ROUTE_NOT_CONFIGURED
+        E_TRANSPORT_MISMATCH
+        E_CREDENTIAL_REFERENCE_MISMATCH
+        E_MODEL_NOT_REGISTERED
+        E_ROUTE_OVERRIDE_CONFLICT
+        E_CREDENTIAL_MISSING
+        E_CREDENTIAL_INVALID
+        E_LIVE_REDIRECT
+        E_LIVE_TIMEOUT
+        E_LIVE_AUTH
+        E_LIVE_UNREACHABLE
+        E_LIVE_HTTP
+        E_LIVE_CATALOG
+        E_LIVE_MODEL_ABSENT
+        ```
+
+        They belong to read/verify behavior. In particular, route repairs observable old route values rather than emitting read-command coherence failures.
+
+        ### 6.4 Boundary ordering and cancellation
+
+        Cancellation is checked at the named boundaries before starting the next operation.
+
+        A publication syscall return is processed before a newly observed cancellation:
+
+        - Success sets `committed=true` immediately.
+        - Failure leaves it false.
+        - A cancellation observed after success is X4, never X3.
+        - Continue mandatory durability and cleanup despite X4.
+        - Do not delete retained backup or restore config.
+
+        If an operation has already failed, preserve its finding and perform only applicable cleanup/reporting. Independent checks within the same safe validation gate may accumulate refusal findings. A later operational event, including reporting failure, makes the final result operationally failed.
+
+        A cancellation observed before reporting can add X1–X4 as appropriate. A stream failure during reporting is O1/O2. Do not reopen an already completed, successfully delivered invocation for a later cancellation.
+
+        Process death/power loss produces no completed public result. Totality below is over **completed route invocations**, not dead processes.
+
+        ### 6.5 Total, exclusive producer function
+
+        For a completed route invocation, define:
+
+        ```text
+        C = historical successful config publication
+        F = findings is nonempty
+        O = at least one recorded operational event
+        U = no-op established
+        A = successful config-publication directory-sync acknowledgement
+        ```
+
+        The controller guarantees:
+
+        ```text
+        ¬F ⇒ (C xor U)
+        C ⇒ inputAccepted
+        U ⇒ inputAccepted ∧ ¬C
+        ¬F ∧ C ⇒ A ∧ residual_artifacts=[]
+        ¬F ∧ U ⇒ residual_artifacts=[]
+        O ⇒ F
+        ¬C ∧ F ∧ ¬O ⇒ no namespace mutation
+        ```
+
+        These are establishment obligations for the controller, not assumptions hidden inside result constructors. Every unsuccessful execution boundary above records a finding; cleanup and finalization cannot silently drop one.
+
+        The producer is:
+
+        ```text
+        RouteUnchanged
+          ⇔ ¬C ∧ ¬F ∧ U
+
+        RouteCommitted
+          ⇔ C ∧ ¬F
+
+        RouteRefused
+          ⇔ ¬C ∧ F ∧ ¬O
+
+        RouteFailedBeforeCommit
+          ⇔ ¬C ∧ F ∧ O
+
+        RouteFailedAfterCommit
+          ⇔ C ∧ F
+        ```
+
+        Durability is independently:
+
+        ```text
+        ¬C      ⇒ "not_applicable"
+        C ∧ A   ⇒ "confirmed"
+        C ∧ ¬A  ⇒ "uncertain"
+        ```
+
+        Any completed committed invocation lacking acknowledgement necessarily records D1 or another applicable operational finding; it cannot produce `RouteCommitted`.
+
+        Exit is:
+
+        1. Any `E_REPORT`: 1.
+        2. Successful route: 0.
+        3. Otherwise, refusal containing syntax/unsupported harness/source findings from I1–I3: 2.
+        4. All remaining route results: 1.
+
+        A reporting failure after a usage refusal therefore becomes `RouteFailedBeforeCommit`, preserves original findings, and exits 1.
+
+        ### 6.6 Proof and test obligations for F3
+
+        Prove over the explicit terminal-state schema:
+
+        ```text
+        ∀ terminal • exactly one RouteResult producer predicate holds
+        ```
+
+        Proof decomposition:
+
+        - Partition by `C`.
+        - If committed, partition by `F`.
+        - If uncommitted with no findings, controller establishment supplies `U`.
+        - If uncommitted with findings, partition by `O`.
+        - The five predicates are pairwise contradictory.
+        - Every emitted event belongs to exactly one table class and allowed code/phase pair.
+        - Selection is non-null iff input acceptance occurred.
+        - Every refusal has no namespace mutation, null backup, and no residue.
+        - Operational pre-commit failure need not have mutation or residue.
+
+        Required table-driven cases cover **every ID and every parameterized operation in the table**, not merely each distinct code. Tests must also cover combinations:
+
+        - Refusal followed by report failure.
+        - No-op followed by cancellation/report failure.
+        - Stage failure followed by successful cleanup.
+        - Stage failure followed by cleanup failure.
+        - Backup-ready abort.
+        - Publication success plus cancellation.
+        - Config-sync failure followed by successful later sync.
+        - Confirmed commit plus cleanup failure.
+        - Confirmed commit plus reporting failure.
+        - Multiple safe refusal findings.
+        - Same `E_BACKUP_EXISTS` code at early versus publication boundary.
+
+        Schema tests must reject the wrong variant for each typed producer event even where base shape constraints alone overlap.
+
+        ## 7. Filesystem and recovery contract
+
+        ### 7.1 Strict parsing and safe access
+
+        Accept exactly one strict JSON object. Reject comments, trailing commas, nested/decoded duplicate keys, multiple documents, non-whitespace trailing data, non-object roots, invalid UTF-8/string encoding, and malformed JSON.
+
+        Keep original bytes separately for exact backup. Parse failure never becomes an empty valid document.
+
+        Require:
+
+        - Explicit target and existing immediate parent.
+        - No symlink traversal.
+        - Immediate parent effective-user-owned, not group/other writable.
+        - Ancestors controlled by that user or root and not writable by untrusted users.
+        - Existing target regular, effective-user-owned, link count one.
+        - Owner read/write, no executable/special bits, no group/other write.
+        - Supported access metadata.
+
+        Preserve supported original mode in replacement/backup; new config mode `0600`.
+
+        Reject non-mode-equivalent ACLs and inherited/default ACL effects incompatible with policy. Do not promise timestamp/inode/xattr/arbitrary-ACL preservation.
+
+        Use validated directory descriptors and descriptor-relative operations. Fail closed on unsupported path, lock, exclusive-publication, or durability semantics. Test hierarchies must be safe; world-writable ancestors have no exemption.
+
+        ### 7.2 Lock and revalidation
+
+        Route acquires a nonblocking exclusive advisory parent-directory lock, held from snapshot through cleanup. Contention is `E_WRITE_BUSY`.
+
+        Read commands use a shared lock while snapshotting only.
+
+        Before commit, revalidate existence, identity, exact bytes, ownership, link count, supported mode, and access metadata. Mismatch is `E_CONFIG_CHANGED`.
+
+        Retain external edits; never restore a stale snapshot on abort.
+
+        The guarantee excludes arbitrary non-cooperating mutation in the final revalidate/publication window and same-UID hostile interference. Rename is not compare-and-swap.
+
+        ### 7.3 Names and publication
+
+        For absolute config `P`:
+
+        ```text
+        B = P + ".points.bak"
+
+        config stage: .<basename>.points-config.<nonce>.tmp
+        backup stage: .<basename>.points-backup.<nonce>.tmp
+        ```
+
+        Nonce is 128 random bits, 32 lowercase hexadecimal digits, at most 32 exclusive-create attempts.
+
+        Stages may be partial. Before publication: complete bytes, establish/verify mode/access metadata, file-sync, and check close errors.
+
+        Required backup sequence:
+
+        1. Stage separate exact snapshot bytes/mode.
+        2. Exclusive hard-link publication as `B`.
+        3. Sync parent.
+        4. Unlink backup-stage name.
+        5. Sync parent again.
+        6. Only then allow config commit.
+
+        Anything at `B` blocks a required backup. Never follow, reuse, rotate, truncate, or replace it. An unrelated backup does not block a no-op/non-conflicting operation.
+
+        Existing config commits by same-directory atomic rename over `P`.
+
+        Initially absent config commits by exclusive hard link as `P`.
+
+        Immediately after successful config publication set committed true; then sync parent, remove remaining config-stage link if any, and sync deletion.
+
+        ### 7.4 Failure and recovery boundaries
+
+        - Refusal: no namespace mutation.
+        - Operational pre-commit failure: no config publication by points; cleanup may leave residue.
+        - Late collision: operational abort.
+        - Cleanup removes only matching invocation-owned identities with active cleanup obligations.
+        - Cleanup failure adds `E_CLEANUP`, preserving prior findings.
+        - Cancellation before publication prevents commit; successful publication wins the race.
+        - After commit, continue durability/cleanup despite cancellation.
+        - Failed publication sync: committed true, initially uncertain durability, `E_DURABILITY`.
+        - Cleanup-only failure can leave config durability confirmed.
+        - Reporting failure retains committed config and backup.
+        - No automatic post-commit restoration.
+
+        Crashes may leave partial stages, complete stages, complete backup with old config, new config with backup, extra staging links, or uncertain deletion persistence. Points-published final config/backup images are never streamed partial images.
+
+        No automatic stale-file cleanup or journal. A leftover backup blocks the next conflicting correction.
+
+        Manual recovery remains: stop competing writers, inspect safely, confirm the result being reversed, restore backup bytes/mode through sibling staged atomic replacement, keep backup until confirmed, then deliberately archive/remove it.
+
+        ## 8. Formal model, including F1 and F2 corrections
+
+        These are executable requirements for transcription into the authoritative Z specification. No changed Z or ProB execution is claimed here.
+
+        ### 8.1 Raw/coherent/observed separation
+
+        ```text
+        RawConfig:
+          configured : ℙ Source
+          routeVia   : Harness ⇸ Source
+          model      : Harness ⇸ ModelId
+          hauth      : Harness ⇸ AuthMode
+          override   : ℙ Harness
+          aliases    : Tier ⇸ ModelId
+          registered : Harness ⇸ ℙ ModelId
+          shown      : Harness ⇸ ℙ ModelId
+        ```
+
+        `Config` adds existing route/domain/protocol/auth/Claude invariants plus:
+
+        ```text
+        selectableModels : Source → ℙ ModelId
+
+        ∀ s; m ∈ selectableModels(s) •
+          providerOf(m) ∈ srcServes(s)
+
+        hauth(h)=subauth ⇒ h=claudecode
+
+        needsRegistration = {pi, opencode}
+        dom registered = needsRegistration ∩ dom routeVia
+
+        ∀ h ∈ dom registered •
+          model(h) ∈ registered(h)
+          ∧ registered(h) ⊆ selectableModels(routeVia(h))
+        ```
+
+        `registered` is the certified managed projection, not all native declarations retained in the document. Registration and optional picker filtering remain independent.
+
+        `ObservedConfig` contains explicit absent, unreadable, malformed, decoded, missing-slot, invalid-slot, and present-slot alternatives, without including `Config`.
+
+        Decoding is total. External-input initialization reaches malformed/incoherent states. Guard every partial-function application.
+
+        ### 8.2 Factored route and verify
+
+        Factor `RouteInput`, `RoutePre`, and `RouteEffect`.
+
+        General route preconditions include coherent pre-state, nonempty harness selection, configured source, protocol/model/auth eligibility, Claude-only subscription auth, and all required routable Claude tiers.
+
+        `RouteEffect` uses `Δ RawConfig`, assigns every field, and does not include `Config′`.
+
+        Prove:
+
+        ```text
+        RoutePre ∧ RouteEffect ⇒ Config′
+        ```
+
+        Refusal uses `Ξ RawConfig`, the full input signature, negated precondition, and exact violated named reasons. Include empty selection and incoherent required pre-state. Prove totality/exclusivity. Factor unroute similarly, including registration removal.
+
+        Concrete Slice 1 repair begins from a safely normalizable observation, establishes the selected projection, and frames protected content.
+
+        Fixture constants:
+
+        ```text
+        sol ≠ astra
+        unsupported ∉ {sol, astra}
+        selectableModels(bifrostFixture) = {sol, astra}
+        ```
+
+        Include same-provider unsupported witness.
+
+        Verify uses `Ξ ObservedConfig` and explicit probe outcomes, with field/transport-derived predicates:
+
+        ```text
+        LocalPass(o) ⇔ no local blocking findings
+                       ∧ selected managed route exists
+
+        LivePass(o,p) ⇔ valid catalog p contains selectedModel(o)
+
+        VerifyPass ⇔ LocalPass(o) ∧ LivePass(o,p)
+        VerifyFail ⇔ ¬VerifyPass
+        ```
+
+        The operational machine permits probes only after the local/auth gates. Not-run never passes.
+
+        ### 8.3 Finite filesystem vocabulary
+
+        Use finite carrier sets for the model-checking instance:
+
+        ```text
+        Path, Identity, Owner, Mode
+        ByteString
+        ```
+
+        `ByteString` is a bounded finite byte-sequence abstraction containing empty, required partial prefixes, snapshot bytes, and candidate bytes.
+
+        Entry references distinguish regular files from symlinks, directories, and special entries.
+
+        ```text
+        Namespace == Path ⇸ EntryRef
+
+        FileImage = {
+          bytes: ByteString,
+          mode: Mode,
+          owner: Owner,
+          contentState: partial | complete
+        }
+
+        Images == Identity ⇸ FileImage
+
+        NamespaceDelta = {
+          remove: ℙ Path,
+          put: Path ⇸ EntryRef
+        }
+
+        apply(N,δ) = (δ.remove ⩤ N) ⊕ δ.put
+
+        refs(N) = { id | some path in N references file(id) }
+        ```
+
+        `⩤` denotes domain subtraction.
+
+        File-image maps are required only for regular-file identities. Other entry kinds remain representable for safety/collision tests.
+
+        A delta’s put contains the actual captured identity. Persistence replay does not rerun pathname preconditions.
+
+        ### 8.4 Transaction state
+
+        Retain visible/durable namespace distinction and add the corrected ownership/image state:
+
+        ```text
+        visibleNS       : Namespace
+        durableNS       : Namespace
+        pending         : seq NamespaceDelta
+
+        visibleImages   : Images
+        syncedImages    : Images
+        dirtyChoices    : Identity ⇸ ℙ₁ FileImage
+        intendedImages  : Images
+        stageIDs        : ℙ Identity
+        sealedIDs       : ℙ Identity
+        closeOK         : ℙ Identity
+
+        owned           : Path ⇸ Identity
+        cleanupDue      : Path ⇸ Identity
+        cleanupPending  : Path ⇸ Identity
+        retainedResults : Path ⇸ Identity
+        cleanupNotes    : Path ⇸ CleanupObservation
+
+        published       : ℙ (Path × Identity)
+        publicationImages : Images
+
+        original        : optional FileImage
+        originalID      : optional Identity
+        candidateID     : Identity
+        backupID        : optional Identity
+
+        configPath, backupPath, configStage, backupStage : Path
+        conflicts       : ℙ JSONPointer
+
+        phase           : TransactionPhase
+        committed       : Bool
+        configSyncAck   : Bool
+        backupProgress  : BackupProgress
+        cancelled       : Bool
+        lockHeld        : Bool
+        life            : running | ended
+        reportState     : pending | delivered | failed | processDead
+        ```
+
+        `CleanupObservation` is the finite internal classification supporting the public residual variants.
+
+        `BackupProgress` records the ordered milestones:
+
+        ```text
+        none → staged → linked → linkSynced → stageRemoved → ready
+        ```
+
+        Only the corresponding successful operations advance it. Abort does not continue backup preparation.
+
+        All ownership, notes, publication history, and commitment fields are invocation-local state or specification ghosts, not an on-disk journal.
+
+        `durableNS` is the last confirmed directory-persistence checkpoint, not a claim that other changes have not physically persisted.
+
+        ### 8.5 F1: ownership versus cleanup permission
+
+        The maps have separate meanings:
+
+        - `owned`: historical identity evidence for every pathname successfully created/published by this invocation.
+        - `cleanupDue`: active obligations to remove invocation-created transient names; includes the final backup before commit.
+        - `cleanupPending`: deletion tombstones awaiting confirmation; a submap of `cleanupDue`.
+        - `retainedResults`: deliberately retained final config and, after a conflicting commit, final backup.
+        - `cleanupNotes`: observed cleanup anomalies retained for reporting even when later evidence resolves durable absence.
+
+        Required relationships while running:
+
+        ```text
+        cleanupDue ⊆ owned
+        cleanupPending ⊆ cleanupDue
+        retainedResults ⊆ owned
+        dom cleanupDue ∩ dom retainedResults = ∅
+        ```
+
+        Here submap means identical identity at each included path.
+
+        Ownership evidence is retained after unlink/rename-source removal. It is not itself permission to delete.
+
+        A successfully created pathname is not reassigned to another owned identity within the invocation. Failed exclusive-create attempts acquire no ownership. Fresh stage attempts use fresh names.
+
+        #### CreateStage
+
+        Guard: running, safe parent/lock, unused path, fresh identity.
+
+        Effect:
+
+        - Add empty stage image.
+        - Record complete intended image separately.
+        - Append/apply its namespace put.
+        - Set:
+
+        ```text
+        owned'      = owned ⊕ {stagePath ↦ id}
+        cleanupDue' = cleanupDue ⊕ {stagePath ↦ id}
+        ```
+
+        - Initialize image choices as specified in §8.7.
+
+        #### PublishBackup: exclusive hard link
+
+        Guard:
+
+        - Expected owned stage identity.
+        - Destination absent.
+        - Complete intended snapshot-equal bytes/mode.
+        - Publication-qualified file sync and successful close.
+
+        Effect:
+
+        ```text
+        δ.remove = ∅
+        δ.put = {backupPath ↦ file(backupID)}
+
+        visibleNS' = apply(visibleNS,δ)
+        pending' = pending ⌢ ⟨δ⟩
+
+        owned' = owned ⊕ {backupPath ↦ backupID}
+        cleanupDue' = cleanupDue ⊕ {backupPath ↦ backupID}
+
+        published' = published ∪ {(backupPath,backupID)}
+        publicationImages' =
+          publicationImages ⊕ {backupID ↦ intendedImages(backupID)}
+        ```
+
+        The source stage remains owned and cleanup-due. The final backup is also cleanup-due until config commit, even after `BackupReady`.
+
+        This is the missing F1 destination-ownership effect.
+
+        #### CommitExisting: rename config stage over existing config
+
+        Guard:
+
+        - Successful final revalidation.
+        - Expected owned stage and complete publication-qualified candidate.
+        - No pre-publication cancellation.
+        - Backup ready when conflicts exist.
+
+        One indivisible namespace delta:
+
+        ```text
+        δ.remove = {configStage}
+        δ.put = {configPath ↦ file(candidateID)}
+        ```
+
+        Effect:
+
+        ```text
+        visibleNS' = apply(visibleNS,δ)
+        pending' = pending ⌢ ⟨δ⟩
+
+        owned' = owned ⊕ {configPath ↦ candidateID}
+        retainedResults' =
+          retainedResults ⊕ {configPath ↦ candidateID}
+        cleanupPending' =
+          cleanupPending ⊕ {configStage ↦ candidateID}
+
+        committed' = true
+        configSyncAck' = false
+        ```
+
+        The stage remains in `owned` and `cleanupDue`; its rename-source removal becomes a tombstone until directory sync confirms it. It is not forgotten because visibly absent.
+
+        Record config publication and intended image in the publication ghosts.
+
+        When conflicts exist, this same atomic logical commit effect also:
+
+        ```text
+        cleanupDue'      excludes backupPath
+        cleanupPending'  excludes backupPath
+        retainedResults' includes backupPath ↦ backupID
+        ```
+
+        That is the deliberate transfer from abort-cleanup obligation to retained recovery result. It occurs at publication success, not later sync/report success.
+
+        No intermediate missing-config namespace exists.
+
+        #### CommitAbsent: exclusive hard link as config
+
+        Use the same publication qualification and cancellation guards, with absent destination.
+
+        The namespace delta puts `configPath ↦ file(candidateID)` without removing the stage.
+
+        On success:
+
+        - Record destination in `owned`.
+        - Put config destination in `retainedResults`, never `cleanupDue`.
+        - Record publication.
+        - Set committed immediately and clear config-sync acknowledgement.
+        - Leave config-stage cleanup obligation active.
+        - Apply the same backup transfer if applicable.
+
+        The common hard-link primitive must take an explicit role, `backup_precommit` or `config_commit`. There is no generic publication transition that silently frames destination ownership.
+
+        #### UnlinkOwned
+
+        Guard:
+
+        ```text
+        life = running
+        path ∈ dom cleanupDue
+        path ∉ dom retainedResults
+        owned(path) = cleanupDue(path)
+        path ∈ dom visibleNS
+        visibleNS(path) = file(cleanupDue(path))
+        ```
+
+        Effect:
+
+        - Append/apply removal-only delta.
+        - Retain `owned` and `cleanupDue`.
+        - Add `path ↦ id` to `cleanupPending`.
+
+        For an absent name, do not unlink; retain the obligation/tombstone until confirmation. For a different identity, record a replacement note and leave it untouched. Failed inspection records an uninspected note.
+
+        No operation unlinks config or committed backup merely because it is in `owned`.
+
+        #### Abort
+
+        Only before commit:
+
+        1. Enter abort/cleanup phase; no later config publication is enabled.
+        2. Attempt cleanup of active obligations, including a published final backup.
+        3. Attempt parent sync.
+        4. Preserve initiating findings and add cleanup findings/notes as needed.
+
+        A backup after `BackupReady` is still in `cleanupDue` until commit, so abort cleanup is executable.
+
+        #### DirectorySyncSuccess and tombstone discharge
+
+        ```text
+        durableNS' = visibleNS
+        pending' = ⟨⟩
+        ```
+
+        For active obligation `(p,id)`, discharge it only when the confirmed namespace omits that identity at that path:
+
+        ```text
+        p ∉ dom durableNS'
+        ∨ durableNS'(p) ≠ file(id)
+        ```
+
+        Remove discharged entries from `cleanupDue` and `cleanupPending`; keep historical `owned`. Do not erase replacement/inspection/unlink-failure findings merely because later sync supplies absence evidence.
+
+        Set config acknowledgement only when a successful sync after publication confirms `configPath ↦ candidateID`.
+
+        For backup milestones:
+
+        - The first sync confirms the final backup link.
+        - The second follows backup-stage removal and confirms that removal.
+        - `BackupReady` requires both in order and a snapshot-byte/mode-exact synced backup.
+
+        `DirectorySyncFailure` advances no checkpoint, acknowledgement, or obligation discharge.
+
+        ### 8.6 F1 required witnesses
+
+        Required finite traces:
+
+        1. **Abort after BackupReady**
+           - Final backup owned and cleanup-due.
+           - Backup stage durably absent.
+           - Cancellation or revalidation failure.
+           - Identity-checked final-backup unlink.
+           - Successful sync discharges backup obligation.
+           - Config unchanged by points; backup path null; no residue.
+
+        2. **Backup cleanup target replaced**
+           - Same preparation and abort.
+           - Environment replaces final backup with distinct identity before cleanup.
+           - Cleanup detects replacement, does not unlink.
+           - `ReplacedResidual`, `E_CLEANUP`.
+           - A later sync may prove owned absence but must not remove the replacement or erase the detected anomaly.
+
+        3. **Backup cleanup unlink succeeds; sync fails**
+           - Visible backup absent.
+           - Tombstone/obligation remain.
+           - Crash relation admits owned backup reappearance.
+           - `deletion_unconfirmed`, uncertain crash presence, non-null owned backup path.
+
+        4. **Rename source**
+           - Config stage removed by rename.
+           - Source tombstone remains until publication directory sync.
+           - Failed sync permits crash restoration with the old stage name.
+
+        5. **Absent-config hard link**
+           - Final config retained.
+           - Stage still cleanup-due.
+           - Cleanup removes only stage, never final config.
+
+        6. **Committed conflicting correction**
+           - Commit transfers final backup out of cleanup obligations.
+           - Cancellation, sync failure, cleanup failure, and reporting failure cannot re-enable its deletion.
+
+        ### 8.7 F2: finite image alternatives
+
+        Partition known image identities into disjoint maps:
+
+        ```text
+        dom syncedImages ∩ dom dirtyChoices = ∅
+        ```
+
+        For every regular identity reachable through current namespace, durable namespace, or a pending delta, exactly one of those maps supplies nonempty restoration choices.
+
+        Define total restoration lookup on known identities:
+
+        ```text
+        RestoreImages(id) =
+          {syncedImages(id)}             if id ∈ dom syncedImages
+          dirtyChoices(id)              otherwise
+        ```
+
+        The “otherwise” application is guarded by membership in `dom dirtyChoices`.
+
+        #### Unsynced stage initialization and updates
+
+        At stage creation:
+
+        - `visibleImages(id)` is empty bytes, creation mode, effective owner.
+        - `intendedImages(id)` is complete target bytes/mode/owner.
+        - `dirtyChoices(id)` contains the corresponding empty stage image.
+        - `id ∈ stageIDs`.
+
+        For each successful/partial write or mode change before sealing:
+
+        1. Update the visible stage image.
+        2. Add finite possible persisted prefixes of the bytes actually written so far, paired with mode values actually reached so far.
+        3. Preserve earlier possible images.
+
+        For bounded byte string `b`, this set is explicitly enumerated using:
+
+        ```text
+        { prefix(b,k) | 0 ≤ k ≤ length(b) }
+        ```
+
+        The resulting `FileImage` is marked complete only when bytes, mode, and owner equal the intended image; otherwise partial.
+
+        The model must not admit future, not-yet-written candidate bytes merely because they appear in `intendedImages`.
+
+        File-sync failure leaves these alternatives unconfirmed, including empty/partial possibilities. A complete visible stage is not sufficient for publication.
+
+        #### FileSyncSuccess
+
+        Guard: complete intended visible image and valid access metadata.
+
+        ```text
+        syncedImages' =
+          syncedImages ⊕ {id ↦ visibleImages(id)}
+
+        dirtyChoices' = {id} ⩤ dirtyChoices
+        sealedIDs' = sealedIDs ∪ {id}
+        ```
+
+        No namespace changes.
+
+        After this publication-qualifying sync, points never modifies that identity’s image again. Successful close adds it to `closeOK`; close failure prevents publication.
+
+        Publication requires:
+
+        ```text
+        id ∈ sealedIDs ∩ closeOK
+        id ∈ dom syncedImages ∩ dom intendedImages
+        syncedImages(id) = intendedImages(id)
+        syncedImages(id).contentState = complete
+        visibleImages(id) = syncedImages(id)
+        ```
+
+        For a backup, intended bytes and mode equal the snapshot exactly.
+
+        #### Baselines and environment images
+
+        Settled-baseline witnesses initialize complete original images in `syncedImages`.
+
+        Reading or locking a file does not establish prior durability. An externally dirty original/replacement is represented through a finite, explicitly supplied nonempty `dirtyChoices` set including its permitted old/current/partial alternatives.
+
+        An environment in-place edit of an original identity invalidates its “single confirmed restoration image” classification: move it from `syncedImages` to an explicit dirty-choice set containing the prior durable and permitted new images.
+
+        Environment namespace replacement allocates a distinct identity and supplies its image choices before adding the reference.
+
+        The defensive environment model permits original edits before revalidation and cleanup-path replacement. It does not permit hostile in-place mutation of sealed points-created images under the supported interference assumptions. Namespace replacement is still representable and must not be confused with mutating the owned identity.
+
+        Do not garbage-collect image evidence while any crash namespace can reference that identity.
+
+        ### 8.8 F2: executable paired `CrashState`
+
+        First define finite ordered-subsequence replay:
+
+        ```text
+        Replay(N,[]) = N
+        Replay(N,δ :: rest) = Replay(apply(N,δ),rest)
+
+        NSChoices =
+          { Replay(durableNS,s)
+            | s is an order-preserving subsequence of pending }
+        ```
+
+        Empty and full subsequences are included.
+
+        Each delta is indivisible, including rename removal/addition. Unsynced operations need not persist as a prefix. A destination identity may survive even when the former stage name does not.
+
+        Now pair namespaces with images:
+
+        ```text
+        CrashState ==
+          { N : Namespace; J : Images |
+              N ∈ NSChoices
+              ∧ dom J = refs(N)
+              ∧ (∀ id ∈ refs(N) • J(id) ∈ RestoreImages(id))
+            • (N,J)
+          }
+        ```
+
+        This is finite and executable:
+
+        - `pending` is finite.
+        - Its subsequences are finite.
+        - Every referenced identity has a finite nonempty image-choice set.
+        - `J` is a finite product of those choices.
+        - Shared hard links use one identity and therefore one image, never independent per-path images.
+
+        Prove nonemptiness and coverage:
+
+        ```text
+        CrashState ≠ ∅
+
+        ∀ N ∈ NSChoices •
+          ∃ J • (N,J) ∈ CrashState
+        ```
+
+        Do **not** repair missing image coverage by silently filtering namespaces out of `CrashState`.
+
+        For every published identity while running:
+
+        ```text
+        id ∈ dom syncedImages
+        syncedImages(id) = publicationImages(id)
+        publicationImages(id).contentState = complete
+        ```
+
+        Therefore:
+
+        ```text
+        ∀ (N,J) ∈ CrashState; (p,id) ∈ published •
+          N(p)=file(id)
+          ⇒ J(id)=publicationImages(id)
+        ```
+
+        Map applications are domain-guarded in Z.
+
+        For backup publication additionally:
+
+        ```text
+        publicationImages(backupID).bytes = original.bytes
+        publicationImages(backupID).mode  = original.mode
+        ```
+
+        Thus every crash-restored owned final backup is exact, and every crash-restored points-published final config has the complete intended image.
+
+        ### 8.9 F2: concrete `PowerLoss`
+
+        Choose one **pair**, not two independent choices:
+
+        ```text
+        (N,J) ∈ CrashState
+        ```
+
+        Then:
+
+        ```text
+        visibleNS'     = N
+        durableNS'     = N
+        pending'       = ⟨⟩
+
+        visibleImages' = J
+        syncedImages'  = J
+        dirtyChoices'  = ∅
+
+        owned'           = ∅
+        cleanupDue'      = ∅
+        cleanupPending'  = ∅
+        retainedResults' = ∅
+        cleanupNotes'    = ∅
+        stageIDs'        = ∅
+        sealedIDs'       = ∅
+        closeOK'         = ∅
+
+        lockHeld'     = false
+        life'         = ended
+        reportState'  = processDead
+        ```
+
+        Here assigning `syncedImages'=J` establishes the recovered filesystem’s new settled image baseline. It does **not** assert that a successful pre-crash file-sync syscall occurred, or that a restored partial stage is complete. The `contentState` in `J` is preserved.
+
+        All live transaction transitions require `life=running`; no publication can use this reset to bypass sync/close guards.
+
+        Historical committed/publication/expected-image ghosts may remain for proof and audit only. Their live-domain invariants are conditioned on a running invocation; after crash, the survival invariant applies to referenced surviving identities. They are not executable ownership rights or a persisted sidecar.
+
+        Logical selected-route state after power loss is decoded from restored `(N,J)`, not from historical `committed`.
+
+        A new invocation observes the filesystem afresh, with empty ownership/cleanup rights. It cannot clean old artifacts by inheriting the dead invocation’s maps.
+
+        `ProcessDeath` without power loss instead ends execution and releases lock while leaving current visible filesystem state unchanged. It performs no cleanup and does not select a crash restoration.
+
+        ### 8.10 Derived persistence and residual predicates
+
+        Use the paired relation:
+
+        ```text
+        OwnedPresentEverywhere(p,id) ⇔
+          ∀ (N,J) ∈ CrashState •
+            p ∈ dom N ∧ N(p)=file(id)
+
+        OwnedAbsentEverywhere(p,id) ⇔
+          ∀ (N,J) ∈ CrashState •
+            p ∉ dom N ∨ N(p)≠file(id)
+        ```
+
+        A visible unlink alone does not prove durable absence.
+
+        Public projection combines inspected visible identity, these predicates, and recorded cleanup notes:
+
+        - Owned visible identity after failed unlink: retained.
+        - Visible absence with unconfirmed deletion: deletion-unconfirmed.
+        - Different identity: replaced.
+        - Failed inspection: uninspected.
+
+        A public claim requires available observation evidence; inability to inspect does not become a definitive presence claim merely because the model has omniscient state.
+
+        A no-residue result requires durable absence of every invocation-created transient name and, after abort, the owned final backup. Retained committed results are excluded. Detected anomalies remain findings even if later evidence discharges their deletion obligations.
+
+        Config durability is confirmed only by successful relevant directory-sync acknowledgement, not by one favorable member of `CrashState`.
+
+        Directory sync changes namespace certainty, not unsynced file-image choices.
+
+        ### 8.11 F2 required witnesses and counterexamples
+
+        Required witnesses:
+
+        - Unsynced stage creation followed by crash, retaining an empty stage image.
+        - Partial write followed by crash, retaining a partial stage.
+        - Complete but unsynced stage followed by crash, restoring a permitted partial image.
+        - Directory sync of an unsynced stage namespace does not make its image complete.
+        - File-synced stage published as final backup; final name survives without stage name.
+        - Final config survives rename/link crash with the complete intended image.
+        - Backup-ready crash restores exact snapshot bytes/mode.
+        - Unsynced original/external edit has permitted uncertainty without attributing its loss to points publication.
+        - Two hard links to the same restored identity share exactly one image.
+        - Restart has no inherited cleanup authority.
+
+        Assertions must make these states impossible:
+
+        - Partial points-published final config.
+        - Partial or byte/mode-inexact points-published final backup.
+        - Namespace references lacking image choices.
+        - Different images for two hard links to one identity.
+        - Crash selection using one namespace with another choice’s unrelated image map.
+
+        Mutation checking must find a counterexample if publication is allowed without successful file sync, or if published identities may restore from unsynced alternatives.
+
+        ### 8.12 Retained invariants
+
+        Check all of:
+
+        1. Durable exact backup before conflicting overwrite.
+        2. Exclusive backup publication; never replace an existing backup.
+        3. No points config publication before commit.
+        4. Complete synced published images, including every paired crash restoration.
+        5. Monotonic historical commit within an invocation.
+        6. Honest config durability.
+        7. Honest deletion durability.
+        8. Identity-checked cleanup with active obligation.
+        9. Abort never restores over external edits.
+        10. Protected-user/unrelated-file frames.
+        11. Reporting changes no filesystem/logical route.
+        12. No post-commit backup deletion or automatic restore.
+        13. HTTP authorization and no redirected credential request.
+        14. No-op idempotence.
+        15. Selected-route establishment without assuming `Config′`.
+        16. Abstract route/refusal, public route producer, and verify pass/fail totality/exclusivity.
+        17. No local-only full-verify pass.
+        18. Exact fixture exclusion, including same-provider unsupported.
+        19. A→B registration preservation.
+        20. Claude-only subscription eligibility.
+
+        Additional F1/F2 establishment obligations are explicit, not hidden invariant assumptions:
+
+        - Every successful publication records destination ownership.
+        - Every created transient name has a cleanup obligation.
+        - Rename-source removal creates a tombstone.
+        - Commit transfers final results out of cleanup permission.
+        - Every possible crash namespace has image coverage.
+        - `PowerLoss` preserves namespace/image consistency.
+
+        ## 9. Test strategy and acceptance matrix
+
+        ### 9.1 TTF partitions
+
+        Add to `docs/TESTPLAN.md`, not a separate tracker:
+
+        | Partition | Required coverage |
+        |---|---|
+        | `R-FIXTURE`, `R-INPUT` | Both exact models; same-provider unsupported; explicit/duplicate/unknown flags |
+        | `R-FILE`, `JSON.Strict` | Absent/readable/unreadable/malformed; wrong containers; decoded duplicate keys; invalid encoding; comments/commas/multiple documents |
+        | `R-FRAME`, `Conflict.Preservation` | Agents, maintenance pins, sessions, separate files, other providers, unselected metadata, exact numbers |
+        | `R-SWITCH`, `Switch.AB` | A→B, B→A, A→A, endpoint change, unsupported request after success |
+        | `Conflict.None` | Missing/canonical values and root-default-only changes without backup |
+        | `Conflict.Provider`, `Conflict.ModelVariant` | Every owned overlay, inheritance, selected registration correction |
+        | `Conflict.Headers`, `Conflict.Body` | Every named scope/header/prefix/body override; unrelated leaves retained |
+        | `Backup.Exact`, `Backup.Secrets` | Exact bytes/mode and no diagnostic secrets |
+        | `Backup.Collision`, `Backup.LateCollision` | Every entry type; early no mutation; late cleanup |
+        | `Path.Safe` | Unsafe ancestry, symlinks, owner/mode/ACL, hard links, special entries, missing parent |
+        | `Write.StageFaults`, `Write.BackupFaults` | Every create/write/short-write/mode/sync/close/link/unlink boundary |
+        | `Write.CommitFaults`, `Write.PostCommit` | Rename/no-replace failure; committed durability/cleanup/report failure |
+        | `Write.CleanupDurability` | Visible deletion versus crash resurrection |
+        | `Cancel.Boundaries`, `Crash.Boundaries` | Every transition and publication race |
+        | `Concurrency.Cooperating`, `Concurrency.External` | Lock contention, retained external edit, replacement not deleted |
+        | `HTTP.Policy`, `HTTP.Redirect`, `HTTP.Bounds` | TLS/loopback/localhost/consent, no follow-up, deadline/size/proxy/retry |
+        | `V-LOCAL`, `V-LIVE`, `V-COMBINE` | Every finding and gate; no request after blocking local failure |
+        | `Status.Scope` | Every local state, unmanaged success, no network/session claim |
+        | `Output.Warning`, `Output.Contract`, `Output.EPIPE` | Every union/nullability/order/escape/exit/broken-stream branch |
+        | `Repeat.NoOp` | Exact bytes/inode/mtime/artifact count |
+        | `FS.Persistence` | Delta subsequences; successful/failed sync |
+        | `FS.Identity` | Ownership, active obligations, retained names, tombstones, restart |
+        | `FS.BackupAbort` | Abort after ready; replacement; failed cleanup sync |
+        | `FS.CrashImages` | Paired namespace/images; partial stages; complete final config/backup |
+        | `Output.RouteProducer` | Every §6 event, combination, selection state, and exclusive result |
+
+        Schema negatives include:
+
+        - Uncommitted with confirmed config durability.
+        - Overwrite warning without committed conflicts.
+        - Verify passed with not-run.
+        - Status live claim.
+        - Missing credential with request attempted.
+        - Visible deletion called durable without evidence.
+        - Successful result with residue.
+        - Pre-existing backup called invocation-created.
+        - `E_CONFIG_UNREADABLE` or pre-staging cancellation produced as refusal.
+        - Early `E_BACKUP_EXISTS` produced as operational failure absent another operational event.
+        - Late `E_BACKUP_EXISTS` produced as refusal.
+        - Populated selection before input acceptance, or cleared selection after it.
+        - Reporting failure preserving a success/refusal outcome.
+        - A constructor choosing either overlapping pre-commit variant from shape alone.
+
+        ### 9.2 Test placement and pyramid
+
+        **Pure tests**
+
+        `internal/route/opencode_test.go`:
+
+        - Fixture/URL policy, observation predicates, normalization/conflicts/preservation.
+        - Exact numbers and pointers.
+        - Typed route event classification and totality/exclusivity properties.
+        - Selection latch and warning/result constraints.
+
+        **CLI contract tests**
+
+        `cmd/points/main_test.go`:
+
+        - One table row per §6 mapping and each parameterized boundary.
+        - Drive the real command controller with internal dependency fault injection.
+        - Assert full result variant, selection, committed/durability, backup/residue, warnings, phase/code, exit, stdout/stderr.
+        - Assert registry coverage: adding a producer event without a mapping/test fails.
+        - No production fault flags.
+
+        **Filesystem integration**
+
+        `internal/harness/transaction_test.go`:
+
+        - Real safe directory descriptors, locks, links, renames, sync ordering.
+        - F1 ownership transfers, backup-ready abort, rename tombstones, replacement safety.
+        - Exhaustive syscall faults and cleanup outcomes.
+        - A finite model/reference oracle for paired crash choices where appropriate; do not label this physical power-loss evidence.
+
+        **HTTP integration**
+
+        `internal/verify/opencode_test.go`:
+
+        - Real local servers, auth/path assertions, redirect destination receives no request.
+        - Credential, timeout, size, status, catalog, consent, proxy/retry boundaries.
+
+        **Installed binary**
+
+        `tests/e2e/opencode_test.go`, `e2e` tag:
+
+        - Both-model route→status→verify.
+        - Unsupported model, conflict/backup/collision, no-op, consent, redirects.
+        - Lock contention, cancellation, target edit, broken stream.
+        - Public outcomes corresponding to producer partitions that can be exercised without production fault hooks.
+
+        **Actual harness**
+
+        `tests/acceptance/opencode_test.go`, `acceptance` tag, plus full installed flow in the e2e file:
+
+        - Fresh work using generated explicit config.
+        - No `--model` or agent pin bypassing root default.
+        - Responses package/registration loaded.
+        - Real tool-using turn.
+        - Maintenance pins retained.
+        - Sol→Astra telemetry correlated to wire/upstream identity.
+
+        Credential-gated release acceptance fails rather than silently skipping required evidence.
+
+        ### 9.3 Formal acceptance
+
+        Before product Go:
+
+        ```text
+        fuzz docs/spec/points.target.spec.tex
+        make spec
+        ```
+
+        Run ProB separately for invariants, assertions, applicable deadlocks, and reachability.
+
+        Retain all prior required witnesses:
+
+        - Both models and A→B.
+        - Same-provider unsupported and empty selection.
+        - Malformed/incoherent observation, reachable `VerifyFail`.
+        - Missing registration/wrong transport.
+        - Local pass with credential/timeout/catalog/model-absence failure.
+        - Local/live success.
+        - Backup/no-backup/collision.
+        - Unconfirmed backup/config publication.
+        - Unlink followed by failed sync and residue resurrection.
+        - Confirmed config plus cleanup failure.
+        - Replacement retained.
+        - Every public branch.
+
+        Add every F1/F2 witness and every F3 producer class/combination above.
+
+        Mutation checks must generate counterexamples when removing:
+
+        - Backup-before-commit.
+        - File-sync-before-publication.
+        - Destination ownership/cleanup insertion.
+        - Rename-source tombstone.
+        - Backup cleanup-to-retained transfer.
+        - Cleanup directory-sync acknowledgement.
+        - Published-image restoration constraint.
+        - HTTP authorization.
+        - Operational-event precedence in route production.
+
+        Bounds include two supported plus one unsupported model; protected sentinels; passing/failing probes; config/backup/two stages/collision paths; distinct original/candidate/backup/replacement identities; empty/partial/complete images; multiple source/auth valuations; sufficient bounded delta sequence length for complete success and abort traces.
+
+        Record ProB version, exact commands, bounds/valuations, state/transition counts, exhaustion versus truncation, reports, and witness/counterexample traces in Ethos. Deliberate completed/dead states are not erroneous deadlocks.
+
+        ## 10. Bounded implementation plan
+
+        These are mission-contract proposals for the existing Beads/Ethos workflow, not a second tracker. No implementation or delegation was performed here.
+
+        ### 10.1 Formal predecessor: five-path artifact mission
+
+        Worker `gstack-implementer`; evaluator `gstack-reviewer`. No product Go.
+
+        | Exact path | Required change |
+        |---|---|
+        | `docs/spec/points.target.spec.tex` | Raw/coherent/observed split; factored effects; fixture/registration; V2 projection; local/live gates; closed result algebra; exhaustive producer function; corrected ownership and paired crash model/proofs |
+        | `docs/TESTPLAN.md` | All retained/new partitions and pyramid; remove blanket rollback/interruption guarantees |
+        | `DESIGN.md` | Explicit-file scope, registration/filter distinction, ownership, ordered backup, publication/durability/report separation, HTTP/filesystem assumptions |
+        | `docs/adr/0001-routing-not-model-setting.md` | Dated clarification of owned routing overlays/default versus protected agent choices and limited verification scope |
+        | `docs/adr/0004-multi-source-per-harness-routing.md` | Dated Slice 1 refinement for endpoint, exact fixture, backup correction, HTTP consent, native-layering boundary |
+
+        Preserve ADR history.
+
+        Acceptance:
+
+        - Independent design acceptance.
+        - Authoritative spec changed before product code.
+        - Fuzz and ProB evidence with non-vacuous witnesses.
+        - F1–F3 proof/test-partition traceability.
+        - `make check`.
+        - No atomic-pair/global-effective/agent-rewrite/post-commit-rollback contradiction.
+
+        Return model inconsistency to architect/reviewer; transcription defects to implementer.
+
+        Close `points-yy5.1.4` only after its criteria are evidenced. Product Go remains blocked until closure.
+
+        ### 10.2 Product PR and shared execution contract
+
+        P1–P5 remain sequential bounded missions in **one completed Slice 1 PR**, not horizontal-module PRs or independently shippable incomplete checkpoints.
+
+        Each implementation node:
+
+        - Worker `gstack-implementer`, evaluator `gstack-reviewer`.
+        - Maximum three correction rounds.
+        - Consumes accepted predecessor and preceding product node.
+        - Reports first-running working-tree checkpoint, exact current command/result, and every mocked/bypassed seam.
+        - Leader records corresponding green commit after review.
+        - Reruns the connected path whenever a seam changes.
+
+        Install candidate:
+
+        ```sh
+        make install PREFIX="$PWD/.tmp/slice1-install"
+        ```
+
+        Tests consume:
+
+        ```text
+        POINTS_BIN=$PWD/.tmp/slice1-install/bin/points
+        ```
+
+        They use safe owned hierarchies and real local HTTP fixtures, recording expanded non-secret argv/results.
+
+        Common demo:
+
+        ```text
+        $POINTS_BIN route --harness opencode --source bifrost \
+          --model bedrock/gpt-5.6-sol --config P --base-url R --json
+        $POINTS_BIN status --harness opencode --config P --json
+        $POINTS_BIN verify --harness opencode --config P --json
+
+        $POINTS_BIN route --harness opencode --source bifrost \
+          --model openai/gpt-6-astra --config P --base-url R --json
+        $POINTS_BIN status --harness opencode --config P --json
+        $POINTS_BIN verify --harness opencode --config P --json
+        ```
+
+        Tests supply concrete `P`, literal-loopback `R`, and fixture credential through environment.
+
+        ### P1 — First running explicit-file route/status/live-verify path
+
+        Outcome: both exact models traverse CLI, pure normalization, real safe publication, readback, authenticated local catalog request, and output.
+
+        Exact write set:
+
+        ```text
+        cmd/points/main.go
+        cmd/points/main_test.go
+        internal/route/opencode.go
+        internal/route/opencode_test.go
+        internal/harness/opencode.go
+        internal/harness/opencode_test.go
+        internal/harness/transaction.go
+        internal/harness/transaction_test.go
+        internal/harness/transaction_linux.go
+        internal/harness/transaction_darwin.go
+        internal/verify/opencode.go
+        internal/verify/opencode_test.go
+        tests/e2e/opencode_test.go
+        ```
+
+        Shared pure domain/observation types stay with route; harness/verify consume them; CLI composes adapters. No dependency cycle or generic transaction platform.
+
+        ```sh
+        make install PREFIX="$PWD/.tmp/slice1-install"
+        POINTS_BIN="$PWD/.tmp/slice1-install/bin/points" \
+          go test -race -count=1 -tags=e2e ./tests/e2e \
+          -run '^TestOpenCodeWalkingSkeleton$'
+        ```
+
+        Acceptance: absent-file creation, canonical repeat, A→B registration retention, real bearer request, missing credential/no request, unsupported fixture refusal, protected-agent sentinel, schema-valid outputs.
+
+        Seams: process, parser/core, renderer, descriptor-backed publication, snapshot, bounded HTTP, output.
+
+        Omissions: complete conflicts/backups, hostile-input/fault matrix, actual OpenCode/live identity.
+
+        Return core/rendering/CLI defects to P1; governing mismatch to formal predecessor.
+
+        ### P2 — Conflict correction and recoverable backup
+
+        Exact write set:
+
+        ```text
+        cmd/points/main.go
+        cmd/points/main_test.go
+        internal/route/opencode.go
+        internal/route/opencode_test.go
+        internal/harness/opencode.go
+        internal/harness/opencode_test.go
+        internal/harness/transaction.go
+        internal/harness/transaction_test.go
+        internal/harness/transaction_linux.go
+        internal/harness/transaction_darwin.go
+        tests/e2e/opencode_test.go
+        ```
+
+        ```sh
+        make install PREFIX="$PWD/.tmp/slice1-install"
+        POINTS_BIN="$PWD/.tmp/slice1-install/bin/points" \
+          go test -race -count=1 -tags=e2e ./tests/e2e \
+          -run '^TestOpenCode(WalkingSkeleton|ConflictBackup|BackupCollision)$'
+        ```
+
+        Acceptance:
+
+        - Every owned overlay scope.
+        - Exact original bytes/mode.
+        - Backup sync before config publication.
+        - Destination ownership and pre-commit cleanup obligation.
+        - Commit transfer to retained backup.
+        - Exclusive collision, no reuse.
+        - Root-default-only no backup.
+        - Exactly one overwrite warning.
+        - No whole-object destructive merge.
+
+        Seams: installed command through normalizer to real backup link, sync, config commit, status/verify.
+
+        Omissions: exhaustive injected failures and vendor identity.
+
+        Return classification to P2 route code; ordering/ownership to P2 transaction code; contradiction to predecessor.
+
+        ### P3 — Observation, transport, and output contracts
+
+        Exact write set:
+
+        ```text
+        cmd/points/main.go
+        cmd/points/main_test.go
+        internal/route/opencode.go
+        internal/route/opencode_test.go
+        internal/harness/opencode.go
+        internal/harness/opencode_test.go
+        internal/verify/opencode.go
+        internal/verify/opencode_test.go
+        tests/e2e/opencode_test.go
+        ```
+
+        ```sh
+        make install PREFIX="$PWD/.tmp/slice1-install"
+        POINTS_BIN="$PWD/.tmp/slice1-install/bin/points" \
+          go test -race -count=1 -tags=e2e ./tests/e2e \
+          -run '^TestOpenCode(WalkingSkeleton|ConflictBackup|ObservationContract|TransportPolicy|ResultContract)$'
+        ```
+
+        Acceptance:
+
+        - All local/live unions/nullability.
+        - Strict JSON and shape.
+        - Unmanaged status versus verify.
+        - HTTP consent, no redirect follow-up.
+        - Timeout/body/status/auth/catalog distinctions.
+        - No proxy/retry or secret output.
+        - Exact exits.
+        - Exhaustive §6 producer registry, class/phase mapping, selection latch, and schema/CLI cases.
+
+        Seams: hostile bytes through CLI/snapshot; real loopback/TLS/redirect servers; credential environment to actual request.
+
+        Omissions: physical power-loss proof and actual-harness identity.
+
+        Return schema/controller mapping to P3; normalizer defects to P1/P2; formal inconsistency to predecessor.
+
+        ### P4 — Failure, cancellation, ownership, and cleanup durability
+
+        Exact write set:
+
+        ```text
+        cmd/points/main.go
+        cmd/points/main_test.go
+        internal/harness/transaction.go
+        internal/harness/transaction_test.go
+        internal/harness/transaction_linux.go
+        internal/harness/transaction_darwin.go
+        tests/e2e/opencode_test.go
+        ```
+
+        ```sh
+        go test -race -count=1 ./internal/harness \
+          -run '^TestOpenCodeTransaction'
+
+        make install PREFIX="$PWD/.tmp/slice1-install"
+        POINTS_BIN="$PWD/.tmp/slice1-install/bin/points" \
+          go test -race -count=1 -tags=e2e ./tests/e2e \
+          -run '^TestOpenCode(WalkingSkeleton|ConflictBackup|Cancellation|Concurrency|CrashBoundaries|BrokenOutput)$'
+        ```
+
+        Acceptance:
+
+        - Every syscall/failure boundary and producer mapping.
+        - Publication/cancellation race.
+        - Backup-sync failure prevents commit.
+        - Abort after BackupReady executes final-backup cleanup.
+        - Replacement survives cleanup.
+        - Failed cleanup sync reports possible owned resurrection.
+        - Rename-source tombstone and absent-config stage-link cleanup.
+        - Config sync failure reports committed/uncertain unless later evidence confirms durability.
+        - Confirmed config plus cleanup failure remains confirmed.
+        - Committed backup never re-enters cleanup.
+        - Partial stages allowed; final published images complete under the modeled filesystem contract.
+
+        Fault injection remains internal/test-only. Lock contention, process cancellation, target edit, and broken output run through the installed executable.
+
+        Seams: real filesystem/kernel publication/locks and subprocess boundaries with internal fault controls.
+
+        Omission: kill tests are not physical power-loss proof.
+
+        Return transaction to P4, output mapping to P3, model counterexample to predecessor.
+
+        ### P5 — Actual-harness acceptance automation
+
+        Exact write set:
+
+        ```text
+        tests/e2e/opencode_test.go
+        tests/acceptance/opencode_test.go
+        ```
+
+        Full CLI flows stay in e2e; lower-level harness loading/effective projection in acceptance.
+
+        ```sh
+        make install PREFIX="$PWD/.tmp/slice1-install"
+
+        POINTS_BIN="$PWD/.tmp/slice1-install/bin/points" \
+          go test -race -count=1 -tags=e2e ./tests/e2e \
+          -run '^TestOpenCodeLiveIdentity$'
+
+        go test -race -count=1 -tags=acceptance ./tests/acceptance \
+          -run '^TestOpenCodeGeneratedConfig$'
+        ```
+
+        Contract supplies validated live root and credential environment without secret values in evidence.
+
+        Acceptance: both exact models, same explicit target, fresh sessions, no root-default bypass, loaded Responses package/registration, real tool turn, preserved maintenance pins, correlated model/provider/upstream telemetry. Missing release evidence is failure.
+
+        Seams: installed points, actual OpenCode loading/runtime, real source/upstream.
+
+        Return missing automation/evidence to P5; product defects to producing P1–P4. Never change agent pins to force a pass.
+
+        ### Q1 — Independent installed-artifact and real-harness acceptance
+
+        Worker `gstack-qa`; evaluator `gstack-reviewer`; write set empty.
+
+        Run complete tagged suites/live demo against exact candidate. Record candidate identity, OpenCode version, expanded safe commands, projected configuration facts, tool result, correlated upstream identity.
+
+        Acceptance: complete required evidence; no material silently mocked seam.
+
+        Return missing evidence to P5/QA; defects to producing node.
+
+        ### S1 — Credential and config-write security review
+
+        Worker `gstack-security`; evaluator `gstack-architect`; write set empty.
+
+        Review complete diff and traces for path safety, ACLs, ownership, backup secrets, F1 cleanup permissions, HTTP authorization, redirect/proxy/retry behavior, leakage, and fault hooks.
+
+        Acceptance: zero material unresolved findings.
+
+        Return to producing design/implementation node and rerun affected gates.
+
+        ### Final PR gate
+
+        Leader runs:
+
+        ```text
+        make check
+        ```
+
+        Then exact-candidate e2e/acceptance, full-diff reviewer, security acceptance, actual-harness evidence, and current-head CI/review gates from `docs/WORKFLOW.md`.
+
+        Changed code invalidates affected evidence. Ship only the completed reversible Slice 1 PR.
+
+        ### 10.3 Existing out-of-scope follow-up
+
+        The predecessor identified conflicting side/agent-model assumptions in:
+
+        `docs/spec/points.fleet.spec.tex`
+
+        It remains outside the five-path formal predecessor. The leader retains/files the Beads follow-up linked with `discovered-from:points-yy5.1.4`. This does not reopen ownership or authorize protected-agent rewrites.
+
+        ## 11. Evidence and leader handoff
+
+        | Criterion | Evidence/status |
+        |---|---|
+        | Correct mission/round/author | Exact leading mission-023 envelope; current contract read |
+        | Full predecessor consumed | All of `.punt-labs/ethos/missions/m-2026-10-18-022/results.yaml` read |
+        | Evaluator findings consumed | `.tmp/mission022-review.md`, F1–F3 |
+        | Reflection-persistence correction consumed | Mission-022 additive correction JSONL event and supplied YAML projection |
+        | Accepted provenance retained | §1, including historical child/extractor evidence and current sanitized Bead |
+        | F1 design correction | §§8.4–8.6: destination ownership, separate cleanup/retained maps, link/rename updates, required witnesses |
+        | F2 design correction | §§8.7–8.11: finite image choices, paired `CrashState`, both-map `PowerLoss`, completeness assertions |
+        | F3 design correction | §6: exhaustive event table, non-route code exclusion, selection latch, exclusive producer predicates |
+        | Accepted product/security/schemas retained | §§3–7 |
+        | Formal/TTF/mission plan retained | §§8–10 |
+        | Open operator decisions | None |
+        | File/Git/Ethos/PR mutation | None |
+        | Changed-spec/model-check/product execution | Not run; this is a read-only design artifact |
+        | Independent acceptance | Pending evaluator; not claimed by worker |
+
+        **Leader handoff:** validate this result against the actual mission-023 child session and exact envelope, persist the complete artifact, dispatch `gstack-reviewer`, and persist that evaluator’s reflection **before** terminal close. Acceptance authorizes only the bounded formal-artifact implementation mission. It does not waive fuzz/ProB or permit product Go before `points-yy5.1.4` closes.

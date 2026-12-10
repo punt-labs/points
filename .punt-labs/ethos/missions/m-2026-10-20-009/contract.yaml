@@ -1,0 +1,32 @@
+mission_id: m-2026-10-20-009
+status: closed
+type: implement
+created_at: "2026-10-20T12:22:18Z"
+updated_at: "2026-10-20T12:34:15Z"
+closed_at: "2026-10-20T12:34:15Z"
+leader: claude
+worker: gstack-implementer
+evaluator:
+    handle: gstack-reviewer
+    pinned_at: "2026-10-20T12:22:18Z"
+    hash: 88ecc72be07579df04d8892d37d70adffa65c0f4bb4cb8925f5d72612d4176fb
+inputs:
+    ticket: points-yy5.1.4.1.6
+write_set:
+    - Makefile
+    - .bin/generate-spec-prob.py
+    - .bin/test-spec-prob-scenarios.sh
+success_criteria:
+    - No spec-prob-a-diagnose target or diagnose CLI surface remains
+    - All mission-006 smoke generator/validator behavior remains intact
+    - All mission-006 fake smoke, DOT, marker, concurrency, and interruption regressions remain intact
+    - No preserved evidence or unrelated formal predecessor edits are changed
+    - spec-prob, test-spec-prob, and check pass after cleanup
+budget:
+    rounds: 1
+    reflection_after_each: true
+current_round: 1
+round_decisions:
+    version: 1
+    entries: []
+context: 'Mandatory cleanup after accepted m-2026-10-20-008 evidence. Remove all and only mission-007/008 diagnostic-only repository surfaces listed in `.tmp/scenario-a-diagnose-correction-review.md`: Makefile spec-prob-a-diagnose target/phony; generator DIAGNOSTIC constants/variants, filesystem_constant_semantics, diagnostic render/validate/generate/classify/finalize helpers, write_json_exclusive if unused, and three parser registrations; shell diagnostic generation/assertions/real-fuzz loop, diagnostic fake-ProB branches, run_diagnose, and diagnostic cases. Preserve all mission-006 Scenario A smoke generation, validation, fake smoke regressions, spec-prob-a-smoke, and test-spec-prob. Do not touch preserved evidence directories, authoritative spec/docs/product Go, or unrelated branch edits. Run allowed gates; leader runs test-spec-prob. No Git/Beads/Ethos/PR mutation.'

@@ -1,0 +1,74 @@
+results:
+    - mission: m-2026-10-20-006
+      round: 1
+      created_at: "2026-10-20T11:45:46Z"
+      author: gstack-implementer
+      verdict: fail
+      confidence: 0.99
+      files_changed: []
+      evidence:
+        - name: Existing baseline and repository gates
+          status: pass
+        - name: Focused harness regressions
+          status: fail
+        - name: Concrete Scenario A initialization
+          status: fail
+        - name: Lifecycle witness
+          status: fail
+      prose: |
+        Round one built the bounded Make-first harness but did not meet acceptance.
+        Real evidence is preserved at .tmp/opencode/spec-prob-a.WJEbRLbK.
+        The smallest formal blocker is setup_constants_fails before initialization.
+        A separate validator/fixture defect is reproducible from make test-spec-prob:
+        DOT labels encode line separators as literal backslash-n, while field matching
+        uses a word boundary that only recognizes the first field. Full worker artifact:
+        .tmp/scenario-a-smoke-worker-round1.md.
+    - mission: m-2026-10-20-006
+      round: 2
+      created_at: "2026-10-20T11:58:51Z"
+      author: gstack-implementer
+      verdict: fail
+      confidence: 1
+      files_changed:
+        - path: Makefile
+          added: 61
+          removed: 0
+        - path: .bin/generate-spec-prob.py
+          added: 876
+          removed: 0
+        - path: .bin/test-spec-prob-scenarios.sh
+          added: 278
+          removed: 0
+        - path: docs/TESTPLAN.md
+          added: 164
+          removed: 198
+        - path: DESIGN.md
+          added: 208
+          removed: 1
+        - path: docs/WORKFLOW.md
+          added: 14
+          removed: 0
+      evidence:
+        - name: make spec
+          status: pass
+        - name: preserved make spec-prob
+          status: pass
+        - name: make test-spec-prob including missing/duplicate DOT fields and marker order/kind regressions
+          status: pass
+        - name: make check
+          status: pass
+        - name: make check-dev
+          status: pass
+        - name: real make spec-prob-a-smoke concrete initialization
+          status: fail
+        - name: required lifecycle witness and endpoint
+          status: fail
+      open_questions:
+        - Which finite constant or initializer constraint causes ProB FINALISE SETUP_CONSTANTS to fail?
+      prose: |
+        Round two corrected validator, fixtures, ordered marker validation, and stale TESTPLAN material.
+        Leader ran make test-spec-prob successfully. Real smoke evidence at
+        .tmp/opencode/spec-prob-a.7tG2OK7N again reports setup_constants_fails and
+        produces no init.states.dot; lifecycle was not run. No semantic correction
+        was guessed. Full worker artifact: .tmp/scenario-a-smoke-worker-round2.md.
+        Files_changed are cumulative mission paths against the branch base.

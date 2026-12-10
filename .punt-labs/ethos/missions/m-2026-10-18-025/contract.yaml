@@ -1,0 +1,31 @@
+mission_id: m-2026-10-18-025
+status: failed
+type: implement
+created_at: "2026-10-18T19:09:01Z"
+updated_at: "2026-10-18T20:02:40Z"
+closed_at: "2026-10-18T20:02:40Z"
+leader: claude
+worker: gstack-implementer
+evaluator:
+    handle: gstack-reviewer
+    pinned_at: "2026-10-18T19:09:01Z"
+    hash: 88ecc72be07579df04d8892d37d70adffa65c0f4bb4cb8925f5d72612d4176fb
+inputs:
+    ticket: points-yy5.1.4
+write_set:
+    - docs/spec/points.target.spec.tex
+    - docs/TESTPLAN.md
+    - DESIGN.md
+    - docs/adr/0001-routing-not-model-setting.md
+    - docs/adr/0004-multi-source-per-harness-routing.md
+success_criteria:
+    - Update authoritative target spec with raw/coherent/observed split, exact fixture/registration semantics, factored route effects/refusals, complete local/live verification and public result algebra
+    - Encode F1 destination ownership/cleanupDue/retainedResults/tombstones, F2 finite paired namespace-image CrashState/PowerLoss, and F3 exhaustive total/exclusive route producer model and proof obligations
+    - Update TESTPLAN with all accepted TTF partitions, pyramid, formal witnesses/mutation checks, and pre-/post-commit/crash boundaries
+    - Update DESIGN and dated ADR-0001/0004 clarifications for explicit-file V2 ownership, protected agents, backup ordering, HTTP consent, verification limits, and bounded delivery nodes
+    - Run fuzz, make spec, separate ProB checks/witnesses, make check; report exact commands/results and any model limitation without weakening acceptance
+budget:
+    rounds: 3
+    reflection_after_each: true
+current_round: 3
+context: Implement the independently accepted complete formal design from Ethos mission m-2026-10-18-023. Read its full result and stop reflection, plus authoritative target spec first. Transcribe the accepted design into exactly the five write-set artifacts; preserve ADR history with dated clarifications. No Go/product implementation, no fleet-spec expansion, no Git/Ethos/PR/Beads mutation. Changed target Z must be fuzzed and separately checked with installed ProB for invariants/assertions/applicable deadlocks/reachability, explicit witnesses, finite bounds/valuations, explored counts, exhaustion/truncation, and mutation-counterexample obligations. Return edits and exact evidence to leader. The post-dispatch prompt supplies the allocated mission envelope.

@@ -1,0 +1,60 @@
+results:
+    - mission: m-2026-09-01-007
+      round: 1
+      created_at: "2026-09-01T14:24:41Z"
+      author: adb
+      verdict: escalate
+      confidence: 1
+      files_changed: []
+      evidence:
+        - name: shellcheck -x -P SCRIPTDIR (all .bin/*.sh)
+          status: pass
+        - name: markdownlint-cli2 CLAUDE.md .claude/rules/*.md
+          status: pass
+        - name: markdownlint-cli2 .bin/README.md .bin/CLAUDE.md (not part of the meta-repo gate, checked anyway)
+          status: pass
+        - name: pytest .bin/session/test_scrub.py .bin/test_scrub_local_state.py
+          status: pass
+        - name: mypy --strict on scrub.py, test_scrub.py, test_scrub_local_state.py
+          status: pass
+        - name: ruff check + ruff format --check on all touched .py files
+          status: pass
+        - name: health/script-safety.py — scrub-local-state.sh and sanitize-profanity.sh show zero violations
+          status: pass
+        - name: manual dry-run/--apply/binary-skip/protected-filename verification against real .tmp/ fixtures
+          status: pass
+      open_questions:
+        - 'Request write_set expansion: the contract''s write_set (.bin/session/sanitize-profanity.sh, .bin/session/test_scrub.py, .bin/README.md, .bin/CLAUDE.md, CHANGELOG.md) omits the mission''s primary deliverables. All four commits below sit outside it: .bin/scrub-local-state.sh (the new script itself — success criterion 1), .bin/session/scrub.py (needed the new email/home-path/hostname PII categories — success criterion 1''s ''scrubs profanity and PII'' requirement, reusing session/scrub.py per the mission context), and .bin/test_scrub_local_state.py (the new script''s own test file — success criterion 5).'
+      prose: |
+        All five success criteria are implemented, tested, and pushed to
+        chore/scrub-local-state (4 commits, all green on shellcheck/markdownlint/
+        pytest/mypy/ruff). I flagged the write_set gap to the leader via
+        SendMessage before starting implementation and proceeded anyway per their
+        direct task instructions rather than blocking a round on it — this
+        escalate result is that same flag going through the ethos channel too,
+        since `ethos mission result` refuses a `pass` verdict for files outside
+        the declared write_set.
+
+        Commits on chore/scrub-local-state (branch pushed, no PR opened per
+        instructions):
+          1. 801847e feat(.bin/session): add PII detection to scrub.py
+             — touches .bin/session/scrub.py, .bin/session/test_scrub.py
+          2. 309579e fix(.bin/session): make sanitize-profanity.sh portable to GNU sed
+             — touches .bin/session/sanitize-profanity.sh (in write_set)
+          3. d66a82f chore(.bin/session): add --help handler to sanitize-profanity.sh
+             — touches .bin/session/sanitize-profanity.sh (in write_set)
+          4. 64d96ae feat(.bin): add scrub-local-state.sh, the local-state PII/profanity scrubber
+             — touches .bin/scrub-local-state.sh, .bin/test_scrub_local_state.py
+          5. bd72a27 docs(.bin): catalog scrub-local-state.sh and document the CHANGELOG entries
+             — touches .bin/README.md, .bin/CLAUDE.md, CHANGELOG.md (all in write_set)
+
+        Recommend expanding write_set to add .bin/scrub-local-state.sh,
+        .bin/session/scrub.py, and .bin/test_scrub_local_state.py, then either
+        re-running this result submission as a pass or ruling the mission
+        reviewed-and-closed directly from the branch. Separately: `make check`
+        in this repo fails on check-catalog-pins (stale upstream version pins
+        for quarry/vox/punt-kit/prfaq/z-spec in .docs/projects-catalog.md) — this
+        predates my branch (present at main@a74fbfc, the branch point) and
+        touches no file I changed; flagging it as a known, unrelated pre-existing
+        issue rather than silently ignoring it, but did not fix it in this branch
+        since .docs/projects-catalog.md is outside this mission's scope entirely.

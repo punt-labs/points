@@ -1,0 +1,34 @@
+mission_id: m-2026-10-18-017
+status: escalated
+type: design
+created_at: "2026-10-18T18:01:30Z"
+updated_at: "2026-10-18T18:07:05Z"
+closed_at: "2026-10-18T18:07:05Z"
+leader: claude
+worker: gstack-architect
+evaluator:
+    handle: gstack-reviewer
+    pinned_at: "2026-10-18T18:01:30Z"
+    hash: 88ecc72be07579df04d8892d37d70adffa65c0f4bb4cb8925f5d72612d4176fb
+inputs:
+    ticket: points-yy5.1.4
+write_set:
+    - docs/spec/points.target.spec.tex
+    - DESIGN.md
+    - docs/TESTPLAN.md
+    - docs/adr/0001-routing-not-model-setting.md
+    - docs/adr/0004-multi-source-per-harness-routing.md
+success_criteria:
+    - Propose precise Z schema refactor separating raw observed state from coherent Config and make VerifyFail/refusal witnesses reachable/non-vacuous
+    - 'Propose current OpenCode V2 rendering/ownership schema: providers/settings/Responses/models/root default/literal credential; model registration distinct from picker view; agents/session/unrelated declarations preserved'
+    - Define exact two-model fixture membership, A->B route switch, explicit path/base URL, stable local/live findings and all non-destructive failure partitions
+    - Map required TTF/test-plan/ADR/DESIGN updates plus fuzz and ProB evidence needed before implementation
+    - Return artifact-ready design with substantive operator decisions flagged; do not edit or mutate Git/Ethos/PRs
+budget:
+    rounds: 2
+    reflection_after_each: true
+current_round: 1
+round_decisions:
+    version: 1
+    entries: []
+context: 'Read-only formal design mission. Do not edit files; return a structured proposed design/spec change to leader, who will persist accepted artifacts through a later implementer mission. Inputs: ratified points-yy5.1 contract and product mission m-2026-10-18-009 rounds/reflection; target Z spec; DESIGN; TESTPLAN; ADR-0001/0004; current OpenCode V2 docs/evidence. Decisions fixed: explicit --config PATH; explicit --base-url URL; fixture models exactly bedrock/gpt-5.6-sol and openai/gpt-6-astra; literal {env:BIFROST_VK}; verify local+bounded live and zero only when both pass; full unit/integration/installed-binary/actual-OpenCode/live-identity pyramid. No product implementation. Specialists return result content; leader records; evaluator reflects.'

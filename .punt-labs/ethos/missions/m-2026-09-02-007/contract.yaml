@@ -1,0 +1,32 @@
+mission_id: m-2026-09-02-007
+status: closed
+type: implement
+created_at: "2026-09-02T13:17:38Z"
+updated_at: "2026-09-02T14:05:49Z"
+closed_at: "2026-09-02T14:05:49Z"
+leader: claude
+worker: adb
+evaluator:
+    handle: djb
+    pinned_at: "2026-09-02T13:17:38Z"
+    hash: 312c243927c1f796362b44d8261baa86c2fde9c2d8dc2e5ce149f7fff653d623
+inputs:
+    ticket: punt-4wd
+write_set:
+    - .bin/audit-catalog-pins.sh
+    - Makefile
+    - README.md
+    - .tmp/wt-4wd2
+success_criteria:
+    - 'Default behavior: on drift, apply the fix in place, print one line per updated project (old -> new) plus a prominent notice that the working tree changed and the diff should be committed with the current work, and exit 0. When all pins are current, behavior and output are unchanged from today and no file is written (idempotent — prove no mtime/content change on the all-current path).'
+    - 'A --check-only flag preserves today''s non-mutating behavior: report drift, exit 1, write nothing. Fetch/API errors always exit non-zero and never mask results, in both modes. The existing --fix flag remains accepted (now equivalent to the default) so nothing that calls it breaks.'
+    - Makefile check-catalog-pins target keeps working with the new default; make check on an all-current tree stays green and side-effect free.
+    - 'Verification evidence in the mission result: (a) doctored-pin scratch run under .tmp/wt-4wd2 showing auto-fix + exit 0 + real diff; (b) same doctored copy with --check-only showing exit 1 and zero writes; (c) all-current run showing no writes; (d) make check output green.'
+    - shellcheck -x clean; make check exits 0 before every commit; README.md (workspace doc) updated to describe the self-refresh behavior.
+    - Commit incrementally — one commit per logical step (file group, single concern, or single PR-equivalent slice). Each commit must pass make check. Do not accumulate more than 30 minutes of uncommitted changes.
+    - Use git worktree .tmp/wt-4wd2 off origin/main, branch feat/catalog-self-refresh, push the branch; no PR; no CHANGELOG.md or .bin/README.md edits.
+budget:
+    rounds: 2
+    reflection_after_each: true
+current_round: 2
+context: 'Bead punt-4wd, note field has the ruling (run: bd show punt-4wd). Operator design ruling 2026-09-02: the catalog refreshes itself AT POINT OF USE — no scheduled workflow, no bot PRs (your previous mission m-2026-09-02-006 built that; it is closed as superseded and its branch will not ship). New design: .bin/audit-catalog-pins.sh becomes self-healing by default. When run (including via make check-catalog-pins inside make check), drift is auto-fixed in place, loudly reported, and the run exits 0 — the refreshed catalog rides whatever branch the operator is on. Work in a git worktree at .tmp/wt-4wd2 branched from origin/main; branch feat/catalog-self-refresh; push but do NOT create a PR. Do NOT edit CHANGELOG.md or .bin/README.md (leader authors both; .bin/README.md is also inside another active mission''s write-set). First clean up your old worktree: git worktree remove .tmp/wt-4wd and delete the local feat/catalog-pins-workflow branch ref if present (the remote branch stays as archive for now).'

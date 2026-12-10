@@ -1,0 +1,27 @@
+mission_id: m-2026-10-19-006
+status: failed
+type: implement
+created_at: "2026-10-19T13:30:01Z"
+updated_at: "2026-10-19T14:09:24Z"
+closed_at: "2026-10-19T14:09:24Z"
+leader: claude
+worker: gstack-implementer
+evaluator:
+    handle: gstack-reviewer
+    pinned_at: "2026-10-19T13:30:01Z"
+    hash: 88ecc72be07579df04d8892d37d70adffa65c0f4bb4cb8925f5d72612d4176fb
+inputs:
+    ticket: points-yy5.1.4.1.2.1.1.1.1.1.2.1.1
+write_set:
+    - .tmp/mission037/static-harness
+success_criteria:
+    - Complete externally bound authority/input closure including current/final-review artifacts
+    - Descriptor-native executable identity survives through launch and candidates remain anchored
+    - Lease-checked context interfaces revoke all retained calls/globals before descriptor close
+    - Runner operations use accepted managed-signal semantics only while active and restore host state safely
+    - Exact inherited module hashes; independent static stop; no execution
+budget:
+    rounds: 2
+    reflection_after_each: true
+current_round: 2
+context: 'Static-only bootstrap lifetime/authority successor from m036 pivot; Beads child creation is pending hosted-Dolt recovery. Consume m036 exact assembly/review and accepted m031/m032 artifacts. Fresh root. Preserve four accepted module bytes. Correct only bootstrap/authority/approval: literal transitive input map includes all consumed m030-m037 contracts/results/reflections/artifacts and predeclared final review path; descriptor-native candidate identity through inventory/revalidation/launch via anchored adapter with no Path.resolve fallback; context-managed lease-checked interfaces only, no raw module exposure, revoke globals before fd close and reject retained references; call-scoped accepted runner signal handlers installed/restored under mask with pending events preserved; complete strict pending approval closure. No fixtures/execution/Python/shell/tracked/prior-root mutation.'

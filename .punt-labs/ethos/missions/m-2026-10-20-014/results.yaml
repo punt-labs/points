@@ -1,0 +1,32 @@
+results:
+    - mission: m-2026-10-20-014
+      round: 1
+      created_at: "2026-10-20T13:09:36Z"
+      author: gstack-implementer
+      verdict: pass
+      confidence: 1
+      files_changed:
+        - path: .tmp/opencode/byteprefix-transitivity-ab-20261020/control.tex
+          added: 100
+          removed: 0
+        - path: .tmp/opencode/byteprefix-transitivity-ab-20261020/treatment.tex
+          added: 102
+          removed: 0
+        - path: .tmp/opencode/byteprefix-transitivity-ab-20261020/experiment.md
+          added: 63
+          removed: 0
+      evidence:
+        - name: control byte-identical to accepted antisymmetry treatment
+          status: pass
+        - name: treatment differs only by authoritative transitivity
+          status: pass
+        - name: real fuzz parses both arms
+          status: pass
+        - name: both ProB arms complete setup and initialization non-vacuously
+          status: pass
+      prose: |
+        Both arms pass identically under ProB 1.15.1 with STATES 3,
+        TOTAL_TRANSITIONS 2, INITIALISATION 1, and SETUP_CONSTANTS 1. Byte-prefix
+        transitivity is not independently sufficient under this cumulative baseline.
+        Evidence is under .tmp/opencode/byteprefix-transitivity-ab-20261020. Full
+        worker artifact: .tmp/byteprefix-transitivity-ab-worker.md.

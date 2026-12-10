@@ -1,0 +1,34 @@
+results:
+    - mission: m-2026-10-20-010
+      round: 1
+      created_at: "2026-10-20T12:39:45Z"
+      author: gstack-implementer
+      verdict: pass
+      confidence: 1
+      files_changed:
+        - path: .tmp/opencode/fileimage-axiom-ab-20261020/control.tex
+          added: 84
+          removed: 0
+        - path: .tmp/opencode/fileimage-axiom-ab-20261020/treatment.tex
+          added: 87
+          removed: 0
+        - path: .tmp/opencode/fileimage-axiom-ab-20261020/experiment.md
+          added: 60
+          removed: 0
+      evidence:
+        - name: treatment differs only by exact authoritative unique-existence axiom
+          status: pass
+        - name: real fuzz parses control and treatment
+          status: pass
+        - name: control real ProB constant setup and initialization
+          status: pass
+        - name: treatment real ProB constant setup and initialization
+          status: pass
+      prose: |
+        Both specimens pass identically under ProB 1.15.1: STATES 3,
+        TOTAL_TRANSITIONS 2, INITIALISATION 1, SETUP_CONSTANTS 1, with no invariant
+        violation. The unique-existence FileImage axiom is therefore not independently
+        responsible under this exact fixed valuation. No conclusion follows for its
+        interactions with omitted predicates. Evidence, hashes, and commands are under
+        .tmp/opencode/fileimage-axiom-ab-20261020. Full worker artifact:
+        .tmp/fileimage-axiom-ab-worker.md.

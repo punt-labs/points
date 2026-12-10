@@ -1,0 +1,34 @@
+mission_id: m-2026-10-18-021
+status: abandoned
+type: design
+created_at: "2026-10-18T18:46:23Z"
+updated_at: "2026-10-18T18:46:43Z"
+closed_at: "2026-10-18T18:46:43Z"
+leader: claude
+worker: gstack-architect
+evaluator:
+    handle: gstack-reviewer
+    pinned_at: "2026-10-18T18:46:23Z"
+    hash: 88ecc72be07579df04d8892d37d70adffa65c0f4bb4cb8925f5d72612d4176fb
+inputs:
+    ticket: points-yy5.1.4
+write_set:
+    - docs/spec/points.target.spec.tex
+    - DESIGN.md
+    - docs/TESTPLAN.md
+    - docs/adr/0001-routing-not-model-setting.md
+    - docs/adr/0004-multi-source-per-harness-routing.md
+success_criteria:
+    - Durably cite exact child session, extractor invocation/result, and current sanitized Bead acceptance/decisions
+    - Define complete discriminated route/status/verify/warning/residual schemas, nullability, outcomes/not_run reasons, human/JSON rendering, and exit mapping
+    - Define executable formal visible/durable namespace model for link/rename/unlink/sync/crash and cleanup identity/durability claims
+    - Decompose product implementation into bounded mission nodes within one slice PR, each with exact write set, running command/evidence, seams, and return point
+    - Return exact mission/round/author envelope with no operator decisions or implementation ambiguity
+budget:
+    rounds: 1
+    reflection_after_each: true
+current_round: 1
+round_decisions:
+    version: 1
+    entries: []
+context: 'Final bounded design correction after evaluator review of mission 019. Consume full mission-019 result/reflection and exact current Bead projection supplied by leader at .tmp/points-yy5.1.4-sanitized.json. Provenance to include: worker child session ses_eafb28b13ffeKvyJWRWYtrDD3H; validated extraction command `.bin/extract-subagent-result.sh ses_eafb28b13ffeKvyJWRWYtrDD3H m-2026-10-18-019 1 gstack-architect .tmp/mission019-design.md`; extractor success was observed and wrong mission/round controls rejected. Correct exactly four findings: (1) durable correlation evidence in design handoff; (2) exact discriminated schemas/nullability/enums/rendering/exit mapping for route/status/verify warnings/residuals/live not_run; (3) formal visible vs durable namespace/persistence/deletion model with crash restoration and owned identity; (4) split later product work into explicit bounded mission nodes with write sets, commands, evidence and return points while retaining one end-to-end PR slice. No new operator decisions. Return complete superseding delta with exact leading envelope mission m-2026-10-18-020 round 1 author gstack-architect. Read-only; no mutations. Leader persists via validated extractor; evaluator reflects.'

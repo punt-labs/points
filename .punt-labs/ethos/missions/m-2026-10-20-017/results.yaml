@@ -1,0 +1,36 @@
+results:
+    - mission: m-2026-10-20-017
+      round: 1
+      created_at: "2026-10-20T13:36:27Z"
+      author: gstack-implementer
+      verdict: pass
+      confidence: 1
+      files_changed:
+        - path: .tmp/opencode/valued-carriers-ab-20261020/control.tex
+          added: 130
+          removed: 0
+        - path: .tmp/opencode/valued-carriers-ab-20261020/treatment.tex
+          added: 135
+          removed: 0
+        - path: .tmp/opencode/valued-carriers-ab-20261020/experiment.md
+          added: 62
+          removed: 0
+      evidence:
+        - name: control byte-identical to accepted namespace/delta treatment
+          status: pass
+        - name: treatment adds exactly four singleton valued carriers/properties
+          status: pass
+        - name: real fuzz parses both arms
+          status: pass
+        - name: control completes setup and initialization non-vacuously
+          status: pass
+        - name: treatment reproduces setup_constants_fails before initialization
+          status: pass
+      prose: |
+        Control passes with STATES 3, INITIALISATION 1, and SETUP_CONSTANTS 1.
+        Treatment adds only ModelId/Provider/Source/JSONPointer singleton carriers and
+        reproduces setup_constants_fails at FINALISE SETUP_CONSTANTS. This isolates
+        the four-carrier group or its interaction with retained context, not an atomic
+        member. Next split is routing trio versus JSONPointer. Evidence is under
+        .tmp/opencode/valued-carriers-ab-20261020. Full worker artifact:
+        .tmp/valued-carriers-ab-worker.md.

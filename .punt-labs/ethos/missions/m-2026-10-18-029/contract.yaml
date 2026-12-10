@@ -1,0 +1,27 @@
+mission_id: m-2026-10-18-029
+status: failed
+type: implement
+created_at: "2026-10-18T21:39:10Z"
+updated_at: "2026-10-18T22:03:55Z"
+closed_at: "2026-10-18T22:03:55Z"
+leader: claude
+worker: gstack-implementer
+evaluator:
+    handle: gstack-reviewer
+    pinned_at: "2026-10-18T21:39:10Z"
+    hash: 88ecc72be07579df04d8892d37d70adffa65c0f4bb4cb8925f5d72612d4176fb
+inputs:
+    ticket: points-yy5.1.4.1.2.1
+write_set:
+    - docs/TESTPLAN.md
+success_criteria:
+    - Target spec hash and authoritative filesystem block hash remain exact
+    - Canonical format-6 generator deterministically emits ten expression definitions and included semantics checker without searched filesystem constants or promoted helper operation
+    - Control/M1/M2 deterministic manifest/hash/anchor/inventory gates remain exact; generated specs fuzz under leader
+    - Leader ProB after worker completes setup and exact 84/31 topology, normal witness, exhaustion/coverage, 9 negatives, M1/M2/M2-crash histories
+    - No B-E/M3/M4/source operation/Go expansion; make check and diff gate pass
+budget:
+    rounds: 3
+    reflection_after_each: true
+current_round: 3
+context: 'Narrow projection-transform successor. Authoritative target spec is read-only and must remain SHA-256 6140dbafa54bc4af8898d3ab15b8e34df45860ab58458c69575f7934780337be; definitions.filesystem block dd963c88825c5ad9e8ee2d47b4e74b87c5165e04fb48b960aeb2b1de6463b103. Consume m028 round-3 pivot artifact .tmp/mission028-review-round3.md. Edit TESTPLAN generator only: do not byte-copy definitions.filesystem into projection. Parse/validate eight abstract primitive declarations, generic source axioms, and applyDelta/refs definitions. Generate scenario scope first, then ten deterministic Z `==` definitions with exact finite tables; copy applyDelta/refs definitions byte-for-byte. Generate and declaration-include no-field ScenarioAFilesystemSemantics containing source type memberships and generic axioms, suppressing operation promotion. Format 6 manifests separately record source/block hashes, transform ID, projection definition hash, eight abstract constants, ten definitions; assert no generated axdef/single `=` for ten names and exactly one `==` each. Preserve all topology/semantics/anchors. Worker cannot python/probcli; run permitted markdown/repo gates.'

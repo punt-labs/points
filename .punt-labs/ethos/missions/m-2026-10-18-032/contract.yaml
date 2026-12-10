@@ -1,0 +1,26 @@
+mission_id: m-2026-10-18-032
+status: closed
+type: design
+created_at: "2026-10-18T22:56:23Z"
+updated_at: "2026-10-18T23:16:07Z"
+closed_at: "2026-10-18T23:16:07Z"
+leader: claude
+worker: gstack-architect
+evaluator:
+    handle: gstack-reviewer
+    pinned_at: "2026-10-18T22:56:23Z"
+    hash: 88ecc72be07579df04d8892d37d70adffa65c0f4bb4cb8925f5d72612d4176fb
+inputs:
+    ticket: points-yy5.1.4.1.2.1.1.1.1
+write_set:
+    - docs/TESTPLAN.md
+success_criteria:
+    - Supply executable strict preflight validator reused by admission with exact approved process mapping and complete schemas
+    - Supply exhaustive process-state consistency predicates that reject contradictory but type-correct evidence before clean_success
+    - Supply exact ledger inventory/schema/path binding and irreversible poison behavior for every mismatch
+    - Retain all accepted supervision/integration/recombination code and authorize only isolated synthetic tests after independent stop
+budget:
+    rounds: 2
+    reflection_after_each: true
+current_round: 2
+context: 'Read-only bounded correction to m031 accepted harness. Consume complete m031 round-2 addendum and escalation .tmp/mission031-review-round2.md. Change exactly three mechanisms: strict complete preflight completion validator with exact process name/tool/argv/executable/deadline/launch/reap/freeze mapping; full process state-machine consistency validation (trigger/final cause, return/signal, timing/deadline, TERM/KILL evidence, observation chronology, name-tool); exact ledger inventory and started/safe schema/path binding rejecting unknown/orphan/cross-bound files and poisoning root. Retain all other m030/m031 code. Provide synthetic test matrix/fixtures but no execution. No model/edit/product work.'

@@ -1,0 +1,33 @@
+mission_id: m-2026-10-19-001
+status: escalated
+type: audit
+created_at: "2026-10-19T06:51:52Z"
+updated_at: "2026-10-19T07:11:12Z"
+closed_at: "2026-10-19T07:11:12Z"
+leader: claude
+worker: gstack-security
+evaluator:
+    handle: gstack-reviewer
+    pinned_at: "2026-10-19T06:51:52Z"
+    hash: 88ecc72be07579df04d8892d37d70adffa65c0f4bb4cb8925f5d72612d4176fb
+inputs:
+    ticket: points-yy5.1.4.1.2.1.1.1.1.1.1
+write_set:
+    - .bin/check-agent-tool-smoke.sh
+    - .bin/check-dev-config.sh
+    - .opencode/agents/gstack-implementer.md
+    - .opencode/agents/gstack-reviewer.md
+    - docs/WORKFLOW.md
+success_criteria:
+    - No wildcard, inline Python, alternate root/script, command chaining, or harness-switch authority is introduced
+    - Exact allowed run/verify/compile commands suffice for accepted scratch mission and regression probes prove allow+deny boundaries
+    - Shell smoke remains portable and cleanup/signal safe per Qodo rules 4081942 and 4081955
+    - Return actionable findings or stop recommendation; read-only
+budget:
+    rounds: 1
+    reflection_after_each: true
+current_round: 1
+round_decisions:
+    version: 1
+    entries: []
+context: Read-only security review of leader-authored root fix in worktree ~/Coding/personal/.tmp/opencode/points-gstack-synthetic-permission. User explicitly required staying in OpenCode and fixing gstack agent. Review exact shell permission resources, wildcard/metacharacter escape risk, actual OpenCode glob semantics, smoke positive/negative coverage, reviewer harness-authority guardrail, Qodo ERROR rules 4081942/4081955, and whether any broader permission than accepted m033 synthetic matrix is granted. Evidence already passes make check-dev, make check, and focused live check-agent-tool-smoke. Do not edit/Git/Ethos/PR/Beads mutation. Return artifact with envelope allocated post-dispatch.

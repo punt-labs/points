@@ -1,0 +1,32 @@
+mission_id: m-2026-09-02-005
+status: closed
+type: implement
+created_at: "2026-09-02T13:10:29Z"
+updated_at: "2026-09-02T13:44:21Z"
+closed_at: "2026-09-02T13:44:21Z"
+leader: claude
+worker: adb
+evaluator:
+    handle: mdm
+    pinned_at: "2026-09-02T13:10:29Z"
+    hash: a532fcdb152c76185524a96d4ff9a1860ed24808a9e998bfb0a949ebb732c173
+inputs:
+    ticket: punt-b25
+write_set:
+    - .bin/audit-install-shas.sh
+    - .bin/README.md
+    - CHANGELOG.md
+    - .tmp/wt-b25
+success_criteria:
+    - 'Correctness: for every audited entry, staleness is decided by comparing the VERSION delivered by the pinned installer (fetched at the pinned ref from GitHub) against the latest release version — never by SHA identity with the tag commit.'
+    - 'Source of truth: audit the published files on origin default branches (install-all.sh in punt-labs/.github, each repo README.md), not local checkouts; if local checkouts are also checked, report local-behind-origin as a distinct condition clearly separated from published staleness.'
+    - 'Coverage: add lux, z-spec, and the claude-plugins pin inside install-all.sh to the audited set.'
+    - 'Verification evidence in the mission result: run the fixed script against today''s state and show 0 stale (known-good baseline per punt-b25); then prove detection still works by doctoring one pin in a scratch copy under .tmp/wt-b25 and showing it flagged.'
+    - shellcheck -x clean; make check exits 0 before every commit; .bin/README.md row updated if flags/behavior changed; CHANGELOG.md Fixed entry added.
+    - Commit incrementally — one commit per logical step (file group, single concern, or single PR-equivalent slice). Each commit must pass make check. Do not accumulate more than 30 minutes of uncommitted changes.
+    - Use git worktree .tmp/wt-b25 off origin/main, branch fix/audit-install-shas, push the branch; do not open a PR.
+budget:
+    rounds: 2
+    reflection_after_each: true
+current_round: 2
+context: 'Bead punt-b25 (run: bd show punt-b25). audit-install-shas.sh produced 8 false-positive STALE reports on 2026-09-02. Two defects: (1) it requires pin SHA == release-tag SHA, but the release process pins the VERSION-bump commit, which is generally a different commit that still delivers the latest version; (2) it reads local sibling checkouts and the local .github/install-all.sh, which can be behind origin. Evidence method that produced ground truth: fetch the pinned install.sh blob (gh api repos/punt-labs/<repo>/contents/install.sh?ref=<pin> with Accept: application/vnd.github.raw) and read its VERSION= line, compare to the latest release tag. Work in a git worktree at .tmp/wt-b25 branched from origin/main; branch name fix/audit-install-shas; push the branch but do NOT create a PR (leader creates it). This is the punt-labs workspace meta-repo: quality gate is make check (shellcheck on .bin, markdownlint, check-catalog-pins).'

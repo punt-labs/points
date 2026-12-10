@@ -1,0 +1,28 @@
+mission_id: m-2026-10-18-027
+status: failed
+type: implement
+created_at: "2026-10-18T20:30:39Z"
+updated_at: "2026-10-18T21:07:43Z"
+closed_at: "2026-10-18T21:07:43Z"
+leader: claude
+worker: gstack-implementer
+evaluator:
+    handle: gstack-reviewer
+    pinned_at: "2026-10-18T20:30:39Z"
+    hash: 88ecc72be07579df04d8892d37d70adffa65c0f4bb4cb8925f5d72612d4176fb
+inputs:
+    ticket: points-yy5.1.4.1
+write_set:
+    - docs/spec/points.target.spec.tex
+    - docs/TESTPLAN.md
+success_criteria:
+    - Authoritative transaction schemas use TxnVars declarations and independent TxnSafety; raw Init remains quiescent and Scenario A has persistent State/Init/Invariant
+    - Absent-file lifecycle has complete framed one-shot transitions through normal and failed completion, cancellation/death, with six pending slots and no nonterminal cycles by construction
+    - Exact markers, deterministic extraction recipe, monitor schema/equations, Scenario A operation inventory/valuations, source/hash gates, and M1/M2 anchors are transcribed
+    - TESTPLAN contains corrected installed ProB command harness and smoke gates; unsupported options and inverted strict goal semantics are absent
+    - Fuzz, make spec, make check, diff check pass; report exact edits and no ProB claim
+budget:
+    rounds: 3
+    reflection_after_each: true
+current_round: 3
+context: 'Implement only Increment 1 of accepted stateful-checker design m-2026-10-18-026 on the existing uncommitted formal branch. Consume full round-2 result/stop reflection and mission-025 history. Preserve existing DESIGN/ADR edits but do not touch them. In target spec: quiescent raw Init; transaction library TxnVars/TxnSafety with scenario-only TxnInit; six slots; complete absent-file one-candidate lifecycle through commit, confirmation, cleanup, release, report, finish; literal authoritative operation success/failure/cancellation/death relations; source markers and M1/M2 anchors; complete monitor and scenario A wrappers/inventory. In TESTPLAN: exact deterministic generator recipe and corrected leader-validated ProB protocol. Mandatory CLI: -c, -l, -his FILE -his_option trace_file; no -coverage/-log/-save_trace. Desired reachable goals run without -strict and require goal_found + nonempty history; forbidden goals require strict exhaustive nonreachability; expected-false census uses AG not. Implement only Scenario A and M1/M2; do not accumulate B-E, F3-F6 normalization/result closure, or product Go. Worker cannot execute probcli; run fuzz/make spec/check and return. Leader generates .tmp/mission026 artifacts and runs ProB after return.'

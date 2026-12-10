@@ -1,0 +1,41 @@
+results:
+    - mission: m-2026-10-19-006
+      round: 1
+      created_at: "2026-10-19T13:43:40Z"
+      author: gstack-implementer
+      verdict: fail
+      confidence: 1
+      files_changed: []
+      evidence:
+        - name: Worker created bootstrap, strict pending authority, and approval design without execution
+          status: pass
+        - name: Worker could not materialize four accepted module files with available non-shell tools
+          status: fail
+        - name: Leader mechanically copied prior accepted module bytes into write set and verified all four m033 hashes exactly
+          status: pass
+        - name: No syntax/import/runtime validation or approval finalization
+          status: fail
+      open_questions:
+        - Independent reviewer must audit leader-completed static set and bootstrap lifetime/authority design.
+      prose: |
+        Full worker artifact: .tmp/mission037-round1.md. Leader copy was byte-for-byte from previously accepted mission036 root; no semantic edits were made. New bootstrap hash 9df84932..., authority 632f210d..., pending approval aa4679ab....
+    - mission: m-2026-10-19-006
+      round: 2
+      created_at: "2026-10-19T14:01:51Z"
+      author: gstack-implementer
+      verdict: pass
+      confidence: 0.97
+      files_changed: []
+      evidence:
+        - name: All four inherited modules remain byte-identical to accepted m033 hashes
+          status: pass
+        - name: Authority closure, lease interfaces, descriptor inheritance, transactional signals, and snapshot freeze corrected statically
+          status: pass
+        - name: Authority/approval remain pending and every execution flag false
+          status: pass
+        - name: No execution, imports, fixtures, root activation, or tracked mutation
+          status: pass
+      open_questions:
+        - Independent static reviewer must approve exact bytes and final digest-binding recipe before any syntax/import mission.
+      prose: |
+        Leader hashes: bootstrap 51f6c2a8..., authority d04c37ce..., pending approval 8f7ea185.... Full worker artifact: .tmp/mission037-round2.md.

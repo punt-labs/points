@@ -1,0 +1,31 @@
+mission_id: m-2026-10-20-017
+status: closed
+type: implement
+created_at: "2026-10-20T13:33:03Z"
+updated_at: "2026-10-20T13:39:11Z"
+closed_at: "2026-10-20T13:39:11Z"
+leader: claude
+worker: gstack-implementer
+evaluator:
+    handle: gstack-reviewer
+    pinned_at: "2026-10-20T13:33:03Z"
+    hash: 88ecc72be07579df04d8892d37d70adffa65c0f4bb4cb8925f5d72612d4176fb
+inputs:
+    ticket: points-yy5.1.4.1.14
+write_set:
+    - .tmp/opencode/valued-carriers-ab-20261020/control.tex
+    - .tmp/opencode/valued-carriers-ab-20261020/treatment.tex
+    - .tmp/opencode/valued-carriers-ab-20261020/experiment.md
+success_criteria:
+    - Control byte-identical to accepted namespace/delta treatment
+    - Treatment adds exactly four singleton valued carriers and properties
+    - No declaration-only enums or unrelated context added
+    - Both remain operation-free fixed specimens with narrow notes
+budget:
+    rounds: 1
+    reflection_after_each: true
+current_round: 1
+round_decisions:
+    version: 1
+    entries: []
+context: Construct only fixed disposable pair. Copy accepted `.tmp/opencode/namespace-delta-ab-20261020/treatment.tex` byte-for-byte as control. Treatment adds only corrected specimen ModelId, Provider, Source, JSONPointer given-set carriers; atoms solA, providerA, sourceA, ptrConflict; and exact singleton assignments. Preserve existing paragraph/schema order except necessary additions. Exclude Transport, RouteEvent, all unrelated transaction enums, scripts/targets/generator/spec/docs/product edits, generalized reducer, commands, and state mutations. Notes define narrow outcomes and next split routing trio vs JSONPointer if treatment fails. Leader runs tools.

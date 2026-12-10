@@ -1,0 +1,68 @@
+mission_id: m-2026-08-29-022
+status: closed
+type: implement
+created_at: "2026-08-29T18:26:29Z"
+updated_at: "2026-08-29T18:35:49Z"
+closed_at: "2026-08-29T18:35:49Z"
+leader: claude
+worker: adb
+evaluator:
+    handle: mdm
+    pinned_at: "2026-08-29T18:26:29Z"
+    hash: a532fcdb152c76185524a96d4ff9a1860ed24808a9e998bfb0a949ebb732c173
+inputs:
+    ticket: pkit-96nj
+    files:
+        - .bin/envrc-canonical.template
+        - .envrc
+        - .docs/DEV-MACHINE-SETUP.md
+write_set:
+    - .bin/envrc-canonical.template
+    - .envrc
+success_criteria:
+    - Fix _puntlabs_export_if_set in .bin/envrc-canonical.template so it exports VARNAME=VALUE only when VALUE is non-empty AND VARNAME is not already set (non-empty) — preserving a value already exported by ~/.punt-labs/git-identity.env or a parent shell instead of clobbering it. Apply uniformly to the shared helper, not a GITHUB_PERSONAL_ACCESS_TOKEN-specific special case.
+    - Preserve the existing empty-value guard (empty fallback must still never clobber a real pre-existing value) — this is an additive fix, not a rewrite.
+    - Diff .envrc against .bin/envrc-canonical.template; if they currently match, apply the identical fix to .envrc so this repo stays canonical. If they don't match, do not silently reconcile unrelated drift — note it in the result instead.
+    - Do NOT run .bin/envrc-canonical-rollout.sh or touch any of the 27 child repos — that is separate follow-up work (tracked in a different bead), out of scope for this mission.
+    - No new abstractions, config flags, or backwards-compatibility shim for the old buggy behavior — just fix the helper's condition.
+    - 'Hand-verify three scenarios by sourcing the fixed function in a throwaway shell and pasting the actual output in the result: (1) var pre-set to a sentinel, fallback lookup returns a different non-empty value -> sentinel survives; (2) var unset, fallback lookup returns non-empty -> gets exported; (3) var unset, fallback lookup returns empty -> stays unset (the original bug this function was built to fix).'
+    - make check passes (shellcheck on .bin/, markdownlint on CLAUDE.md, catalog pins current).
+    - Commit incrementally — one commit per logical step. Each commit must pass make check. Do not accumulate more than 30 minutes of uncommitted changes.
+    - Open a PR against main with the fix; do not push directly to main.
+budget:
+    rounds: 2
+    reflection_after_each: true
+current_round: 1
+round_decisions:
+    version: 1
+    entries: []
+context: |
+    Bead: pkit-96nj.
+
+    Root cause: .bin/envrc-canonical.template sources
+    ~/.punt-labs/git-identity.env first (lines 8-10) to set a per-identity
+    GH_TOKEN/GITHUB_PERSONAL_ACCESS_TOKEN (written by
+    .bin/git-identity.sh <handle>). Further down, the shared helper
+    _puntlabs_export_if_set unconditionally re-exports
+    GITHUB_PERSONAL_ACCESS_TOKEN (and the other secrets) from the
+    platform-native fallback lookup (pass show github/personal-access-token
+    on Linux, security find-generic-password -s 'github-pat' on macOS)
+    whenever that lookup returns a non-empty value — which it almost always
+    does, since every dev machine has a personal fallback token stored
+    there. That later export silently clobbers the per-identity token that
+    git-identity.env just set.
+
+    Confirmed live this session on Linux: after `.bin/git-identity.sh claude`
+    + `direnv reload` + restarting Claude Code, `gh auth status` and the
+    GitHub MCP server's `get_me` still resolved to the personal GitHub
+    account, not the switched claude-puntlabs identity — because the
+    fallback block ran after and won.
+
+    The function is shared verbatim between the Darwin and Linux case
+    branches in the template, so this is a single-function fix that
+    corrects both platforms at once — there is no platform-specific branch
+    to duplicate logic into.
+
+    This is a shell script sourced by direnv, not a Python/Go project —
+    there is no pytest/go test tier. Verification is hand-running the three
+    scenarios listed in success_criteria and pasting real output.

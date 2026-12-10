@@ -1,0 +1,32 @@
+mission_id: m-2026-10-20-007
+status: failed
+type: implement
+created_at: "2026-10-20T12:02:37Z"
+updated_at: "2026-10-20T12:13:56Z"
+closed_at: "2026-10-20T12:13:56Z"
+leader: claude
+worker: gstack-implementer
+evaluator:
+    handle: gstack-reviewer
+    pinned_at: "2026-10-20T12:02:37Z"
+    hash: 88ecc72be07579df04d8892d37d70adffa65c0f4bb4cb8925f5d72612d4176fb
+inputs:
+    ticket: points-yy5.1.4.1.5
+write_set:
+    - Makefile
+    - .bin/generate-spec-prob.py
+    - .bin/test-spec-prob-scenarios.sh
+success_criteria:
+    - Named diagnostic target emits operation-free constants specimen faithful to Scenario A valuation
+    - Initializer specimen runs only if constants succeed and preserves exact 84 fields, full invariant, and six dIdle slots
+    - Bounded reductions identify the earliest failing group/predicate or preserve the smallest unresolved reproducer
+    - Evidence is fresh, deterministic, run-owned, and distinguishes setup from initialization search
+    - Existing spec-prob and regression gates remain green; no production semantics change
+budget:
+    rounds: 1
+    reflection_after_each: true
+current_round: 1
+round_decisions:
+    version: 1
+    entries: []
+context: Diagnostic spike following failed m-2026-10-20-006. Add one named make spec-prob-a-diagnose target and only the minimal generator/test support needed for operation-free specimens. First specimen must retain identical finite carriers/cardinalities/filesystem constants, definitions, and copied axioms but contain no operations. If that setup passes, second specimen adds exact 84-field State/Init/full Invariant with six dIdle slots and no lifecycle wrappers. Build bounded deterministic diagnostic variants only to isolate the first failing constant/axiom or initializer predicate; this is not a generic reducer or harness platform. Preserve run-owned exact models, hashes, ProB version, commands, logs, and verdicts. No docs/spec semantic edits, lifecycle, exhaustive, mutation, backup/crash/refinement, product Go, permissions, or Git/Beads/Ethos/PR mutation. Worker may edit only declared files in <repo> and run currently allowed gates; leader runs the new target. One round only. Return an explicit code disposition recommendation.

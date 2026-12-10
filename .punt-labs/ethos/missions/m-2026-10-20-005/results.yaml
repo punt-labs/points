@@ -1,0 +1,19 @@
+results:
+    - mission: m-2026-10-20-005
+      round: 1
+      created_at: "2026-10-20T11:09:51Z"
+      author: gstack-architect
+      verdict: pass
+      confidence: 0.98
+      files_changed: []
+      evidence:
+        - name: Cooperative test-tool trust boundary explicitly supersedes adversarial harness architecture
+          status: pass
+        - name: Scenario A walking skeleton defined through named make spec-prob-a-smoke target
+          status: pass
+        - name: Small tracked generator justified only for deterministic Z projection; Make owns orchestration
+          status: pass
+        - name: Later exhaustive, backup, crash, and normalizer increments are bounded and ordered by risk
+          status: pass
+      prose: |
+        Full design artifact: .tmp/pragmatic-prob-design.md. No edits or execution performed.

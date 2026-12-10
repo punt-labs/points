@@ -1,0 +1,60 @@
+results:
+    - mission: m-2026-08-29-022
+      round: 1
+      created_at: "2026-08-29T18:32:45Z"
+      author: adb
+      verdict: escalate
+      confidence: 0.9
+      files_changed:
+        - path: .bin/envrc-canonical.template
+          added: 19
+          removed: 7
+      evidence:
+        - name: bash -n .bin/envrc-canonical.template
+          status: pass
+        - name: make lint (shellcheck on .bin/, markdownlint on CLAUDE.md)
+          status: pass
+        - name: hand-verified scenario 1 — var pre-set to sentinel, fallback returns different non-empty value -> sentinel survives (FOO=sentinel-value)
+          status: pass
+        - name: hand-verified scenario 2 — var unset, fallback returns non-empty -> gets exported (BAR=value-from-pass)
+          status: pass
+        - name: 'hand-verified scenario 3 — var unset, fallback returns empty -> stays unset (BAZ is set: no)'
+          status: pass
+        - name: diff .envrc .bin/envrc-canonical.template (pre-change, on main) -> IDENTICAL
+          status: pass
+        - name: make check-catalog-pins
+          status: fail
+        - name: Edit(.envrc) / Write(.envrc) — apply identical fix to .envrc
+          status: fail
+      open_questions:
+        - .claude/settings.json denies Edit(.envrc), and Write(.envrc) also failed ("File is in a directory that is denied by your permission settings") — a path-level deny, not tool-specific. I did not attempt a Bash-based workaround (e.g. printf > .envrc), since no agent instruction, including this mission's own success criteria, can authorize bypassing a permission-system deny. Need the leader/operator to either apply the identical diff to .envrc directly, or rule that the deny stands and .envrc tracks the template only via the separately-scoped rollout tooling.
+        - make check-catalog-pins fails on a stale z-spec release pin in .docs/projects-catalog.md (pin=v0.19.1, latest=v0.20.1). Confirmed via git stash that this predates this branch (present on main) and is outside this mission's write-set. Flagging rather than expanding scope to fix it here — separate follow-up recommended.
+        - CHANGELOG.md entry is needed for this fix but CHANGELOG.md is outside the write-set and, per CLAUDE.md, is a file the COO authors directly rather than delegating. Recommend the leader adds the Fixed entry before merge.
+      prose: |
+        Fixed _puntlabs_export_if_set in .bin/envrc-canonical.template: the
+        helper now requires BOTH that the fallback lookup returned a non-empty
+        value AND that the target variable is not already set to a non-empty
+        value, via bash indirect expansion ([ -z "${!1:-}" ] && [ -n "$2" ]).
+        Previously a non-empty fallback (pass/Keychain) always won even when
+        ~/.punt-labs/git-identity.env had already exported the same variable
+        earlier in the file — silently reverting a switched git/GitHub identity
+        back to the personal one. Fix applies uniformly to the one shared
+        function sourced by both the Darwin and Linux case branches; no
+        GITHUB_PERSONAL_ACCESS_TOKEN-specific special case, no new
+        abstractions. Empty-value guard preserved and reverified.
+
+        Confirmed .envrc was byte-identical to the template before this
+        branch, so the mission's "apply the identical fix to .envrc" criterion
+        should hold — but I could not perform that edit: .claude/settings.json
+        denies Edit(.envrc), and Write(.envrc) is also blocked by the
+        permission system. Escalating rather than working around it. PR #93
+        (https://github.com/punt-labs/punt-labs/pull/93, branch
+        adb/fix-envrc-secret-clobber against main, not merged) carries the
+        template-only fix and documents the .envrc gap and the pre-existing
+        unrelated catalog-pin failure in its description, so both are visible
+        in review.
+
+        Round budget: this is round 1 of 2, but the blocker is a
+        permission-system wall, not a design or code defect a second worker
+        round would resolve — it needs leader/operator action on .envrc
+        directly, or a scope ruling.

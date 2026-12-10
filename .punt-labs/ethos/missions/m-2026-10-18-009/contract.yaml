@@ -1,0 +1,25 @@
+mission_id: m-2026-10-18-009
+status: escalated
+type: design
+created_at: "2026-10-18T13:24:42Z"
+updated_at: "2026-10-18T17:54:30Z"
+closed_at: "2026-10-18T17:54:30Z"
+leader: claude
+worker: gstack-product
+evaluator:
+    handle: gstack-architect
+    pinned_at: "2026-10-18T13:24:42Z"
+    hash: 5e11e387f5fd149d310e5a84bf2a3385aeb6d53134f716f55b29c41e9acbc8ab
+inputs:
+    ticket: points-yy5.1
+write_set:
+    - docs/WORKFLOW.md
+success_criteria:
+    - Recommend exact Slice 1 route/status/verify command syntax, stdout/stderr, and exit behavior consistent with existing CLI and spec
+    - Confirm operator value, explicit omissions, and whether the proposed slice is the thinnest useful walking skeleton
+    - Identify product ambiguities that must be settled before implementation, without expanding into later slices
+budget:
+    rounds: 2
+    reflection_after_each: true
+current_round: 2
+context: 'Read-only product validation for Slice 1. Do not edit; return a result/decision only (write-set is a required placeholder and must remain unchanged). Inputs: points-yy5.1 contract, docs/spec/points.target.spec.tex Route/Status/Verify, DESIGN.md, ADR-0001/0002, current cmd scaffold. Validate the smallest operator workflow and CLI flag/output contract. The external model-provider.sh at /home/jfreeman/Coding/punt-labs/.bin/model-provider.sh commit b3d02b5 is spike evidence only; do not treat it as architecture. Ensure scope remains OpenCode-only/static Bifrost fixture and gives a coherent demo plus adjacent refusal.'

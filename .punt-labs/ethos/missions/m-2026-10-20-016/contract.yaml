@@ -1,0 +1,31 @@
+mission_id: m-2026-10-20-016
+status: closed
+type: implement
+created_at: "2026-10-20T13:22:52Z"
+updated_at: "2026-10-20T13:30:38Z"
+closed_at: "2026-10-20T13:30:38Z"
+leader: claude
+worker: gstack-implementer
+evaluator:
+    handle: gstack-reviewer
+    pinned_at: "2026-10-20T13:22:52Z"
+    hash: 88ecc72be07579df04d8892d37d70adffa65c0f4bb4cb8925f5d72612d4176fb
+inputs:
+    ticket: points-yy5.1.4.1.13
+write_set:
+    - .tmp/opencode/namespace-delta-ab-20261020/control.tex
+    - .tmp/opencode/namespace-delta-ab-20261020/treatment.tex
+    - .tmp/opencode/namespace-delta-ab-20261020/experiment.md
+success_criteria:
+    - Control byte-identical to accepted cumulative six-axiom treatment
+    - Treatment adds exactly coherent namespace/delta slice and no disconnected declarations
+    - Both remain operation-free fixed specimens
+    - Notes define next split for failure and prohibit broader conclusions
+budget:
+    rounds: 1
+    reflection_after_each: true
+current_round: 1
+round_decisions:
+    version: 1
+    entries: []
+context: 'Construct only fixed disposable pair. Copy accepted `.tmp/opencode/emptybyte-prefix-ab-20261020/treatment.tex` byte-for-byte as control. Treatment adds only the coherent residual filesystem slice exactly from corrected constants specimen/source: Path/Identity/Delta finite carriers, exact Scenario A atoms and cardinalities; EntryRef/Namespace; exact deltaRemove/deltaPut concrete definitions; authoritative applyDelta/refs; deltaRemove/deltaPut and emptyBytes membership constraints. Do not add ModelId/provider/source/JSON pointer, transport/events, unrelated transaction enums, scripts, targets, generator/spec/docs/product edits, generalized reducer, commands, or state mutations. Notes define narrow outcomes. Leader runs tools.'

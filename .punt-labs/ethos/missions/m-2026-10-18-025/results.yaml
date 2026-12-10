@@ -1,0 +1,652 @@
+results:
+    - mission: m-2026-10-18-025
+      round: 1
+      created_at: "2026-10-18T19:17:59Z"
+      author: gstack-implementer
+      verdict: fail
+      confidence: 0.99
+      files_changed:
+        - path: DESIGN.md
+          added: 141
+          removed: 1
+        - path: docs/TESTPLAN.md
+          added: 180
+          removed: 21
+        - path: docs/adr/0001-routing-not-model-setting.md
+          added: 29
+          removed: 0
+        - path: docs/adr/0004-multi-source-per-harness-routing.md
+          added: 31
+          removed: 0
+        - path: docs/spec/points.target.spec.tex
+          added: 1113
+          removed: 221
+      evidence:
+        - name: Worker changed only the five declared paths and standalone fuzz passed
+          status: pass
+        - name: Leader final make spec, make check, and git diff --check passed after cleanup
+          status: pass
+        - name: Leader ran ProB 1.15.1-final directly; unchanged current spec passes cbc assertions
+          status: pass
+        - name: Changed target spec fails ProB loading before assertions/model checking with load_main_file abnormal termination
+          status: fail
+        - name: Required ProB bounds, state counts, reachability witnesses, and mutation counterexamples remain absent
+          status: fail
+      open_questions:
+        - Which changed target-spec constructs trigger the ProB Z loader failure, and how should they be refactored without weakening the accepted design?
+      prose: |
+        --- ethos-result ---
+        mission: m-2026-10-18-025
+        round: 1
+        author: gstack-implementer
+        --- end-ethos-result ---
+
+        ## Result
+
+        **Status: incomplete / blocked.** The maximum execution steps for this agent were reached. I do not claim mission completion because the required ProB evidence and final post-edit gates remain outstanding.
+
+        ## Files changed
+
+        Only the five declared repository paths were intentionally edited:
+
+        - `docs/spec/points.target.spec.tex`
+        - `docs/TESTPLAN.md`
+        - `DESIGN.md`
+        - `docs/adr/0001-routing-not-model-setting.md`
+        - `docs/adr/0004-multi-source-per-harness-routing.md`
+
+        No Git, Ethos, PR, or Beads mutation was performed.
+
+        ## Implemented
+
+        ### Authoritative specification
+
+        The target specification now includes:
+
+        - Raw, coherent, and observed configuration separation.
+        - Reachable malformed, absent, unreadable, missing-slot, invalid-slot, and incoherent observations.
+        - Registration distinct from picker state.
+        - Exact Sol/Astra fixture and same-provider unsupported-model witness.
+        - Factored `RouteInput`, `RoutePre`, and `RouteEffect`.
+        - Explicit refusal reasons, including empty selection and incoherent pre-state.
+        - Local/live verification separation and reachable `VerifyFail`.
+        - OpenCode V2 Responses-provider representation and protected-agent ownership frame.
+        - Invocation-scoped insecure-HTTP authorization.
+        - Stable finding, warning, residual, local, live, status, verify, and route-result algebra.
+        - Exhaustive typed route events and total/exclusive route producer predicates.
+        - F1 ownership, `cleanupDue`, `cleanupPending`, retained-result transfer, and tombstones.
+        - F2 visible/durable namespaces, finite image alternatives, paired crash restoration, and `PowerLoss`.
+        - Publication completeness and exact-backup constraints.
+        - Strict JSON, safe-path, lock, revalidation, staging, backup, and commit ordering.
+        - Formal witness and mutation-check obligations.
+
+        ### Documentation
+
+        - `docs/TESTPLAN.md` now contains the accepted Slice 1 TTF partitions, schema-negative matrix, route-event combinations, formal witnesses, mutation obligations, test pyramid, and bounded delivery gates.
+        - `DESIGN.md` now documents explicit-file OpenCode scope, V2 ownership, registration versus picker behavior, protected agents, ordered backup publication, commit/durability separation, HTTP consent, verification limits, and bounded product nodes.
+        - ADR-0001 and ADR-0004 retain their original decisions and add dated `2026-10-18` clarifications.
+
+        ## Commands and exact results
+
+        ### Fuzz
+
+        Initial execution:
+
+        ```text
+        fuzz docs/spec/points.target.spec.tex
+        ```
+
+        Initially failed while the transcription was in progress with:
+
+        ```text
+        line 186: Identifier s is not declared
+        line 466: Adjacent names - possibly missing ~ at symbol "if"
+        ...
+        Exited with code 1
+        ```
+
+        Those defects were corrected.
+
+        Subsequent executions of:
+
+        ```text
+        fuzz docs/spec/points.target.spec.tex
+        ```
+
+        completed successfully with no output, including after the final formal additions.
+
+        ### Make spec
+
+        ```text
+        make spec
+        ```
+
+        Result:
+
+        ```text
+        fuzz docs/spec/points.target.spec.tex
+        ```
+
+        Exit status was successful. This was run before the final incremental formal additions; standalone fuzz passed after those additions, but `make spec` should still be rerun for final evidence.
+
+        ### Diff checks
+
+        ```text
+        git diff --check
+        ```
+
+        Completed successfully with no output, including after the final edits.
+
+        ### Make check
+
+        ```text
+        make check
+        ```
+
+        Result:
+
+        ```text
+        "/home/jfreeman/go/bin/golangci-lint" run ./...
+        0 issues.
+        "/home/jfreeman/go/bin/golangci-lint" fmt --diff
+        go test -race -count=1 ./...
+        ok  	github.com/punt-labs/points/cmd/points	1.017s
+        ?   	github.com/punt-labs/points/internal	[no test files]
+        markdownlint-cli2 v0.22.1 (markdownlint v0.40.0)
+        Finding: **/*.md !node_modules !.punt-labs !node_modules/** !.tmp/** !**/copilot-session-*.md !.claude/agents/** !.punt-labs/ethos/agents/**
+        Linting: 49 file(s)
+        Summary: 0 error(s)
+        "/home/jfreeman/go/bin/actionlint" .github/workflows/*.yml
+        ./.bin/check-ethos-evaluator-models.sh
+        ```
+
+        This passed, but it preceded the final incremental spec edits. A final `make check` is still required.
+
+        ## ProB evidence
+
+        The installed executable was located at:
+
+        ```text
+        /home/jfreeman/Applications/ProB/probcli
+        ```
+
+        Every attempted invocation was rejected by the execution environment before ProB started, including:
+
+        ```text
+        probcli -version
+        /home/jfreeman/Applications/ProB/probcli -version
+        ./probcli -version
+        PATH="$HOME/Applications/ProB:$PATH" probcli -version
+        ```
+
+        The observed result in each case was:
+
+        ```text
+        Permission denied
+        ```
+
+        Therefore:
+
+        - ProB version: **not obtained**
+        - Constant valuations/bounds: **not executed**
+        - Explored states: **not available**
+        - Explored transitions: **not available**
+        - Exhaustion/truncation status: **not available**
+        - Invariant/assertion result: **not available**
+        - Deadlock result: **not available**
+        - Reachability witnesses: **not available**
+        - Mutation counterexamples: **not available**
+
+        No ProB success is claimed, and acceptance must not be weakened because of this environment limitation.
+
+        ## Remaining tasks
+
+        1. Verify and remove any untracked `docs/spec/points.target.spec.bak*` artifact created by the final fuzz invocation. Earlier generated backups were removed, but the final invocation may have recreated one.
+        2. Run final:
+           ```text
+           make spec
+           make check
+           git diff --check
+           git status --short
+           ```
+        3. Run installed ProB separately with explicit finite carrier bounds and valuations covering:
+           - Two supported models plus one same-provider unsupported model.
+           - Multiple source/auth valuations.
+           - Config, backup, two stage paths, and collision path.
+           - Original, candidate, backup, and replacement identities.
+           - Empty, partial, complete-unsynced, and complete-synced images.
+           - Sufficient pending deltas for success and abort traces.
+        4. Record exact ProB version, commands, reports, explored state/transition counts, and exhaustive-versus-truncated status.
+        5. Obtain all required non-vacuous route, verify, F1, F2, and F3 witnesses.
+        6. Run mutation obligations and retain actual counterexample traces.
+        7. Review ProB parsing/animation findings and correct the specification if any model inconsistency appears.
+
+        ## Recommendation
+
+        Continue mission round 1 or issue a correction round with execution access to the installed ProB distribution. Do not close `points-yy5.1.4` and do not begin product Go implementation until ProB verification, final gates, and workspace cleanup are complete.
+
+        Leader follow-up evidence:
+        - `/home/jfreeman/Applications/ProB/probcli -version` reports ProB 1.15.1-final.
+        - `probcli docs/spec/points.current.spec.tex -cbc_assertions -strict` passes.
+        - `probcli docs/spec/points.target.spec.tex -cbc_assertions -strict -global_time_out 120000` fails while loading after fuzz AST generation with `load_main_file` and one error.
+        - Final `make spec`, `make check`, and `git diff --check` pass.
+        - All generated `.fuzz` and `.bak*` artifacts were removed.
+    - mission: m-2026-10-18-025
+      round: 2
+      created_at: "2026-10-18T19:30:38Z"
+      author: gstack-implementer
+      verdict: fail
+      confidence: 0.99
+      files_changed:
+        - path: DESIGN.md
+          added: 167
+          removed: 1
+        - path: docs/TESTPLAN.md
+          added: 195
+          removed: 21
+        - path: docs/adr/0001-routing-not-model-setting.md
+          added: 37
+          removed: 0
+        - path: docs/adr/0004-multi-source-per-harness-routing.md
+          added: 38
+          removed: 0
+        - path: docs/spec/points.target.spec.tex
+          added: 1920
+          removed: 226
+      evidence:
+        - name: Worker corrected F1-F7 and final fuzz, make spec, make check, and diff check pass
+          status: pass
+        - name: Leader ProB bisection proves core and Slice 1 result sections load and pass cbc assertions
+          status: pass
+        - name: Leader minimal reproduction shows any function declaration with domain Image causes ProB load_main_file failure, while declarations before image selectors load
+          status: fail
+        - name: Full changed target still does not load; exploration, witnesses, and mutation evidence remain absent
+          status: fail
+      open_questions:
+        - After renaming the filesystem product alias Image to FileImage and all uses, what next ProB type/model findings remain?
+      prose: |
+        --- ethos-result ---
+        mission: m-2026-10-18-025
+        round: 2
+        author: gstack-implementer
+        --- end-ethos-result ---
+
+        ## Result
+
+        Correction round 2 is implemented across only the five declared paths. The artifact passes fuzz and repository gates. ProB was not executed because worker policy forbids `probcli`; formal acceptance remains pending leader-run ProB 1.15.1-final verification.
+
+        ## Exact edits
+
+        ### `docs/spec/points.target.spec.tex`
+
+        - **F1 — ProB compatibility**
+          - Removed `before.configured`/`after.routeVia` schema-selection expressions.
+          - Replaced recursive, unrestricted `replay`, `subsequences`, and `refsPending` functions.
+          - Introduced three explicit pending-delta slots and ordered take/skip crash choices.
+
+        - **F2 — executable F1 lifecycle**
+          - Added fully framed transitions for:
+            - Stage creation and writes.
+            - File sync and close.
+            - Backup staged, linked, link-synced, stage-removed, and backup-ready milestones.
+            - Existing-config rename commit.
+            - Absent-config hard-link commit.
+            - Identity-checked unlink, replacement, inspection, and unlink-failure outcomes.
+            - Directory-sync success and failure.
+            - Abort, process death, and paired power loss.
+          - Added distinct path and candidate/backup identity constraints.
+          - Commit now publishes the config, records rename tombstones where applicable, and transfers the exact committed backup from cleanup obligation to retained result.
+
+        - **F3 — images and publication**
+          - Defined bytes, mode, owner, and content-state selectors extensionally.
+          - Required complete intended, visible, synced, sealed, and successfully closed images before publication.
+          - Required backup publication to use a designated backup identity whose image exactly equals the snapshot.
+          - Added complete-publication and exact-backup assertions.
+          - Crash restoration now pairs namespace and image choices.
+
+        - **F4 — route results**
+          - Separated `RouteTerminal` facts from result discriminators.
+          - Added five named producer predicates.
+          - Added totality, exclusivity, and unique-discriminator obligations.
+          - Required missing config-sync acknowledgement to record `dConfigSync`.
+          - Defined public finding codes exactly as `eventCode`’s image over recorded events.
+          - Added event-side constraints for input acceptance, commit side, no-op reporting failures, and post-commit events.
+
+        - **F5 — local/live/status/verify**
+          - Added independent local and live terminal causes.
+          - Added total producer functions and closed result variants.
+          - Encoded exact request, catalog URL, HTTP-status, and model-presence truth tables.
+          - Distinguished 2xx, redirect 3xx, 401/403 authentication, and other HTTP ranges.
+          - Added finding phase legality.
+          - Added total and exclusive status/verify producers.
+          - Reporting failure now deterministically forces failed status/verify results.
+
+        - **F6 — native-document normalization**
+          - Added an executable finite owned-leaf projection.
+          - Computed changed and conflict paths as exact extensional images.
+          - Added the exact backup-trigger biconditional.
+          - Preserved prior fixture registrations during A-to-B routing.
+          - Added protected sentinels for agents, maintenance pins, sessions, separate agent files, unrelated root data, other providers, unselected metadata, and exact-number bytes.
+          - Assigned every raw/native post-state component and proved coherent `Config'`.
+
+        - **F7 — unroute**
+          - Replaced the monolithic raw operation with `UnrouteInput`, `UnroutePre`, `UnrouteEffect`, `UnrouteOk`, and exact no-op refusal.
+          - Empty selection and incoherent pre-state are explicit refusal reasons.
+          - Registration and picker removal remain part of the complete effect.
+          - Added `UnrouteEstablishesConfig`.
+
+        ### `docs/TESTPLAN.md`
+
+        Added explicit partitions and negative cases for:
+
+        - Finite normalizer images, exact changed/conflict paths, backup trigger, registration retention, and protected sentinels.
+        - Complete local/live/status/verify truth tables.
+        - Every framed transaction transition and both commit modes.
+        - Event-code image equality and missing-sync route failures.
+        - Factored unroute coherence.
+        - Three-slot ordered crash choices without recursive powersets.
+
+        ### `DESIGN.md`
+
+        Documented:
+
+        - The finite native-document checker projection.
+        - Exact normalizer images and preservation sentinels.
+        - Three-slot ordered crash restoration.
+        - Fully framed filesystem lifecycle transitions.
+        - Extensional image selectors and publication guards.
+        - Independent terminal facts and exclusive public-result producers.
+
+        ### ADRs
+
+        - `docs/adr/0001-routing-not-model-setting.md`
+          - Clarified that the finite formal projection preserves all user-owned state and does not narrow implementation preservation duties.
+        - `docs/adr/0004-multi-source-per-harness-routing.md`
+          - Clarified the coherent, factored general-target unroute contract without expanding Slice 1 scope.
+
+        ## Checks
+
+        ### Final fuzz
+
+        ```text
+        fuzz docs/spec/points.target.spec.tex
+        ```
+
+        Result: exit 0, no output.
+
+        ### Final specification gate
+
+        ```text
+        make spec
+        ```
+
+        Result:
+
+        ```text
+        fuzz docs/spec/points.target.spec.tex
+        ```
+
+        Exit 0.
+
+        ### Final repository gate
+
+        ```text
+        make check
+        ```
+
+        Result:
+
+        ```text
+        "/home/jfreeman/go/bin/golangci-lint" run ./...
+        0 issues.
+        "/home/jfreeman/go/bin/golangci-lint" fmt --diff
+        go test -race -count=1 ./...
+        ok  	github.com/punt-labs/points/cmd/points	1.013s
+        ?   	github.com/punt-labs/points/internal	[no test files]
+        markdownlint-cli2 v0.22.1 (markdownlint v0.40.0)
+        Finding: **/*.md !node_modules !.punt-labs !node_modules/** !.tmp/** !**/copilot-session-*.md !.claude/agents/** !.punt-labs/ethos/agents/**
+        Linting: 49 file(s)
+        Summary: 0 error(s)
+        "/home/jfreeman/go/bin/actionlint" .github/workflows/*.yml
+        ./.bin/check-ethos-evaluator-models.sh
+        ```
+
+        Exit 0.
+
+        ### Diff validation
+
+        ```text
+        git diff --check
+        ```
+
+        Result: exit 0, no output.
+
+        Generated `points.target.spec.bak*` files were removed; none remain.
+
+        ## Unresolved model risks
+
+        - ProB was not run or attempted, as required by worker policy.
+        - ProB 1.15.1-final loading, bounded exploration, assertion/deadlock results, state and transition counts, witnesses, and mutation counterexamples remain unverified.
+        - The explicit three-delta crash bound must be exercised with leader-provided finite valuations sufficient for both success and abort traces.
+        - Any ProB parser, well-definedness, state-space, invariant, witness, or mutation finding requires correction round 3 before formal acceptance.
+
+        No Git, Ethos, PR, or Beads mutation was performed.
+
+        Leader minimal-loader evidence:
+        - Target truncated immediately before the filesystem section passes ProB cbc assertions.
+        - Filesystem free-type/product declarations through line 1503 pass.
+        - Adding delta/apply/refs declarations and predicates passes.
+        - Adding any single selector `sel : Image \fun T` for ByteString, Mode, Owner, or ContentState fails `load_main_file`.
+        - The accepted design names this type FileImage; round 3 should rename the alias and all uses, then run the full checker incrementally.
+    - mission: m-2026-10-18-025
+      round: 3
+      created_at: "2026-10-18T19:58:08Z"
+      author: gstack-implementer
+      verdict: fail
+      confidence: 0.99
+      files_changed:
+        - path: DESIGN.md
+          added: 189
+          removed: 1
+        - path: docs/TESTPLAN.md
+          added: 227
+          removed: 21
+        - path: docs/adr/0001-routing-not-model-setting.md
+          added: 43
+          removed: 0
+        - path: docs/adr/0004-multi-source-per-harness-routing.md
+          added: 48
+          removed: 0
+        - path: docs/spec/points.target.spec.tex
+          added: 2191
+          removed: 226
+      evidence:
+        - name: Worker corrected R2-F1-F7; final fuzz, make spec, make check, and diff check pass
+          status: pass
+        - name: Leader ProB 1.15.1-final complete target load and strict cbc assertions pass
+          status: pass
+        - name: Per-operation CBC checks for CreateStage, PublishBackupOwnership, CommitExisting, CommitAbsent, UnlinkOwned, CleanupReplacementFound, and PowerLoss return no errors
+          status: pass
+        - name: Bounded model exploration found 17 states and 338 transitions but truncated at 180 seconds with seven operations uncovered
+          status: fail
+        - name: CBC sequence witness searches timed out and required mutation counterexamples were not produced
+          status: fail
+      open_questions:
+        - How should the accepted model be decomposed or scoped so exhaustive bounded exploration, non-vacuous witnesses, and mutation counterexamples complete without weakening properties?
+      prose: |
+        --- ethos-result ---
+        mission: m-2026-10-18-025
+        round: 3
+        author: gstack-implementer
+        --- end-ethos-result ---
+
+        ## Result
+
+        Final correction round 3 updates exactly the five declared paths and addresses R2-F1 through R2-F7. Fuzz and repository gates pass. ProB was not invoked, as required; full formal acceptance remains pending leader-run ProB verification.
+
+        ## Exact edits
+
+        ### `docs/spec/points.target.spec.tex`
+
+        - **R2-F1 — ProB-compatible file images**
+          - Added `FileImage` to the initial given-set paragraph.
+          - Removed the late `Image` product and `Images` aliases.
+          - Changed image maps to direct `Identity \pfun FileImage` declarations.
+          - Added total bytes/mode/owner/state selectors.
+          - Added unique existence for every field tuple and selector extensionality, making `FileImage` a lossless finite record abstraction.
+
+        - **R2-F2 — cancellation, revalidation, and terminal guards**
+          - Added explicit `BeginRevalidation`, `RevalidationSuccess`, and `ObserveCancellation` transitions.
+          - Added accepted-config identity/image revalidation through `expectedConfig`.
+          - Required both commit modes to be running, uncancelled, lock-held, and in `publishingConfig`.
+          - Added running and permitted-phase guards to every live lifecycle transition.
+          - Made pre-commit cancellation enter `aborting`, disabling staging, backup publication, revalidation, and commit.
+          - Preserved post-commit sync and identity-safe cleanup after cancellation.
+          - Guarded process death and power loss against already-finished invocations.
+
+        - **R2-F3 — retained durability history**
+          - Kept the implication from missing acknowledgement to `dConfigSync`.
+          - Weakened the reverse implication so historical `dConfigSync` requires commitment but does not force the final acknowledgement to remain false.
+          - Added `HistoricalConfigSyncFailureCanBeLaterConfirmed`, witnessing retained D1 history with confirmed durability and `routeFailedAfter`.
+
+        - **R2-F4 — replacement-safe cleanup discharge**
+          - Directory-sync success now discharges cleanup obligations whenever the owned identity is absent, including when another identity occupies the path.
+          - Preserved historical ownership and cleanup notes.
+          - Added `ConfirmedReplacementDischargesOwnedIdentity`.
+
+        - **R2-F5 — reached stage images only**
+          - Added finite `emptyBytes` and `bytePrefix` abstractions.
+          - Required fresh stage paths and identities.
+          - Required exact empty bytes, expected mode, and expected owner at creation.
+          - Required complete intended images and exact snapshot images for backup stages.
+          - Constrained writes monotonically to prefixes of intended bytes.
+          - Defined dirty choices extensionally as precisely the prefixes reached by the current visible write.
+          - Added `DirtyChoicesContainNoFutureBytes`.
+
+        - **R2-F6 — native versus certified registration**
+          - Replaced the conflated registration set with `nativeRegistrations` plus an independent certified projection.
+          - Preserved bounded unsupported and unselected native registrations.
+          - Prevented unsupported native declarations from becoming certified selectable registrations.
+          - Removed the selected-registration/`modelID`-leaf biconditional so missing selected leaves are repairable.
+          - Added native-retention and selected-leaf-repair theorems.
+
+        - **R2-F7 — cancellation truth table**
+          - Split cancellation into before-observation and after-local/URL-derivation causes.
+          - Kept the early catalog URL null and the post-local catalog URL present.
+          - Added an explicit public live-reason mapping so both causes serialize as cancelled-before-request with `E_CANCELLED`.
+          - Corrected local/live combination constraints accordingly.
+
+        ### `DESIGN.md`
+
+        Documented:
+
+        - Native registration presence versus certified registration.
+        - Repair of missing selected leaves.
+        - Explicit revalidation and cancellation barriers.
+        - Post-commit mandatory sync/cleanup.
+        - Replacement-safe cleanup discharge with retained notes.
+        - Initial-carrier `FileImage` selectors and reached-prefix dirty images.
+        - Historical D1 findings with later confirmed durability.
+        - Early versus post-local cancellation URL semantics.
+
+        ### `docs/TESTPLAN.md`
+
+        Added or strengthened partitions, negative cases, witnesses, and mutants for:
+
+        - Unsupported/unselected native registration retention.
+        - Missing selected-leaf repair.
+        - Both cancellation timings and URL-nullability cases.
+        - Revalidation and ended-life barriers.
+        - Fresh empty stages and exclusion of future bytes.
+        - Replacement-safe cleanup discharge with retained anomaly notes.
+        - D1 history followed by confirmed durability.
+        - Initial given-set `FileImage` selector valuations.
+
+        ### ADRs
+
+        - `docs/adr/0001-routing-not-model-setting.md`
+          - Clarified native versus certified registrations and repairable selected leaves.
+        - `docs/adr/0004-multi-source-per-harness-routing.md`
+          - Clarified terminal lifecycle guards, revalidation, cancellation, cleanup discharge, and retained durability history.
+
+        ## Checks
+
+        ### Fuzz
+
+        ```text
+        fuzz docs/spec/points.target.spec.tex
+        ```
+
+        Exit 0, no output.
+
+        ### Specification gate
+
+        ```text
+        make spec
+        ```
+
+        Output:
+
+        ```text
+        fuzz docs/spec/points.target.spec.tex
+        ```
+
+        Exit 0.
+
+        ### Repository gate
+
+        ```text
+        make check
+        ```
+
+        Output:
+
+        ```text
+        "/home/jfreeman/go/bin/golangci-lint" run ./...
+        0 issues.
+        "/home/jfreeman/go/bin/golangci-lint" fmt --diff
+        go test -race -count=1 ./...
+        ok  	github.com/punt-labs/points/cmd/points	1.016s
+        ?   	github.com/punt-labs/points/internal	[no test files]
+        markdownlint-cli2 v0.22.1 (markdownlint v0.40.0)
+        Finding: **/*.md !node_modules !.punt-labs !node_modules/** !**/copilot-session-*.md !.claude/agents/** !.punt-labs/ethos/agents/**
+        Linting: 49 file(s)
+        Summary: 0 error(s)
+        "/home/jfreeman/go/bin/actionlint" .github/workflows/*.yml
+        ./.bin/check-ethos-evaluator-models.sh
+        ```
+
+        Exit 0.
+
+        ### Diff and path validation
+
+        - `git diff --check`: exit 0, no output.
+        - Generated `points.target.spec.bak*` files were removed; none remain.
+        - `git status --short` reports exactly:
+
+        ```text
+         M DESIGN.md
+         M docs/TESTPLAN.md
+         M docs/adr/0001-routing-not-model-setting.md
+         M docs/adr/0004-multi-source-per-harness-routing.md
+         M docs/spec/points.target.spec.tex
+        ```
+
+        ## Unresolved risks
+
+        - ProB was not executed or worked around.
+        - The complete target still requires leader-run ProB 1.15.1-final loading, CBC assertions, bounded exploration, deadlock analysis, witnesses, and mutation counterexamples.
+        - The leader must provide `FileImage` carrier bounds consistent with the selector tuple cardinalities and evaluate resulting state-space cost.
+        - Any remaining ProB parser, well-definedness, satisfiability, reachability, or state-space finding requires a successor mission; no formal acceptance is claimed.
+
+        No Git, Ethos, PR, or Beads mutation was performed.
+
+        Leader ProB evidence:
+        - Version: 1.15.1-final (d86821c2f59eef7a899ee35d6e3d30bafa2fa347).
+        - Full `-cbc_assertions -strict` loads and passes.
+        - Bounds attempted: ModelId=3, Provider=1, Source=1, JSONPointer=11, Path=4, Identity=2, Owner=1, Mode=1, ByteString=2, Delta=2, FileImage=4.
+        - Breadth-first strict model check with TIME_OUT=60000 and global timeout 180000: 17 states, 10 processed, 338 transitions, 5 uninitialised states; incomplete.
+        - Uncovered operations: CreateStage, PublishBackupOwnership, RemoveBackupStage, CommitExisting, CommitAbsent, UnlinkOwned, CleanupReplacementFound.
+        - CBC checks on key operations complete quickly but report no specialized invariant information and do not prove operation satisfiability.
+        - CBC sequence searches for non-vacuous operation witnesses time out at 150 seconds.
+        - No mutation-counterexample traces exist.

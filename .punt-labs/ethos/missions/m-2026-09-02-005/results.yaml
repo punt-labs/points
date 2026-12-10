@@ -1,0 +1,146 @@
+results:
+    - mission: m-2026-09-02-005
+      round: 1
+      created_at: "2026-09-02T13:23:25Z"
+      author: adb
+      verdict: pass
+      confidence: 0.95
+      files_changed:
+        - path: .bin/audit-install-shas.sh
+          added: 218
+          removed: 58
+        - path: .bin/README.md
+          added: 1
+          removed: 1
+        - path: CHANGELOG.md
+          added: 19
+          removed: 0
+      evidence:
+        - name: shellcheck -x -P SCRIPTDIR .bin/audit-install-shas.sh
+          status: pass
+        - name: make check (shellcheck + markdownlint + check-catalog-pins)
+          status: pass
+        - name: 'known-good baseline: .bin/audit-install-shas.sh run against today''s live published state (9 pins x 2 files = 18 checks: punt-kit, beadle, biff, quarry, vox, lux, ethos, z-spec, claude-plugins)'
+          status: pass
+        - name: 'detection proof: gh shim doctors the published install-all.sh quarry pin from 96dac0a (delivers 3.2.0, latest) to the older real commit 0bd3e74 (delivers 3.1.0); script correctly reports STALE quarry install-all.sh 0bd3e74 delivers 3.1.0, latest is 3.2.0, exit 1'
+          status: pass
+        - name: '--local detection proof: scratch sibling-checkout layout under .tmp/wt-b25/.tmp with quarry''s install-all.sh and README.md pins doctored to stale local SHAs (0bd3e74, fd274d3); --local correctly reports LOCAL-BEHIND for both, distinct from the 0 STALE published pins, exit 1'
+          status: pass
+        - name: '--fix --local repair proof: same scratch layout, --fix --local rewrites both doctored local pins to match the published pin (96dac0a) and exits 0'
+          status: pass
+        - name: '--fix without --local guard: exits 2 with ''error: --fix has nothing to write without --local (a stale published pin needs a PR, not a local edit)'''
+          status: pass
+      prose: |
+        Fixed the two defects in punt-b25: (1) staleness is now a VERSION
+        comparison (fetch install.sh at the pinned ref, read VERSION=, compare
+        to the latest release tag) instead of SHA identity with the release-tag
+        commit; claude-plugins has no releases, so it's audited by content-diff
+        of install.sh against the default branch instead. (2) the audited files
+        (install-all.sh, each repo's README.md) are now fetched from origin via
+        the GitHub contents API, never from local sibling checkouts. A new
+        --local flag opts back into cross-checking local checkouts against the
+        published pin, reporting a mismatch as LOCAL-BEHIND -- a condition kept
+        distinct from STALE in both the per-line output and the summary counts.
+        --fix now requires --local (a stale *published* pin needs a PR to the
+        owning repo, not a local file edit) and syncs a LOCAL-BEHIND file's pin
+        to the published one.
+
+        Added coverage: lux was already in the REPOS list but silently
+        mis-parsed by the old grep pattern's fixed 7-hex-char width -- lux's
+        pin runs 8 characters (0e40539a), so the old regex would only ever
+        match a truncated 7-char substring. z-spec and the claude-plugins
+        marketplace pin inside install-all.sh were not audited at all; both
+        are now covered (both README.md and install-all.sh pins for
+        claude-plugins).
+
+        Caught and fixed one real bug during verification: `[[ -f "${file}" ]]
+        || return` in check_local_pin returned the *failed* test's exit status
+        (bash's bare `return` with no args propagates $?, unlike `continue`
+        which is always 0), which under `set -euo pipefail` aborted the whole
+        script the first time --local hit a repo with no local checkout.
+        Fixed to `return 0`; caught via `bash -x` after a first --local run
+        silently truncated its output.
+
+        All edits happened inside the git worktree at .tmp/wt-b25 (branch
+        fix/audit-install-shas off origin/main), matching the mission's
+        write-set. Branch pushed to origin; no PR opened, per contract --
+        the leader opens it.
+
+        Housekeeping: two scratch verification directories under
+        .tmp/wt-b25/.tmp/ (gh-shim harness, doctored-sibling-checkout
+        fixtures) could not be removed -- `rm -r` is blocked by this session's
+        permission policy for destructive operations. They are gitignored
+        scratch and harmless to leave; noted here rather than silently
+        abandoned.
+    - mission: m-2026-09-02-005
+      round: 2
+      created_at: "2026-09-02T13:35:14Z"
+      author: adb
+      verdict: pass
+      confidence: 0.95
+      files_changed:
+        - path: .bin/audit-install-shas.sh
+          added: 314
+          removed: 55
+        - path: .bin/README.md
+          added: 1
+          removed: 1
+        - path: CHANGELOG.md
+          added: 34
+          removed: 0
+      evidence:
+        - name: shellcheck -x -P SCRIPTDIR .bin/audit-install-shas.sh
+          status: pass
+        - name: make check (shellcheck + markdownlint + check-catalog-pins), before both round-2 commits
+          status: pass
+        - name: 'known-good baseline: live run against today''s published state, 18/18 OK, dangling=0, warn=0, exit 0 (unchanged from round 1)'
+          status: pass
+        - name: 'finding 1 fix (WARN invisible / false-clean): gh shim fails gh release view starting from the 4th call (simulates auth expiry / rate limit mid-run, after several calls already succeeded); script correctly reports warn: 13 with every affected entry listed, prints the untrustworthy-summary notice, and exits 4 -- previously this would have read stale: 0, exit 0'
+          status: pass
+        - name: 'finding 2 fix (dangling pin conflated with parse failure): gh shim fails the pinned-ref fetch for quarry''s install.sh (both install-all.sh and README.md pins); script reports DANGLING with its own label and message, distinct from WARN, dangling: 2, exit 3'
+          status: pass
+        - name: 'finding 3 fix (empty pin extraction vanishes silently): gh shim strips quarry''s pin line from the fetched install-all.sh content; script reports WARN quarry install-all.sh no install.sh pin found for quarry (not silence), warn: 1, exit 4'
+          status: pass
+        - name: 'regression: --local and --fix --local unaffected, still exit 0/local-behind 0 against today''s clean state; --fix without --local still refuses with exit 2'
+          status: pass
+      prose: |
+        Fixed all three findings from round-1 local review (mdm evaluator +
+        code-reviewer + silent-failure-hunter):
+
+        1. WARN outcomes (unreadable VERSION=, unresolvable release,
+           unresolvable content, unfetchable README) now land in a WARN array,
+           printed in the summary with a distinct exit code (4) that takes
+           priority over STALE/DANGLING/clean. A mid-run gh auth expiry or
+           rate limit can no longer read as a clean "stale: 0, exit 0" run --
+           verified with a shim that fails gh release view partway through the
+           ~20-call run, producing 13 WARN entries and exit 4.
+
+        2. fetch_raw and fetch_blob_sha no longer swallow their exit status
+           (removed the blanket `|| true`); callers now wrap every call in an
+           explicit `if`/`!` guard (set -e safe per the bash manual's "part of
+           the test in an if statement" exemption) and distinguish "the fetch
+           of the pinned ref itself failed" (DANGLING, exit 3 -- the published
+           install.sh URL is broken right now) from "the fetch succeeded but
+           the content didn't parse" (WARN, exit 4). Verified with a shim that
+           fails the pinned-ref fetch for one repo: reports DANGLING with its
+           own label, dangling: 2 (install-all.sh + README.md), exit 3.
+
+        3. check_pin (published-side pin extraction) and the README fetch loop
+           now WARN when extract_pin finds nothing, instead of a bare
+           `return`/`continue` that dropped the repo from the audit with zero
+           output -- the same class of bug that let lux's 8-char pin go
+           unaudited, not just that one instance. Extended the same fix to
+           check_local_pin (a local file that exists but has no extractable
+           pin) for consistency, though that path wasn't explicitly named in
+           the finding. Verified with a shim that strips one repo's pin line
+           from the fetched content: reports WARN "no install.sh pin found",
+           not silence.
+
+        Exit codes are now documented in the script's header comment: 0
+        clean, 1 STALE and/or unfixed LOCAL-BEHIND, 2 usage error, 3
+        DANGLING, 4 WARN -- chosen by priority (WARN worst, since it means the
+        audit could not complete and nothing else in the run can be trusted).
+
+        All edits stayed inside .tmp/wt-b25 on fix/audit-install-shas,
+        committed in one commit (a8ab7ec, on top of round 1's 272ad5c), make
+        check green before commit, pushed to origin.

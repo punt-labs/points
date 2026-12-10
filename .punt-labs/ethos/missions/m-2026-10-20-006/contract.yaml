@@ -1,0 +1,33 @@
+mission_id: m-2026-10-20-006
+status: failed
+type: implement
+created_at: "2026-10-20T11:19:11Z"
+updated_at: "2026-10-20T12:00:48Z"
+closed_at: "2026-10-20T12:00:48Z"
+leader: claude
+worker: gstack-implementer
+evaluator:
+    handle: gstack-reviewer
+    pinned_at: "2026-10-20T11:19:11Z"
+    hash: 88ecc72be07579df04d8892d37d70adffa65c0f4bb4cb8925f5d72612d4176fb
+inputs:
+    ticket: points-yy5.1.4.1.4
+write_set:
+    - Makefile
+    - .bin/generate-spec-prob.py
+    - .bin/test-spec-prob-scenarios.sh
+    - docs/spec/points.target.spec.tex
+    - docs/TESTPLAN.md
+    - DESIGN.md
+    - docs/WORKFLOW.md
+success_criteria:
+    - Named make spec-prob-a-smoke and make test-spec-prob are the public harness entry points
+    - Generator is narrow/deterministic/stdlib and preserves authoritative semantics with exact structural validation
+    - Scenario A concrete full-invariant initialization and lifecycle trace meet accepted endpoint or smallest reproducer returned
+    - Evidence is reproducible, run-owned, bounded, and rejects vacuous/tool-failure outcomes
+    - All existing gates pass; explicit later-work omissions retained
+budget:
+    rounds: 2
+    reflection_after_each: true
+current_round: 2
+context: Implement accepted pragmatic Scenario A smoke design m-2026-10-20-005 in existing formal predecessor checkout /home/jfreeman/Coding/punt-labs/points. Cooperative developer test infrastructure only. Make targets first. Preserve merged make spec-prob semantics from main when updating branch Makefile. Add narrow stdlib generator and focused regressions, deterministic run-owned .tmp/opencode evidence, exact authoritative operation copying/glue, 84/31/full invariant/six-slot/cardinality rules, concrete initialization and one required lifecycle goal trace. Do not implement exhaustive, M1/M2, backup/crash/refinement or product Go. Initialization diagnosis timeboxed to this first round; if no concrete state, return smallest reproducible failing phase instead of platform expansion. Worker may edit absolute original paths; no Git/Ethos/Beads/PR mutation. Worker can run existing allowed Make targets; leader will run newly added targets if not yet permitted.

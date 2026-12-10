@@ -1,0 +1,21 @@
+results:
+    - mission: m-2026-10-19-001
+      round: 1
+      created_at: "2026-10-19T06:55:58Z"
+      author: gstack-security
+      verdict: fail
+      confidence: 0.99
+      files_changed: []
+      evidence:
+        - name: No wildcard Python resources are present in the reviewed diff
+          status: pass
+        - name: Runtime permission matcher does not enforce complete command, real cwd, or chaining boundary claimed by contract
+          status: fail
+        - name: Live smoke lacks exact process exit/output and complete allow-deny matrix
+          status: fail
+        - name: Static check does not compare the complete effective Python rule set
+          status: fail
+      open_questions:
+        - Correct validator/smoke defects and revise containment claims to the AGENTS.md workflow-guardrail boundary before evaluator acceptance.
+      prose: |
+        Full validated security artifact: .tmp/security-review.md from session ses_ead118925ffe7MctbAO0xYKnWv. The audit performed no mutations. Harness-switch policy passed; Python permission evidence requires correction.

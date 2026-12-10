@@ -1,0 +1,64 @@
+mission_id: m-2026-09-19-003
+status: abandoned
+type: implement
+created_at: "2026-09-19T16:43:32Z"
+updated_at: "2026-09-19T16:58:19Z"
+closed_at: "2026-09-19T16:58:19Z"
+leader: claude
+worker: adb
+evaluator:
+    handle: mdm
+    pinned_at: "2026-09-19T16:43:32Z"
+    hash: 876e93b8b15022cae4fba011ef23545bac7909399181977101dc950423bc7d16
+inputs:
+    ticket: punt-1ot
+    files:
+        - .bin/model-provider.sh
+        - .bin/test-model-provider.sh
+        - .tmp/CLAUDE.md
+write_set:
+    - .bin/model-provider.sh
+    - .bin/test-model-provider.sh
+    - .tmp/wt-mp2
+success_criteria:
+    - ATOMIC WRITES (must-fix). opencode_apply writes with `json.dump(d, open(cfg, "w"), indent=2)` (~:526), which truncates the real config the instant it opens; an exception mid-dump leaves opencode.json truncated and unparseable. codex_apply (~:721-737) already implements the correct pattern in this same file — stat the existing mode, write to a sibling tmp path, flush, fsync, os.replace. Apply that pattern to opencode_apply AND pi_apply. Removing `|| true` (already done) surfaces the failure; it does not prevent the corruption.
+    - SILENT STATE-(b) WIPE (must-fix). When the fetch SUCCEEDED but a ONE_M_MODELS id is absent from the catalog or reports no max_output_tokens, opencode_apply correctly pops both keys — but does so with no output at all, because `diag` is empty on a successful fetch. This is the only degradation path that says nothing. Emit a specific note naming the affected ids, independent of whether `diag` is set.
+    - 'ZERO OUTPUT CEILING (must-fix, one line). `isinstance(mot, int)` (~:353) accepts 0, so `{"context": 1000000, "output": 0}` is writable — a well-formed block capping output at zero tokens. Require a positive int (and exclude bool). The existing pairing assertion passes on this because both keys are present, so the test must additionally assert both values are positive.'
+    - 'HOSTNAME PREFLIGHT (must-fix, one line). The binary preflight (~:262) checks `curl python3 pass`, then `hostname -s` runs unguarded (~:270). On a host without `hostname`, errexit kills the script with a bare `hostname: command not found` — no `error:` prefix, no remedy — and mid-`use`, after .envrc.local may already have been rewritten. Add `hostname` to the loop; it is failure mode 5, which the header comment already claims to cover.'
+    - MISLEADING --force ADVICE (must-fix). The bare `(bypass with --force)` (~:982 and ~:992) is printed for every catalog failure mode. `--force` skips catalog VALIDATION only — it does not skip the python-dependent config writers. With python3 missing, `use --force` rewrites .envrc.local, leaves pi and opencode silently stale, and aborts codex under errexit. Gate the pointer to the modes --force actually bypasses (HTTP status, connection failure, JSON shape) and suppress it for the missing-binary and missing-pass-entry modes. Where it is shown after a fetch failure, it must also state WHAT is being refused — the round-1 message said 'refusing to set an unvalidated model' and that framing was lost.
+    - TEMP-DIR LEAK (must-fix, standing repo rule). The suite orphans temp directories into the repo's .tmp/ — I measured 29 per run at f5fbc6d, up from 17 before the round-2 cases. new_sandbox() calls `mktemp -d` outside WORK_DIR, so cleanup()'s `rm -rf "${WORK_DIR}"` never reaches them. TMPDIR points at .tmp/ and .tmp/CLAUDE.md names this exact accumulation. Register every sandbox and remove it in cleanup; prove the suite is a no-op on `ls -d .tmp/tmp* | wc -l` across a full run.
+    - TEST'S OWN SILENT FAILURES (should-fix). `python3 "${FIXTURE_PY}" ... 2>/dev/null &` (test ~:98) discards the fixture server's stderr, so a startup failure surfaces only as 'never reported a port' with the cause thrown away. start_fixture can also return without setting FIXTURE_URL, and no call site checks it, so first use aborts the whole suite under `set -u` as though the test itself crashed. A suite whose purpose is proving errors are not swallowed must not swallow its own.
+    - CI-READINESS (should-fix; makes bead punt-9e4 tractable). The suite is already hermetic with respect to the gateway — no case reaches 192.168.20.102 — but two things block a bare runner. (1) Case 1 uses the REAL `pass` binary with an empty PASSWORD_STORE_DIR to force a miss; without `pass` installed, catalog_fetch fails one step earlier at the binary preflight, so the assertions fail while the preceding non-zero-exit check still passes, misattributing the cause. Shim a non-zero-exiting `pass` instead of depending on the system binary. (2) build_path_without symlinks every executable on PATH into a temp dir, three times (~25k symlinks per run here). Build a minimal PATH or a stub dir instead.
+    - 'Verification evidence required as pasted actual output: (a) the atomic-write path proven — e.g. an induced failure mid-write leaves the original config intact and parseable, not truncated; (b) the state-(b) note firing with the affected ids named; (c) a rejected `output: 0` and the strengthened positive-value assertion; (d) the `hostname`-absent diagnostic; (e) `(bypass with --force)` present for HTTP/connection/shape modes and absent for the missing-binary and missing-pass modes; (f) a before/after `ls -d .tmp/tmp* | wc -l` across a full suite run showing zero net change; (g) make check green.'
+    - make check exits 0 before every commit. Zero suppressions. Commit incrementally — one commit per logical step (file group, single concern, or single PR-equivalent slice). Each commit must pass `make check`. Do not accumulate more than 30 minutes of uncommitted changes.
+    - Continue on the SAME branch fix/model-provider-catalog-and-opencode-limits in the SAME worktree .tmp/wt-mp2, on top of f5fbc6d. Push. Do NOT open the PR, and do NOT edit CHANGELOG.md or .bin/README.md — the leader owns both and has already committed them at c135d80.
+budget:
+    rounds: 3
+    reflection_after_each: true
+current_round: 1
+round_decisions:
+    version: 1
+    entries: []
+context: |
+    Follow-up to m-2026-09-19-001, which closed with verdict=pass: both
+    original defects (punt-3nw, punt-1ot) are genuinely fixed and I verified
+    them live — the three-state limit contract holds, `auth vk` against a dead
+    port now leaves all 9 limit blocks intact, shape validation and the
+    empty-catalog error work, `status` reads real state back, and `|| true` is
+    gone from both heredocs. That work was good.
+
+    These seven items are the remainder of a thirteen-finding review that
+    arrived in three messages; only the first six were acted on, so 7-13 were
+    never seen rather than declined. No new scope has been added here — this is
+    the same list, re-sent as one contract with its own round budget.
+
+    Two standing notes. First: do not let a verification pass because the file
+    already held the right bytes from an earlier state — assert the transition,
+    not just the end state. Second: a caution from my own work this session —
+    I twice formed a confident hypothesis about this script (a `set -e` abort,
+    and a failing test run) and both were wrong; the empirical check is what
+    settled them. Test the claim, including the ones in this contract.
+
+    Bead punt-9e4 tracks wiring these tests into `make check` and CI; the
+    Makefile and CI are outside this write-set, but the CI-readiness criterion
+    above removes that bead's two blockers.

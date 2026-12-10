@@ -1,0 +1,8 @@
+id: d-2026-09-01-014
+tier: B
+mission: m-2026-09-01-007
+parent_session: 7b0f5bf7-69a5-48f2-8df4-8be0f3f00c24
+agent_type: adb
+created_at: "2026-09-01T14:10:57Z"
+closed_at: "2026-09-01T17:46:55Z"
+verdict: aborted

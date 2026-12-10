@@ -1,0 +1,31 @@
+mission_id: m-2026-10-20-008
+status: closed
+type: implement
+created_at: "2026-10-20T12:15:52Z"
+updated_at: "2026-10-20T12:21:45Z"
+closed_at: "2026-10-20T12:21:45Z"
+leader: claude
+worker: gstack-implementer
+evaluator:
+    handle: gstack-reviewer
+    pinned_at: "2026-10-20T12:15:52Z"
+    hash: 88ecc72be07579df04d8892d37d70adffa65c0f4bb4cb8925f5d72612d4176fb
+inputs:
+    ticket: points-yy5.1.4.1.6
+write_set:
+    - .bin/generate-spec-prob.py
+    - .bin/test-spec-prob-scenarios.sh
+success_criteria:
+    - Constants schema has exact sentinel declaration and focused structural assertion
+    - All five diagnostic specimens are parsed by real fuzz before fake tool substitution
+    - Existing fake orchestration/classification cases remain intact
+    - No semantic or scope changes beyond localized correction
+    - Leader real run reaches ProB and yields bounded classification, or preserves a new exact failure
+budget:
+    rounds: 1
+    reflection_after_each: true
+current_round: 1
+round_decisions:
+    version: 1
+    entries: []
+context: 'One-shot correction only. Fix generated constants specimen by rendering exactly diagnosticReady : Bool before where and validate that exact declaration. Update regression flow so real repository fuzz parses all five generated diagnostic specimens before fake fuzz/ProB orchestration tests; retain fake checker only for sequencing/classification. Do not alter Makefile, authoritative spec, docs, product Go, classifications, specimen semantics, or add infrastructure. Worker runs allowed gates; leader runs test-spec-prob and exactly one fresh spec-prob-a-diagnose. Diagnostic code remains explicitly ephemeral and will be removed by a separate cleanup after evidence capture. No Git/Beads/Ethos/PR mutation.'

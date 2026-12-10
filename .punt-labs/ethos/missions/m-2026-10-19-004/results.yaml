@@ -1,0 +1,41 @@
+results:
+    - mission: m-2026-10-19-004
+      round: 1
+      created_at: "2026-10-19T12:03:41Z"
+      author: gstack-implementer
+      verdict: fail
+      confidence: 1
+      files_changed: []
+      evidence:
+        - name: Fresh static root exclusively created with compose, diagnostic, safety, and bootstrap
+          status: pass
+        - name: run.py absent and safety.py truncated/reformatted versus accepted source
+          status: fail
+        - name: bootstrap fails closed on incomplete source set and lacks compose ROOT rebinding
+          status: fail
+        - name: No execution, tracked mutation, or prior-root change
+          status: pass
+      open_questions:
+        - Complete exact accepted source extraction and every required synthetic-global rebinding in round 2.
+      prose: |
+        Full worker artifact: .tmp/mission035-round1.md. No execution evidence exists.
+    - mission: m-2026-10-19-004
+      round: 2
+      created_at: "2026-10-19T12:21:18Z"
+      author: gstack-implementer
+      verdict: fail
+      confidence: 0.98
+      files_changed: []
+      evidence:
+        - name: safety.py, run.py, and diagnostic_addendum.py exactly match accepted m033 hashes
+          status: pass
+        - name: compose.py does not match accepted m033 hash despite worker claim
+          status: fail
+        - name: bootstrap and pending external approval added with fail-closed authority closure
+          status: pass
+        - name: No execution, imports, output-root creation, or prior-root mutation
+          status: pass
+      open_questions:
+        - Explain and correct compose.py byte mismatch; statically verify bootstrap syntax/authority/rebinding/rollback before approval.
+      prose: |
+        Full worker artifact: .tmp/mission035-round2.md. Leader hashes: bootstrap f5d2e77c..., compose 96f16c40... (expected 0b6abc12...), diagnostic 245ebc20 match, run 3214339b match, safety 4ca3744d match, approval 8279316a....

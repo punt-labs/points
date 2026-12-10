@@ -1,0 +1,234 @@
+results:
+    - mission: m-2026-10-18-029
+      round: 1
+      created_at: "2026-10-18T21:47:37Z"
+      author: gstack-implementer
+      verdict: fail
+      confidence: 1
+      files_changed:
+        - path: docs/TESTPLAN.md
+          added: 1321
+          removed: 21
+      evidence:
+        - name: Target source remains exact pinned SHA and worker changed only TESTPLAN
+          status: pass
+        - name: Format-6 transform/manifests and deterministic primitive definitions implemented directionally
+          status: pass
+        - name: Canonical generator self-validation fails because State declaration helper includes end-schema bytes
+          status: fail
+        - name: Scratch validator fix reaches generated artifacts, but no-field ScenarioAFilesystemSemantics is invalid Z and generated fuzz fails
+          status: fail
+        - name: No valid generated control or ProB evidence exists
+          status: fail
+      open_questions:
+        - Represent filesystem semantics as a TxnVars refinement schema emitted after TxnVars, with State including refinement plus CheckMonitor and no additional persistent fields.
+      prose: |
+        --- ethos-result ---
+        mission: m-2026-10-18-029
+        round: 1
+        author: gstack-implementer
+        --- end-ethos-result ---
+
+        ## Edits
+
+        Changed only `docs/TESTPLAN.md`:
+
+        - Upgraded the canonical generator and both manifests to format 6.
+        - Preserved and hard-pinned:
+          - Source SHA-256: `6140dbafa54bc4af8898d3ab15b8e34df45860ab58458c69575f7934780337be`
+          - `definitions.filesystem` SHA-256: `dd963c88825c5ad9e8ee2d47b4e74b87c5165e04fb48b960aeb2b1de6463b103`
+          - Existing initializer hashes, mutation anchors, operation inventory, and field inventory.
+        - Removed `definitions.filesystem` from the byte-copy path while retaining its ordered projection position.
+        - Added transform ID:
+          - `definitions.filesystem/scenario-a-expression-definitions-v1`
+        - Added strict parsing and validation of:
+          - Eight abstract filesystem declarations.
+          - Six generic filesystem axiom groups.
+          - The authoritative `applyDelta` and `refs` definitions.
+        - Added deterministic projection rendering:
+          - Scenario scope first.
+          - Eight concrete primitive `==` definitions.
+          - Byte-copied `applyDelta` and `refs` definition bodies.
+        - Added no-field `ScenarioAFilesystemSemantics` containing derived type memberships and exact source axiom bytes.
+        - Declaration-included that schema in `State` without adding persistent fields.
+        - Added assertions for:
+          - Exactly one `==` definition for each of the ten filesystem names.
+          - No declaration or single-`=` predicate for those names.
+          - Scope/definition/semantics ordering.
+          - No copied authoritative filesystem block.
+          - Exact `State` inclusion topology.
+        - Added manifest fields for copied projection blocks, transform ID, source filesystem-block hash, projection-definition hash, eight abstract constants, two source definitions, and ten projection definitions.
+        - Added generated filesystem definitions and semantics checker to control-versus-mutant unchanged-region hashes.
+        - Strengthened the ProZ load gate to reject `ScenarioAFilesystemSemantics` as an operation and any promotion diagnostic.
+        - Updated explanatory prose to match the format-6 transform.
+
+        The target specification was read-only and was not edited.
+
+        ## Checks
+
+        `make check` passed:
+
+        - `golangci-lint`: 0 issues
+        - Go formatting diff: passed
+        - `go test -race -count=1 ./...`: passed
+        - Markdown lint: 49 files, 0 errors
+        - `actionlint`: passed
+        - Ethos evaluator-model policy check: passed
+
+        `git diff --check` passed with no output.
+
+        Per mission constraints, I did not run Python, the generator, fuzz, or ProB. The leader must run generation, determinism comparisons, fuzz, and the complete ProB evidence suite before acceptance.
+
+        Leader evidence:
+        - Source hash remains 6140dbafa54bc4af8898d3ab15b8e34df45860ab58458c69575f7934780337be.
+        - Canonical generator fails State declaration assertion because schema_declarations does not terminate at end-schema when no where clause exists.
+        - Scratch helper correction generates format-6 files.
+        - Generated fuzz fails at `ScenarioAFilesystemSemantics` with a where clause and no declarations.
+        - Emitting a schema that includes TxnVars before TxnVars is defined is invalid; it must follow the state.txnvars block.
+        - Intended State topology is ScenarioAFilesystemSemantics plus CheckMonitor, totaling the same 84 fields.
+    - mission: m-2026-10-18-029
+      round: 2
+      created_at: "2026-10-18T21:53:27Z"
+      author: gstack-implementer
+      verdict: fail
+      confidence: 1
+      files_changed:
+        - path: docs/TESTPLAN.md
+          added: 1364
+          removed: 21
+      evidence:
+        - name: Canonical format-6 generation is deterministic; source/control/M1/M2 fuzz pass
+          status: pass
+        - name: Manifest reports exact format/topology/cardinality/anchor hashes and replacement counts
+          status: pass
+        - name: ProZ loads exactly 31 wrappers, zero promotions, invariant found, and constant setup completes without unvalued constants
+          status: pass
+        - name: ProB finds zero valid initial states; states/transitions remain zero and normal witness is absent
+          status: fail
+      open_questions:
+        - Which exact generated Init assignment conflicts with TxnSafety/MonitorSafety or semantics refinement, and how should it be corrected without weakening invariants?
+      prose: |
+        --- ethos-result ---
+        mission: m-2026-10-18-029
+        round: 2
+        author: gstack-implementer
+        --- end-ethos-result ---
+
+        ## Edits
+
+        Changed only `docs/TESTPLAN.md`:
+
+        - Fixed `schema_declarations()` to remove `\end{schema}` before splitting at `\where`.
+        - Corrected projection topology:
+          - Filesystem slot emits only Scenario A scope and ten deterministic definitions.
+          - Copied `state.txnvars` follows.
+          - `ScenarioAFilesystemSemantics` is emitted immediately afterward, declaration-including `TxnVars`.
+          - It retains the eight exact derived memberships and six authoritative axiom groups.
+          - `State` now includes only `ScenarioAFilesystemSemantics` and `CheckMonitor`.
+        - Strengthened validation for exact ordering:
+          `scope < definitions < TxnVars < ScenarioAFilesystemSemantics < TxnSafety`.
+        - Added exact declaration assertions for the semantics and state schemas.
+        - Updated format-6 manifests with:
+          - V2 transform identity.
+          - Semantics-schema hash.
+          - Projection order.
+          - Exact semantics and state declarations.
+        - Added `State` to control-versus-mutant unchanged-region hashes.
+        - Explicitly invalidated manifests and artifact hashes from the former no-declaration topology.
+        - Preserved the pinned target hash, filesystem-block hash, initializer hashes, mutation anchors, inventories, and all unrelated behavior.
+
+        ## Checks
+
+        `make check` passed:
+
+        - `golangci-lint`: 0 issues.
+        - Go formatting verification: passed.
+        - `go test -race -count=1 ./...`: passed.
+        - Markdown lint: 49 files, 0 errors.
+        - `actionlint`: passed.
+        - Ethos evaluator-model policy check: passed.
+
+        `git diff --check` passed with no output.
+
+        Per mission constraints, I did not invoke Python, fuzz, generation, or ProB. The leader must regenerate and independently compare manifests/artifacts, fuzz all generated specifications, and run the required ProB topology and behavioral gates.
+
+        Leader evidence:
+        - Source hash remains pinned; canonical generator and all three generated fuzz pass.
+        - Control load: 31 Check operations, no Promoting Schema, invariant found.
+        - No setup_constants_inconsistent or det_value_not_found_for_constant remains.
+        - Model check and explicit -init both produce no valid initialized machine state; states analysed 0, transitions 0.
+        - No control or mutant evidence accepted.
+    - mission: m-2026-10-18-029
+      round: 3
+      created_at: "2026-10-18T22:00:40Z"
+      author: gstack-implementer
+      verdict: fail
+      confidence: 1
+      files_changed:
+        - path: docs/TESTPLAN.md
+          added: 1403
+          removed: 21
+      evidence:
+        - name: Canonical v3 generation deterministic; source/control/M1/M2 fuzz pass
+          status: pass
+        - name: Exact format-6 manifests/topology/hashes/replacement counts pass
+          status: pass
+        - name: ProZ loads exact 31 wrappers, zero promotions, invariant and complete constants
+          status: pass
+        - name: Explicit initialization still yields setup_constants_fails and no state; state-only invariant scratch also fails
+          status: fail
+        - name: No lifecycle or mutant evidence exists
+          status: fail
+      open_questions:
+        - Which generated Init predicate or ProZ initialization translation prevents a concrete State-prime valuation despite logically consistent assignments and complete constants?
+      prose: |
+        --- ethos-result ---
+        mission: m-2026-10-18-029
+        round: 3
+        author: gstack-implementer
+        --- end-ethos-result ---
+
+        ## Edits
+
+        Changed only `docs/TESTPLAN.md` in this round:
+
+        - Changed the filesystem transform identity to `definitions.filesystem/scenario-a-expression-definitions-v3`.
+        - Made `State` declaration-include exactly:
+          1. `TxnVars`
+          2. `CheckMonitor`
+        - Made `Invariant` declaration-include `State` and predicate-include exactly:
+          1. `ScenarioAFilesystemSemantics`
+          2. `TxnSafety`
+          3. `MonitorSafety`
+        - Preserved `ScenarioAFilesystemSemantics` immediately after `TxnVars`, including its exact memberships and filesystem axioms.
+        - Added exact State/Init/Invariant ordering, declaration, and invariant-predicate validators.
+        - Added State and Invariant topology metadata to both manifests.
+        - Retained generated State/Invariant and artifact hashing through `unchanged_region_sha256` and `artifact_sha256`, requiring regeneration for the v3 topology.
+        - Updated explanatory documentation to match the corrected topology.
+        - Did not change source, initializer assignments, safety predicates, filesystem semantics, wrappers, or mutation anchors.
+
+        ## Checks
+
+        `git diff --check -- docs/TESTPLAN.md` passed with no output.
+
+        `make check` passed:
+
+        - `golangci-lint`: 0 issues.
+        - Go formatting diff: passed.
+        - `go test -race -count=1 ./...`: passed.
+        - Markdown lint: 49 files, 0 errors.
+        - `actionlint`: passed.
+        - Ethos evaluator-model policy check: passed.
+
+        A final repository-wide `git diff --check` also passed.
+
+        ## Remaining evidence and risk
+
+        The previous zero-initialized-state result is not yet cleared. Per mission constraints, I did not invoke Python, generation, fuzz, or ProB. The leader must regenerate and independently compare manifests/artifacts, fuzz all three generated specifications, run explicit initialization first, require a nonzero initialized state, inspect its complete valuation, and only then run exhaustive and mutant evidence.
+
+        Leader evidence:
+        - Normal and explicit `-init` run: 31 wrappers, zero promotion, invariant found, constants finalized, then setup_constants_fails/no state.
+        - Removing ScenarioAFilesystemSemantics from Invariant still yields no initialization.
+        - Replacing Invariant with State only still yields no initialization.
+        - Therefore safety/semantics predicates are not the cause; generated Init or ProZ topology remains.
+        - CBC sequence cannot target INITIALISATION as an operation.

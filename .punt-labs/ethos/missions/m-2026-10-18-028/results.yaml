@@ -1,0 +1,336 @@
+results:
+    - mission: m-2026-10-18-028
+      round: 1
+      created_at: "2026-10-18T21:18:57Z"
+      author: gstack-implementer
+      verdict: fail
+      confidence: 1
+      files_changed:
+        - path: docs/spec/points.target.spec.tex
+          added: 3763
+          removed: 226
+        - path: docs/TESTPLAN.md
+          added: 1034
+          removed: 21
+      evidence:
+        - name: Worker implemented declaration-inclusion topology, deterministic constants, and canonical validation changes in authorized paths
+          status: pass
+        - name: Leader mechanically restored six reviewed marker comments to column one; source fuzz passes
+          status: pass
+        - name: Canonical generator rejects its own wrapper declaration formatting before freeze
+          status: fail
+        - name: Scratch formatting correction generates control/M1/M2, but generated Init bare abbreviations fail fuzz
+          status: fail
+        - name: Tiny spike proves direct multiple initializer schema inclusion causes ProZ to select helper initializer and promote Init as operation
+          status: fail
+        - name: No valid generated control or ProB Scenario A evidence exists
+          status: fail
+      open_questions:
+        - Generate exactly one State-prime Init with authoritative marked initializer predicate bodies inlined, while preventing initializer helpers from promotion or semantic drift.
+      prose: |
+        --- ethos-result ---
+        mission: m-2026-10-18-028
+        round: 1
+        author: gstack-implementer
+        --- end-ethos-result ---
+
+        ## Status
+
+        **Incomplete pending canonical generation and leader ProB evidence.**
+
+        ## Edits
+
+        ### `docs/spec/points.target.spec.tex`
+
+        - Changed `TxnInit` and `MonitorInit` into schema-valued abbreviations over exact definition schemas.
+        - Declaration-included `AppendPendingDelta` in:
+          - `CreateStage`
+          - `CommitAbsent`
+          - `UnlinkOwned`
+        - Declaration-included `DirectoryCheckpoint` in:
+          - `ConfirmConfigSuccess`
+          - `CleanupSyncSuccess`
+        - Renamed monitor locals:
+          - `operation?` → `monitorOperation`
+          - `path?` → `monitorPath`
+          - `crashMask?` → `monitorCrashMask`
+        - Preserved operation equations, mutation anchors, Scenario A scope, and monitor latch semantics.
+        - Documented the component-discovery mechanics.
+
+        ### `docs/TESTPLAN.md`
+
+        - Split the generator inventories into `SOURCE_BLOCKS` and `PROJECTION_BLOCKS`.
+        - Retained and hashed `operation.cleanupalreadyabsent` in the source inventory while excluding it from projection output.
+        - Added explicit Scenario A lambda valuations for `applyDelta` and `refs`.
+        - Added validation that every `definitions.filesystem` constant has exactly one Scenario A equality.
+        - Changed wrappers to declaration-include the authoritative operation and `MonitorUpdate`.
+        - Removed generated `\Delta State`, duplicate parameter declarations, existential monitor parameters, and predicate-only operation references.
+        - Added separate validation for exactly one `CheckMonitor` state schema and exactly 31 ordered wrappers, with no extra `Check*` schemas.
+        - Retained source/output manifests, mutation counts, unchanged-region hashes, deterministic double generation, anchors, and 84-field inventory.
+        - Added a leader load gate requiring exactly 31 loaded wrapper operations and rejecting every `Promoting Schema` diagnostic.
+
+        ## Checks run
+
+        - `make spec` — **PASS**
+          - `fuzz docs/spec/points.target.spec.tex`
+        - `make check` — **PASS**
+          - golangci-lint: `0 issues`
+          - formatting diff: pass
+          - race-enabled tests: pass
+          - Markdown lint: `0 error(s)`
+          - actionlint: pass
+          - evaluator-model policy check: pass
+        - `git diff --check` — **PASS**
+        - Existing stale `.tmp/mission026/txn-absent.tex` fuzz — passed, but it is **not valid evidence for the revised generator**.
+
+        ## Unresolved risks and required leader work
+
+        The worker shell policy rejected direct Python execution, so I could not refreeze or execute the canonical generator. Consequently:
+
+        - `.tmp/mission026/scenario-a.manifest.json` and output artifacts remain stale.
+        - Current control/M1/M2 artifacts were not generated twice or byte-compared.
+        - Current generated artifacts were not fuzzed.
+        - The leader must run the canonical generator, refreeze the reviewed source digest, regenerate twice, compare manifests/artifacts, and fuzz all three generated specifications.
+
+        Per the contract, the leader must also run ProB and establish:
+
+        - exactly 84 persistent fields;
+        - exactly 31 wrapper operations;
+        - no `Promoting Schema` diagnostics, including confirmation that the initializer definition/abbreviation topology is suppressed as intended;
+        - successful constant setup and nonzero initialization;
+        - normal committed/delivered/finished witness;
+        - exhaustive control coverage and all nine negative goals;
+        - M1, M2, and invariant-disabled M2 crash histories.
+
+        No `probcli`, permission workaround, Git mutation, Beads mutation, or out-of-scope product expansion was performed.
+
+        Leader evidence:
+        - Canonical generator `validate_wrappers` expects leading spaces absent from its own `wrappers()` output; freeze fails.
+        - Scratch-only expectation correction generates deterministic artifacts and all reach the Init section.
+        - Generated `TxnInit`/`MonitorInit` bare predicate references fail fuzz.
+        - Binding-membership attempts do not type-match the primed initializer schema bindings.
+        - Direct inclusion of initializer definition schemas in tiny `.tmp/proz-init-direct.tex` causes ProZ to choose `CoreInitDefinition` as initialization and promote `Init` as a Z operation; inventory is wrong.
+        - Wrapper declaration inclusion itself remains proven by `.tmp/proz-topology.tex`: only wrapper operation is exposed.
+    - mission: m-2026-10-18-028
+      round: 2
+      created_at: "2026-10-18T21:27:34Z"
+      author: gstack-implementer
+      verdict: fail
+      confidence: 1
+      files_changed:
+        - path: docs/spec/points.target.spec.tex
+          added: 3758
+          removed: 226
+        - path: docs/TESTPLAN.md
+          added: 1133
+          removed: 21
+      evidence:
+        - name: Worker source and repository gates pass; leader restored reviewed marker comments to column one
+          status: pass
+        - name: Canonical generator still has one wrapper whitespace assertion mismatch
+          status: fail
+        - name: Scratch validator correction deterministically generates control/M1/M2; all generated specs fuzz
+          status: pass
+        - name: Generated manifest reports 84 fields, 31 wrappers, exact 0/1/2 replacement counts and initializer hashes
+          status: pass
+        - name: ProZ load reports exactly 31 Check wrappers and zero promotion diagnostics
+          status: pass
+        - name: 'ProB setup_constants_inconsistent: applyDelta remains unvalued; zero states/transitions and no witness'
+          status: fail
+      open_questions:
+        - Represent applyDelta and refs as ProB-evaluable definitional expressions rather than searched axiom constants, while preserving authoritative equations.
+      prose: |
+        --- ethos-result ---
+        mission: m-2026-10-18-028
+        round: 2
+        author: gstack-implementer
+        --- end-ethos-result ---
+
+        ## Status
+
+        **Incomplete pending canonical generation and leader ProB evidence.**
+
+        ## Changed paths
+
+        - `docs/spec/points.target.spec.tex`
+          - Restored authoritative `TxnInit` and `MonitorInit` schemas.
+          - Removed `*Definition` schemas and aliases.
+          - Documented exact Scenario A carrier cardinalities.
+
+        - `docs/TESTPLAN.md`
+          - Kept initializer blocks in `SOURCE_BLOCKS` and removed them from `PROJECTION_BLOCKS`.
+          - Added strict initializer-schema parsing and predicate-body hashing in both manifests.
+          - Generated one `Init` containing only `State'`, both exact extracted predicate bodies, and Scenario A assignments.
+          - Rejected all initializer helper names from generated output.
+          - Added shared byte-level `inclusion_declarations()` rendering/validation.
+          - Added and validated exact Scenario A cardinalities:
+            `Path=4`, `Identity=1`, `Owner=1`, `Mode=1`, `ByteString=3`, `Delta=4`, `FileImage=6`.
+          - Preserved operation inventories, mutation anchors, field inventories, and wrapper ordering.
+
+        ## Checks
+
+        - `make spec` — **PASS**
+          - `fuzz docs/spec/points.target.spec.tex`
+
+        - `make check` — **PASS**
+          - golangci-lint: `0 issues`
+          - formatting diff: pass
+          - race-enabled tests:
+            - `github.com/punt-labs/points/cmd/points` — pass
+            - `github.com/punt-labs/points/internal` — no test files
+          - Markdown lint: `0 error(s)`
+          - actionlint: pass
+          - evaluator-model policy check: pass
+
+        - `git diff --check` — **PASS**
+
+        - Canonical Python freeze/generation — **NOT RUN**
+          - Direct Python execution was rejected by worker shell policy.
+          - No permission workaround was attempted.
+
+        - Generated fuzz — **NOT CURRENT EVIDENCE**
+          - Fuzzing the stale `.tmp/mission026/txn-absent.tex` failed on its old round-1 initializer references:
+            - `theta TxnVars' in TxnInit`
+            - `theta CheckMonitor' in MonitorInit`
+          - The corrected canonical generator could not be executed to replace those stale artifacts.
+
+        ## Remaining required evidence
+
+        The leader must:
+
+        1. Extract and run the canonical generator.
+        2. Freeze against the current source SHA-256.
+        3. Generate control, M1, and M2 twice in memory and in a second process.
+        4. Byte-compare all artifacts and both manifests.
+        5. Fuzz all three newly generated specifications.
+        6. Run the requested ProB initializer/wrapper spike and full ProB evidence.
+
+        No `probcli`, Git mutation, Beads mutation, or shell-permission workaround was performed.
+
+        Leader evidence:
+        - Canonical wrapper assertion expects spaces its renderer does not emit; scratch uses the same inclusion_declarations output for validation.
+        - Scratch-generated control/M1/M2 all pass fuzz.
+        - Control load: 31 `Z operation: Check...`, 0 `Promoting Schema` diagnostics, invariant found.
+        - Constant setup fails deterministically at applyDelta; states analysed 0, transitions 0.
+        - Removing the generic universal applyDelta/refs equations in scratch while retaining Scenario A lambda equalities still leaves applyDelta unvalued.
+        - Tiny wrapper and initializer spikes are preserved in .tmp; no Scenario A evidence accepted.
+    - mission: m-2026-10-18-028
+      round: 3
+      created_at: "2026-10-18T21:33:38Z"
+      author: gstack-implementer
+      verdict: fail
+      confidence: 1
+      files_changed:
+        - path: docs/spec/points.target.spec.tex
+          added: 3759
+          removed: 226
+        - path: docs/TESTPLAN.md
+          added: 1146
+          removed: 21
+      evidence:
+        - name: Worker converted applyDelta/refs to authoritative expression definitions and updated format-v5 generator inventories
+          status: pass
+        - name: Leader marker integration; canonical deterministic generation and source/control/M1/M2 fuzz all pass
+          status: pass
+        - name: Manifest reports format 5, eight primitive constants, two definitions, 84 fields, 31 wrappers, exact replacement counts and initializer hashes
+          status: pass
+        - name: ProZ load reports exactly 31 Check wrappers, zero promotions, and invariant found
+          status: pass
+        - name: Constant setup fails next at bytePrefix; zero initialized states and no Scenario A evidence
+          status: fail
+      open_questions:
+        - Emit all scenario-specific primitive maps/relations as deterministic projection definitions rather than separately constrained axiom constants, while preserving source-hash semantic correspondence.
+      prose: |
+        --- ethos-result ---
+        mission: m-2026-10-18-028
+        round: 3
+        author: gstack-implementer
+        --- end-ethos-result ---
+
+        ## Status
+
+        Worker-authorized edits and repository gates pass. Canonical Python generation and leader ProB evidence remain outstanding.
+
+        ## Exact edits
+
+        ### `docs/spec/points.target.spec.tex`
+
+        - In authoritative `definitions.filesystem`:
+          - Removed `applyDelta` and `refs` from the primitive `axdef` declarations.
+          - Removed their quantified `axdef` equations.
+          - Added both as `==` lambda expression abbreviations in a `zed` environment immediately after the primitive `axdef`, inside the same marked block.
+        - Added explicit Z display line breaks after the lambda binders. The literal reviewed layout initially failed `fuzz` with:
+          - `line 2543: Tab command not at start of line at symbol "\t1"`
+          - `line 2545: Tab command not at start of line at symbol "\t1"`
+        - No topology, initializer, cardinality, anchor-body, operation, monitor, or semantic predicates were intentionally changed.
+
+        ### `docs/TESTPLAN.md`
+
+        - Changed `FILESYSTEM_CONSTANTS` to exactly eight primitives:
+          - `deltaRemove`
+          - `deltaPut`
+          - `emptyBytes`
+          - `bytePrefix`
+          - `imageBytes`
+          - `imageMode`
+          - `imageOwner`
+          - `imageState`
+        - Added:
+          - `FILESYSTEM_DEFINITIONS = ["applyDelta", "refs"]`
+        - Removed Scenario A equalities for `applyDelta` and `refs`.
+        - Added validation requiring:
+          - Exactly one source `name ==` abbreviation for each derived definition.
+          - No Scenario A equality for either derived definition.
+        - Retained exactly:
+          - `assert declarations == inclusion_declarations(op, "MonitorUpdate")`
+        - Added `filesystem_definitions` to source and output manifests.
+        - Bumped both manifest format versions from `4` to `5`.
+        - Updated prose to distinguish eight explicitly valued primitive constants from two authoritative copied definitions.
+
+        ## Checks
+
+        - `make spec` — **PASS** after adding required Z display line breaks.
+          - Final output: `fuzz docs/spec/points.target.spec.tex`
+        - `make check` — **PASS**
+          - golangci-lint: `0 issues`
+          - Go formatting diff: pass
+          - Race-enabled tests:
+            - `github.com/punt-labs/points/cmd/points` — pass
+            - `github.com/punt-labs/points/internal` — no test files
+          - Markdown lint: `0 error(s)`
+          - actionlint: pass
+          - evaluator-model policy check: pass
+        - `git diff --check` — **PASS**
+        - Python execution — **DENIED**
+          - `python3 --version` was rejected by shell policy.
+          - No workaround was attempted.
+        - `probcli` — **NOT RUN**, as required.
+
+        ## Leader evidence required
+
+        1. Restore the six auto-indented `POINTS-MUTATION` marker comments to column one using the reviewed byte integration; do not alter their bodies.
+        2. Compute the reviewed source SHA-256 and run canonical `freeze`.
+        3. Generate control, M1, and M2 twice in memory and in a separate process.
+        4. Byte-compare all three specifications and both manifests.
+        5. Fuzz all newly generated specifications.
+        6. Verify manifests report:
+           - format version `5`
+           - eight `filesystem_constants`
+           - `filesystem_definitions = ["applyDelta", "refs"]`
+           - 84 persistent fields
+           - exact 0/1/2 replacement counts
+           - unchanged initializer and anchor hashes
+        7. Run the complete ProZ/ProB gate:
+           - Exactly 31 ordered `Check*` operations.
+           - No extra operation or `Promoting Schema` diagnostic.
+           - Constant setup completes with at least one initialized state.
+           - Neither `applyDelta` nor `refs` is searched or reported unvalued.
+           - Normal witness, exhaustive control coverage, nine unreachable monitor goals, M1/M2 goals, and invariant-disabled M2 crash-history witness all satisfy the round-2 review requirements.
+
+        No generated Scenario A/manifest evidence is claimed because Python execution was denied.
+
+        Leader ProB result:
+        - applyDelta and refs are no longer named as unvalued constants.
+        - `det_value_not_found_for_constant: bytePrefix`; setup_constants_inconsistent.
+        - States analysed 0; transitions 0; no witness.
+        - This confirms the remaining eight scenario primitives cannot rely on later axdef equalities for deterministic setup.

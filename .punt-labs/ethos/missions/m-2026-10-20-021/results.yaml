@@ -1,0 +1,34 @@
+results:
+    - mission: m-2026-10-20-021
+      round: 1
+      created_at: "2026-10-20T14:08:03Z"
+      author: gstack-implementer
+      verdict: pass
+      confidence: 1
+      files_changed:
+        - path: .tmp/opencode/singleton-alpha-20261020/provider.tex
+          added: 33
+          removed: 0
+        - path: .tmp/opencode/singleton-alpha-20261020/modelid.tex
+          added: 33
+          removed: 0
+        - path: .tmp/opencode/singleton-alpha-20261020/experiment.md
+          added: 37
+          removed: 0
+      evidence:
+        - name: specimens differ only by prescribed alpha substitutions
+          status: pass
+        - name: real fuzz parses both specimens
+          status: pass
+        - name: Provider singleton fails at FINALISE SETUP_CONSTANTS
+          status: pass
+        - name: ModelId singleton fails identically at FINALISE SETUP_CONSTANTS
+          status: pass
+      prose: |
+        Both alpha-equivalent context-free singleton deferred-set specimens reproduce
+        setup_constants_fails before initialization. This rules out ModelId spelling
+        and filesystem interaction as necessary causes and is strong evidence of a
+        generic ProB translation/finalization limitation for this encoding. It does
+        not prove Z inconsistency. Evidence is under
+        .tmp/opencode/singleton-alpha-20261020. Full worker artifact:
+        .tmp/singleton-alpha-worker.md.

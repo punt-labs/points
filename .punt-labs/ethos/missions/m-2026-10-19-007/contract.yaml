@@ -1,0 +1,29 @@
+mission_id: m-2026-10-19-007
+status: escalated
+type: implement
+created_at: "2026-10-19T14:10:53Z"
+updated_at: "2026-10-19T14:20:46Z"
+closed_at: "2026-10-19T14:20:46Z"
+leader: claude
+worker: gstack-implementer
+evaluator:
+    handle: gstack-reviewer
+    pinned_at: "2026-10-19T14:10:53Z"
+    hash: 88ecc72be07579df04d8892d37d70adffa65c0f4bb4cb8925f5d72612d4176fb
+inputs:
+    ticket: points-yy5.1.4.1.2.1.1.1.1.1.2.1.1
+write_set:
+    - .tmp/mission038/static-harness
+success_criteria:
+    - No addressable bootstrap global or returned object exposes raw modules/capability state
+    - Only explicit allowlisted lease-checked closures are returned; runner/composer adapters are unavoidable
+    - Close revokes all dispatch before descriptor close and retained calls fail
+    - Exact inherited module hashes and other bootstrap corrections preserved; independent static stop
+budget:
+    rounds: 2
+    reflection_after_each: true
+current_round: 1
+round_decisions:
+    version: 1
+    entries: []
+context: 'Single-purpose static bootstrap capability successor from m037 pivot; Beads child pending hosted service. Fresh root. Copy exact four accepted module bytes and current corrected bootstrap/authority/pending approval, then change only capability exposure: remove module-level raw capability map and any helper returning raw modules/tool adapter; inside load construct opaque per-context allowlisted dispatch and close closures capturing private state; returned context/facades expose no raw module, lease token, map key, closure cell, generic getattr, module dictionary, or helper that can recover state. Every runner call necessarily enters runner signal scope; composition necessarily uses snapshot adapter; close atomically revokes private state and fail-closed globals before descriptor closure; retained references reject after close. Preserve all other m037 corrections and pending states. No execution/fixtures/shell/tracked/prior-root mutation.'

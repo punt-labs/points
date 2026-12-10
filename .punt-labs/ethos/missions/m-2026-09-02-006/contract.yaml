@@ -1,0 +1,36 @@
+mission_id: m-2026-09-02-006
+status: closed
+type: implement
+created_at: "2026-09-02T13:10:44Z"
+updated_at: "2026-09-02T13:17:23Z"
+closed_at: "2026-09-02T13:17:23Z"
+leader: claude
+worker: adb
+evaluator:
+    handle: djb
+    pinned_at: "2026-09-02T13:10:44Z"
+    hash: 312c243927c1f796362b44d8261baa86c2fde9c2d8dc2e5ce149f7fff653d623
+inputs:
+    ticket: punt-4wd
+write_set:
+    - .github/workflows
+    - .gitignore
+    - README.md
+    - .tmp/wt-4wd
+success_criteria:
+    - New .github/workflows/catalog-pins.yml with a daily cron on an off minute (not :00/:30) plus workflow_dispatch; runs .bin/audit-catalog-pins.sh and exits green with no side effects when all pins are current.
+    - 'On drift: runs --fix, commits to a bot branch (e.g. bot/catalog-pins), and opens a PR using the workflow GITHUB_TOKEN with a least-privilege permissions block (contents: write, pull-requests: write); never pushes to main; idempotent — if an open catalog-pins PR exists it is updated, not duplicated.'
+    - Zero coupling to punt-kit or any release process; no secrets beyond GITHUB_TOKEN.
+    - The workflow file is tracked despite the deny-all .gitignore (allowlist entry added if needed; git check-ignore evidence in the result).
+    - 'Verification evidence in the mission result: actionlint (or equivalent YAML validation) output if available; a local dry-run of the drift path — doctor one pin in a scratch copy under .tmp/wt-4wd, run the audit + --fix steps the workflow would run, and paste the output; state explicitly that the scheduled path needs one post-merge workflow_dispatch run to verify live.'
+    - make check exits 0 before every commit; README.md updated (workspace workflow section) describing the new automation.
+    - Commit incrementally — one commit per logical step (file group, single concern, or single PR-equivalent slice). Each commit must pass make check. Do not accumulate more than 30 minutes of uncommitted changes.
+    - Use git worktree .tmp/wt-4wd off origin/main, branch feat/catalog-pins-workflow, push the branch; do not open a PR; do not edit CHANGELOG.md.
+budget:
+    rounds: 2
+    reflection_after_each: true
+current_round: 1
+round_decisions:
+    version: 1
+    entries: []
+context: 'Bead punt-4wd (run: bd show punt-4wd). Operator ruling: the projects-catalog drift fix must live entirely in this workspace repo — the punt release process must NOT be coupled to punt-labs/punt-labs. Build a scheduled GitHub Actions workflow that keeps .docs/projects-catalog.md current using the existing .bin/audit-catalog-pins.sh (supports --fix). IMPORTANT repo facts: .gitignore is deny-all + allowlist, so a new workflow file under .github/workflows/ may need an explicit allowlist entry to be tracked (see commit a428b83 for precedent) — verify with git check-ignore and git status that the new file is actually tracked. CI today is .github/workflows/ci.yml. Work in a git worktree at .tmp/wt-4wd branched from origin/main; branch name feat/catalog-pins-workflow; push the branch but do NOT create a PR and do NOT edit CHANGELOG.md (leader owns both). Do not add scripts to .bin — if the workflow genuinely needs a helper script, stop and report instead of expanding scope.'

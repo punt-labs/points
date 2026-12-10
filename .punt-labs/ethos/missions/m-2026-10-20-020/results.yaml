@@ -1,0 +1,33 @@
+results:
+    - mission: m-2026-10-20-020
+      round: 1
+      created_at: "2026-10-20T13:59:59Z"
+      author: gstack-implementer
+      verdict: pass
+      confidence: 1
+      files_changed:
+        - path: .tmp/opencode/modelid-only-ab-20261020/control.tex
+          added: 130
+          removed: 0
+        - path: .tmp/opencode/modelid-only-ab-20261020/treatment.tex
+          added: 132
+          removed: 0
+        - path: .tmp/opencode/modelid-only-ab-20261020/experiment.md
+          added: 58
+          removed: 0
+      evidence:
+        - name: control byte-identical to accepted passing baseline
+          status: pass
+        - name: treatment adds exactly singleton ModelId context
+          status: pass
+        - name: real fuzz parses both arms
+          status: pass
+        - name: control initializes and ModelId-only treatment reproduces setup failure
+          status: pass
+      prose: |
+        Control passes non-vacuously. Adding only ModelId, solA, and ModelId={solA}
+        reproduces setup_constants_fails before initialization. Provider, Source, and
+        JSONPointer are unnecessary. This isolates ModelId singleton context or its
+        interaction with the retained deferred-set/filesystem context; it does not
+        prove inconsistency. Evidence is under .tmp/opencode/modelid-only-ab-20261020.
+        Full worker artifact: .tmp/modelid-only-ab-worker.md.

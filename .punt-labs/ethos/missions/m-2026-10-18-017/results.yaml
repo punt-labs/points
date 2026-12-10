@@ -1,0 +1,24 @@
+results:
+    - mission: m-2026-10-18-017
+      round: 1
+      created_at: "2026-10-18T18:07:05Z"
+      author: gstack-architect
+      verdict: escalate
+      confidence: 0.95
+      files_changed: []
+      evidence:
+        - name: Proposed raw/coherent Z state split with reachable non-vacuous verification failures and factored transition effects
+          status: pass
+        - name: Proposed exact two-model fixture, registration/picker separation, OpenCode V2 rendering, owned leaves, and preservation frames
+          status: pass
+        - name: Proposed stable local/live findings, TTF matrix, full testing pyramid, and fuzz/ProB witness obligations
+          status: pass
+        - name: Baseline fuzz of unchanged target spec passed; no changed-spec/model-check claim made
+          status: pass
+      open_questions:
+        - 'D1: ratify base-url meaning/path derivation and non-loopback HTTP versus HTTPS policy.'
+        - 'D2: ratify refusal of route-affecting existing provider/model overrides rather than mutation or silent acceptance.'
+        - 'D3: ratify plain JSON only for Slice 1, rejecting JSONC/duplicate keys without migration.'
+        - 'D4: ratify existing safe parent directory and pre-commit versus post-commit failure guarantees.'
+      prose: |
+        Proposed an artifact-ready formal predecessor: RawConfig/ObservedConfig separate from coherent Config; exact fixture membership; model registration distinct from picker view; RoutePre/RouteEffect proof without assuming Config prime; total stable refusal reasons; local plus bounded authenticated live verification over observable invalid states; current OpenCode V2 Responses rendering; precise owned leaves and agent/session/unrelated declaration preservation; atomic single-file commit boundary; full TTF/pyramid and ProB witness plan. No implementation is authorized until D1-D4 are ratified and changed artifacts pass fuzz and ProB.

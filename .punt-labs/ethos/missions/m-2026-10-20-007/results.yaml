@@ -1,0 +1,38 @@
+results:
+    - mission: m-2026-10-20-007
+      round: 1
+      created_at: "2026-10-20T12:11:48Z"
+      author: gstack-implementer
+      verdict: fail
+      confidence: 1
+      files_changed:
+        - path: Makefile
+          added: 98
+          removed: 0
+        - path: .bin/generate-spec-prob.py
+          added: 1248
+          removed: 0
+        - path: .bin/test-spec-prob-scenarios.sh
+          added: 404
+          removed: 0
+      evidence:
+        - name: make spec
+          status: pass
+        - name: make spec-prob
+          status: pass
+        - name: leader make test-spec-prob
+          status: pass
+        - name: real operation-free constants specimen fuzz validation
+          status: fail
+        - name: real ProB constants/setup diagnosis
+          status: fail
+      open_questions:
+        - Why did fake regressions accept a constants schema with no declaration part before where?
+      prose: |
+        The spike implementation generated deterministic specimens, but the leader-only
+        real target stopped before ProB. Fuzz rejected constants.tex line 114 at where;
+        ScenarioAFilesystemConstants has no declarations before its where separator.
+        No constants or initializer diagnosis may be inferred. Evidence is preserved at
+        .tmp/opencode/spec-prob-a-diagnose.YP6Zn5TX. Full worker artifact:
+        .tmp/scenario-a-diagnose-worker.md. Files_changed counts are cumulative mission
+        infrastructure against the branch base because both scripts are new untracked files.

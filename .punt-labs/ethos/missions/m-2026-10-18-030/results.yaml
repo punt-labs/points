@@ -1,0 +1,2416 @@
+results:
+    - mission: m-2026-10-18-030
+      round: 1
+      created_at: "2026-10-18T22:12:19Z"
+      author: gstack-architect
+      verdict: pass
+      confidence: 0.97
+      files_changed: []
+      evidence:
+        - name: Validated actual child session ses_eaef2edd7ffeF1CSLD8Hd85sVS and mission envelope
+          status: pass
+        - name: Executable operation-free composer preserves constants, exact assignments, hashes, and field inventories
+          status: pass
+        - name: Deterministic field/predicate bisection, failure classification, export validation, and full recombination specified
+          status: pass
+        - name: No speculative canonical fix, model weakening, or product authorization
+          status: pass
+      prose: |
+        --- ethos-result ---
+        mission: m-2026-10-18-030
+        round: 1
+        author: gstack-architect
+        --- end-ethos-result ---
+
+        ## Recommended design
+
+        Use an **operation-free, byte-provenanced scratch experiment** that separates:
+
+        1. Finite constant setup.
+        2. Transaction-field initialization.
+        3. Monitor-field initialization.
+        4. Their complete 84-field composition.
+        5. The three invariant predicate groups.
+        6. Final recombination with the full, unchanged invariant.
+
+        Keep the generated constants and intended initial values fixed throughout. Bisect **declarations together with their assignments**, never initializer predicates alone while leaving the corresponding fields unconstrained.
+
+        **Disposition:** design ready for independent review; execution and initialization success remain unproved. No canonical change is recommended.
+
+        **Execution owner:** leader. I did not edit files, run ProB, mutate Beads/Git, or delegate. A read-only shell request to calculate hashes and compare files was denied; I did not retry through another mechanism. Hashes quoted below are recorded manifest values, not newly calculated measurements.
+
+        ## 1. Evidence and scope
+
+        ### Inputs consumed
+
+        - `.tmp/init-bisect-dispatch.json`
+        - `docs/spec/points.target.spec.tex`, especially:
+          - `state.txnvars`
+          - `init.txn`
+          - `monitor.types`
+          - `monitor.vars`
+          - `monitor.init`
+          - `predicate.txnsafety`
+          - `monitor.safety`
+          - Scenario A’s finite-valuation description.
+        - `docs/TESTPLAN.md`, including the format-6 generator and checking gates.
+        - `.tmp/mission026/generate.py`
+        - `.tmp/mission026/txn-absent.tex`
+        - `.tmp/mission026/scenario-a.manifest.json`
+        - `.tmp/mission026/scenario-a.outputs.json`
+        - `.tmp/mission029-review-round3.md`
+        - `.tmp/mission026/init-v3.out`
+        - `.tmp/mission026/init-no-fs.out`
+        - `.tmp/mission026/init-state-only.out`
+        - `.tmp/mission026/normal.out`
+        - `.tmp/mission026/normal.log`
+        - Relevant initialization, constant-precompilation, and terminal sections of `.tmp/mission026/properties.out`
+        - `.tmp/mission026/txn-absent-single-assign.tex`
+        - `.tmp/mission026/init-single.out`
+        - `.tmp/proz-topology.tex` and `.tmp/proz-topology.out`
+        - `DESIGN.md`, `docs/adr/0007-formal-spec-as-design-source.md`, `internal/doc.go`
+        - Installed ProZ documentation: `/home/jfreeman/Applications/ProB/tcl/proz_summary.txt`.
+
+        The spec and ADR require preserving the modeled semantics; the implementation remains downstream of formal acceptance. Nothing in this diagnostic authorizes product work.
+
+        ### Findings that determine the experiment
+
+        | Evidence | Supported conclusion |
+        |---|---|
+        | `init-v3.out:45-54` | Recognition of `Invariant` and setup timing do not establish initialization; explicit initialization fails. |
+        | `normal.out:48-58` | “ALL states visited” is vacuous here: zero analyzed states, zero transitions, 31 uncovered operations. |
+        | `properties.out:2590` | ProB recognizes deterministic initialization, but that is not a concrete state witness. |
+        | `properties.out:8197-8216` | Initial-state search still ends in `setup_constants_fails`. |
+        | `init-single.out:45-54` | Removing the two equality chains is insufficient in the existing full machine. |
+        | `init-single.out:2-32` | The leader’s single-assignment experiment still contains 31 operations. It is not yet an operation-free isolation. |
+        | `properties.out:2566-2586` | Precompilation prints one representative for several explicitly larger carriers. This warrants constant-setup inspection, but does **not** prove carrier collapse or a particular fix. |
+        | `proz-topology.out:15-17` | Composite state inclusion can produce an initialized valuation in a small machine. |
+
+        The m029 chain-removal hypothesis is therefore **insufficient as a standalone remedy**, not a reason to edit the generator.
+
+        ## 2. Scratch boundary and artifacts
+
+        The leader should create only:
+
+        ```text
+        .tmp/mission030/round1/
+          compose.py
+          tools.version.out
+          tools.help.out
+          export-format.json
+          cases/
+            <case-id>/
+              specimen.tex
+              specimen.json
+              expected.b
+              fuzz.out
+              fuzz.rc
+              init.out
+              init.log
+              init.trace
+              init.sptxt
+              init.rc
+              invariant.out
+              invariant.log
+              invariant.sptxt
+              invariant.rc
+              valuation.json
+              classification.json
+          decisions.jsonl
+          recombination.json
+        ```
+
+        Use exclusive creation for specimen directories/files. Never reuse an old run’s exports.
+
+        Do not overwrite:
+
+        - `docs/spec/points.target.spec.tex`
+        - `docs/TESTPLAN.md`
+        - `.tmp/mission026/generate.py`
+        - Either format-6 manifest
+        - Any existing control, mutant, or diagnostic log.
+
+        Although the mission’s general write-set names `docs/TESTPLAN.md`, its explicit context is read-only and scratch-only. That path is **not** a mutation authorization for this round.
+
+        ### Freeze checks
+
+        Before composing specimens, independently calculate and verify:
+
+        | Region | Recorded SHA-256 |
+        |---|---|
+        | Authoritative source | `6140dbafa54bc4af8898d3ab15b8e34df45860ab58458c69575f7934780337be` |
+        | Generated control | `d2a090cecb08070a99f86ceaea972c9056226c1368002dbc58fcd27eae8c012e` |
+        | Source `TxnInit` predicate | `a034b02e54a060471bdf77c9adb6fd0850ccb760f11840b4a139dd8e6760fa37` |
+        | Source `MonitorInit` predicate | `1b5f43f6a1476d8a38506615f6794078b1295c96ed971430771a1a99cc331772` |
+        | Generated filesystem definitions | `c848b1e11579af9c587234e4e118100a3e48f9cc93fa53483461c5cfc7e7ef41` |
+        | Generated filesystem-semantics schema | `a2b9df194aad9f2ada4c3c72b22a52d3ccdf74131d19cb2af91197b3ccd8f455` |
+        | Generated `Init` schema | `f45a5335b40ccfac61f7fb3a6a55b055dfd45f685a9ec95e5e1e7314021bf25c` |
+        | Generated `Invariant` schema | `561a7330cf803272065e5b04743251231db1f7bc04329bbac68b35f54ef5b1cd` |
+        | Generated `State` schema | `ca52029a7be86c9a71c1770f40f93bf03133675a467dc4e8ec75552ca26c0300` |
+
+        Also calculate hashes for the generator, both manifests, dispatch, pivot, leader scratch, and consumed logs. Any mismatch stops this recipe as **input drift**, not an initialization result.
+
+        ## 3. Exact extraction and composition
+
+        ### 3.1 Positive selection, not deletion of “obvious operations”
+
+        Build each specimen from an allowlist:
+
+        1. The generated control’s exact prefix ending immediately before:
+           ```tex
+           \begin{schema}{TxnVars}
+           ```
+           In the current control this is lines 1–112. It contains:
+           - Document preamble.
+           - Carrier and finite-type declarations.
+           - Exact Scenario A scope axdef.
+           - All ten generated filesystem expression definitions.
+
+        2. The exact `monitor.types` marked source block, verified to occur once in the control.
+
+        3. Only the selected declarations from `TxnVars` and/or `CheckMonitor`.
+
+        4. `State`, containing only those selected declaration schemas.
+
+        5. The sole `Init`, declaration-including exactly `State'`.
+
+        6. `Invariant`, declaration-including exactly `State`.
+
+        7. Only when requested, the exact full invariant schemas:
+           - `ScenarioAFilesystemSemantics`
+           - `TxnSafety`
+           - `MonitorSafety`.
+
+        8. `\end{document}`.
+
+        **Do not** copy everything before `State`. That would retain transaction operations, frames, `MonitorUpdate`, and promotion candidates.
+
+        No specimen contains transaction operations, wrappers, frames, `MonitorUpdate`, initializer helper schemas, `Scope`, `\prozignore`, `\Delta`, or `\Xi`.
+
+        ### 3.2 Initializer provenance
+
+        Extract the existing generated `Init` and verify its composition against:
+
+        ```text
+        exact source TxnInit predicate
+        + generated row separator
+        + exact source MonitorInit predicate
+        + generated row separator
+        + exact SCENARIO_A_ASSIGNMENTS bytes
+        ```
+
+        Preserve three forms:
+
+        - **raw:** exact generated `Init`, including the two chains.
+        - **single:** exact generated `Init` with only these two complete lines removed:
+          ```tex
+          pendingDeltaOne' = pendingDeltaTwo' = pendingDeltaThree' \\
+          pendingDeltaFour' = pendingDeltaFive' = pendingDeltaSix' \\
+          ```
+          Include their original leading tabs and line endings in the matched bytes.
+        - **atoms:** direct assignment atoms extracted from `single`, each emitted once as its own schema predicate row.
+
+        Require the `single` schema to equal the leader scratch’s `Init` byte-for-byte. Additionally require the entire leader scratch to equal the generated control with exactly those two lines deleted.
+
+        The raw reference contains **84 direct value assignments plus two relational constraints**. Only the explicitly identified chains may be omitted in `single`/`atoms`. No initial value is rewritten.
+
+        ### 3.3 Complete assignment coverage
+
+        For every selected production field:
+
+        - Exactly one direct assignment `field' = RHS`.
+        - No primed field on any RHS.
+        - RHS copied from the extracted initializer atom.
+        - No field reference whose declaration was omitted.
+        - No declared production field without its assignment.
+        - No assignment to an undeclared production field.
+
+        The complete inventory must remain exactly:
+
+        ```text
+        60 TxnVars fields + 24 CheckMonitor fields = 84 fields
+        ```
+
+        Use the manifest arrays as the ordered inventory; do not recreate the inventory from memory.
+
+        For a field subset, remove both its declaration and its assignment. **Never** retain all 84 declarations while deleting some assignments.
+
+        ### 3.4 Constants-only control
+
+        ProZ requires an `Init` and a state inclusion. Avoid making empty-state support another uncontrolled variable.
+
+        Use **zero production fields**, with one explicitly diagnostic Boolean sentinel:
+
+        ```tex
+        \begin{schema}{State}
+         diagnosticReady : Bool
+        \end{schema}
+        \begin{schema}{Init}
+         State'
+        \where
+         diagnosticReady' = yes
+        \end{schema}
+        \begin{schema}{Invariant}
+         State
+        \end{schema}
+        ```
+
+        This is “constants-only” with respect to the 84 production fields. Its expected persistent inventory is exactly `{diagnosticReady}`, not 0 or 84. It is never admissible as transaction initialization evidence.
+
+        A separate tool smoke uses the same sentinel schemas but only the exact `types.bool` block, without Scenario A constants. This distinguishes a broken tool/export command from Scenario A setup failure.
+
+        ### 3.5 Executable composer
+
+        The leader may persist the following as `.tmp/mission030/round1/compose.py`.
+
+        It performs no ProB execution. Its writes are confined to new scratch case directories. It deliberately avoids importing `generate.py`, whose module tail writes canonical diagnostic outputs.
+
+        ```python
+        from pathlib import Path
+        import hashlib
+        import json
+        import re
+        import sys
+
+        ROOT = Path(".tmp/mission030/round1/cases")
+        GEN = Path(".tmp/mission026/generate.py")
+        CONTROL = Path(".tmp/mission026/txn-absent.tex")
+        LEADER = Path(".tmp/mission026/txn-absent-single-assign.tex")
+        ROW = b" " + bytes([92, 92, 10])
+        END = b"\\end{document}\n"
+
+        def sha(data):
+            return hashlib.sha256(data).hexdigest()
+
+        def encoded(value):
+            return (json.dumps(value, indent=2, sort_keys=True) + "\n").encode()
+
+        # Execute only the inspected definitions/constants prefix, never module actions.
+        generator = GEN.read_bytes()
+        cut = b"\nraw = SOURCE.read_bytes()\n"
+        assert generator.count(cut) == 1
+        library = generator.split(cut, 1)[0]
+        g = {"__name__": "__mission030_library__"}
+        exec(compile(library, str(GEN), "exec"), g)
+
+        source = Path("docs/spec/points.target.spec.tex").read_bytes()
+        blocks, anchors, initializers = g["validate_source"](source)
+        manifest = json.loads(Path(".tmp/mission026/scenario-a.manifest.json").read_bytes())
+        outputs = json.loads(Path(".tmp/mission026/scenario-a.outputs.json").read_bytes())
+        assert manifest["format_version"] == outputs["format_version"] == 6
+        g["validate_manifest"](manifest, source, blocks, initializers)
+
+        # Pure regeneration, with no invocation of the generator's writing tail.
+        rebuilt, rebuilt_outputs = g["build_outputs"](
+            source, blocks, initializers, manifest
+        )
+        assert rebuilt_outputs == outputs
+        for name, data in rebuilt.items():
+            assert Path(".tmp/mission026", name).read_bytes() == data
+
+        control = CONTROL.read_bytes()
+        schema = g["schema_bytes"]
+        predicate = g["schema_predicate"]
+        declarations = g["schema_declarations"]
+        txn = manifest["txn_fields"]
+        monitor = manifest["monitor_fields"]
+        all_fields = txn + monitor
+        assert len(txn) == 60 and len(monitor) == 24
+        assert len(set(all_fields)) == 84
+
+        original_init = schema(control, "Init")
+        assert original_init == g["render_init"](initializers)
+        chains = [
+            b"\tpendingDeltaOne' = pendingDeltaTwo' = pendingDeltaThree'"
+            + ROW,
+            b"\tpendingDeltaFour' = pendingDeltaFive' = pendingDeltaSix'"
+            + ROW,
+        ]
+        single_init = original_init
+        single_control = control
+        for chain in chains:
+            assert single_init.count(chain) == 1
+            single_init = single_init.replace(chain, b"", 1)
+            assert single_control.count(chain) == 1
+            single_control = single_control.replace(chain, b"", 1)
+        assert LEADER.read_bytes() == single_control
+        assert schema(LEADER.read_bytes(), "Init") == single_init
+
+        # Split only at depth-zero schema rows, optionally also conjunctions.
+        # Keep the interior bytes of every selected atom unchanged.
+        def pieces(data, conjunctions=False):
+            answer, stack = [], []
+            begin = i = 0
+            pairs = {ord(")"): ord("("), ord("}"): ord("{"), ord("]"): ord("[")}
+            separators = [b"\\\\"]
+            if conjunctions:
+                separators.append(b"\\land")
+            while i < len(data):
+                sep = next(
+                    (s for s in separators if not stack and data.startswith(s, i)),
+                    None,
+                )
+                if sep:
+                    item = data[begin:i].strip()
+                    assert item
+                    answer.append(item)
+                    i += len(sep)
+                    begin = i
+                    continue
+                c = data[i]
+                if c in (ord("("), ord("{"), ord("[")):
+                    stack.append(c)
+                elif c in pairs:
+                    assert stack and stack.pop() == pairs[c]
+                i += 1
+            assert not stack
+            item = data[begin:].strip()
+            assert item
+            answer.append(item)
+            return answer
+
+        assignments = {}
+        assignment_order = []
+        for atom in pieces(predicate(single_init, "Init"), True):
+            match = re.fullmatch(rb"([A-Za-z][A-Za-z0-9]*)'\s*=\s*(.+)", atom, re.S)
+            assert match is not None
+            name = match.group(1).decode()
+            rhs = match.group(2).strip()
+            assert name not in assignments
+            assert b"'" not in rhs and b"=" not in rhs
+            assignments[name] = (atom, rhs)
+            assignment_order.append(name)
+        assert set(assignments) == set(all_fields)
+        assert len(assignments) == 84
+
+        # Every direct atom must come from an authoritative initializer or the
+        # frozen Scenario A suffix, not from a handwritten value table.
+        origins = {}
+        sources = {
+            "init.txn": initializers["init.txn"],
+            "monitor.init": initializers["monitor.init"],
+            "scenario-a.assignments": g["SCENARIO_A_ASSIGNMENTS"],
+        }
+        for name, (atom, rhs) in assignments.items():
+            found = [(key, body.index(atom)) for key, body in sources.items()
+                     if atom in body]
+            assert len(found) == 1
+            origins[name] = {
+                "origin": found[0][0], "byte_offset": found[0][1],
+                "atom_sha256": sha(atom), "rhs_sha256": sha(rhs),
+            }
+
+        prefix = control[:control.index(b"\\begin{schema}{TxnVars}\n")]
+        monitor_types = blocks["monitor.types"]
+        assert control.count(monitor_types) == 1
+        common = prefix + monitor_types
+
+        def make_schema(name, decl, pred=None):
+            result = f"\\begin{{schema}}{{{name}}}\n".encode() + decl
+            if pred is not None:
+                result += b"\\where\n" + pred
+                if not result.endswith(b"\n"):
+                    result += b"\n"
+            return result + b"\\end{schema}\n"
+
+        def project_declarations(name, inventory, selected):
+            chosen = set(inventory) & selected
+            if not chosen:
+                return b""
+            if chosen == set(inventory):
+                return schema(control, name)
+            rows = []
+            observed = []
+            for row in pieces(declarations(control, name)):
+                left, right = row.split(b":", 1)
+                names = [x.strip().decode() for x in left.split(b",")]
+                keep = [x for x in names if x in chosen]
+                observed.extend(keep)
+                if keep:
+                    rows.append(b" " + ", ".join(keep).encode()
+                                + b" :" + right)
+            assert observed == [x for x in inventory if x in chosen]
+            return make_schema(name, ROW.join(rows) + b"\n")
+
+        # Predicate atoms: F01..F14, T01..T23, M01..M09.
+        fs = predicate(control, "ScenarioAFilesystemSemantics")
+        starts = [m.start() for m in re.finditer(
+            rb"(?m)^(?: [A-Za-z]+ \\in |\t\\forall )", fs
+        )]
+        assert len(starts) == 14 and starts[0] == 0
+        fs_parts = []
+        for i, start in enumerate(starts):
+            stop = starts[i + 1] if i + 1 < len(starts) else len(fs)
+            part = fs[start:stop].rstrip()
+            if i + 1 < len(starts):
+                assert part.endswith(b"\\\\")
+                part = part[:-2].rstrip()
+            fs_parts.append(part.strip())
+
+        tx_parts = pieces(predicate(control, "TxnSafety"))
+        mon_parts = pieces(predicate(control, "MonitorSafety"), True)
+        assert len(tx_parts) == 23 and len(mon_parts) == 9
+        predicates = {}
+        for tag, rows in (("F", fs_parts), ("T", tx_parts), ("M", mon_parts)):
+            for i, row in enumerate(rows, 1):
+                predicates[f"{tag}{i:02}"] = row
+
+        # CLI: compose.py CASE FIELDS INVARIANT STYLE
+        # FIELDS: smoke | none | txn | monitor | all | comma-separated field names
+        # INVARIANT: types | full | comma-separated predicate IDs
+        # STYLE: raw | single | atoms
+        case, choice, inv, style = sys.argv[1:]
+        assert re.fullmatch(r"[a-z0-9][a-z0-9-]*", case)
+        assert style in {"raw", "single", "atoms"}
+
+        selections = {
+            "smoke": [], "none": [], "txn": txn,
+            "monitor": monitor, "all": all_fields,
+        }
+        selected_list = selections.get(choice)
+        if selected_list is None:
+            selected_list = choice.split(",")
+            assert len(selected_list) == len(set(selected_list))
+            assert set(selected_list) <= set(all_fields)
+        selected = set(selected_list)
+        selected_list = [x for x in all_fields if x in selected]
+        assert style == "atoms" or selected == set(all_fields)
+        assert inv == "types" or selected == set(all_fields)
+
+        if choice == "smoke":
+            preamble = (b"\\documentclass{article}\n\\usepackage{fuzz}\n"
+                        b"\\begin{document}\n" + blocks["types.bool"])
+        else:
+            preamble = common
+
+        parts = [preamble]
+        allowed = {"State", "Init", "Invariant"}
+        if selected:
+            includes = []
+            for name, inventory in (("TxnVars", txn), ("CheckMonitor", monitor)):
+                declaration_schema = project_declarations(name, inventory, selected)
+                if declaration_schema:
+                    parts.append(declaration_schema)
+                    includes.append(name.encode())
+                    allowed.add(name)
+            state = make_schema("State", ROW.join(includes) + b"\n")
+            if selected == set(all_fields):
+                state = schema(control, "State")
+            if style == "raw":
+                init = original_init
+            elif style == "single":
+                init = single_init
+            else:
+                atoms = [assignments[x][0] for x in assignment_order if x in selected]
+                init = make_schema("Init", b" State'\n", ROW.join(atoms))
+            expected = {x: assignments[x][1].decode() for x in selected_list}
+        else:
+            assert style == "atoms" and inv == "types"
+            state = make_schema("State", b" diagnosticReady : Bool\n")
+            init = make_schema("Init", b" State'\n", b" diagnosticReady' = yes")
+            expected = {"diagnosticReady": "yes"}
+
+        predicate_ids = []
+        if inv == "full":
+            for name in ("ScenarioAFilesystemSemantics", "TxnSafety", "MonitorSafety"):
+                parts.append(schema(control, name))
+                allowed.add(name)
+            invariant = schema(control, "Invariant")
+        elif inv == "types":
+            invariant = make_schema("Invariant", b" State\n")
+        else:
+            requested = inv.split(",")
+            assert len(requested) == len(set(requested))
+            assert set(requested) <= set(predicates)
+            predicate_ids = [x for x in predicates if x in requested]
+            invariant = make_schema(
+                "Invariant", b" State\n",
+                ROW.join(predicates[x] for x in predicate_ids),
+            )
+
+        parts.extend([state, init, invariant, END])
+        specimen = b"".join(parts)
+        names = re.findall(rb"\\begin\{schema\}\{([^}]+)\}", specimen)
+        assert len(names) == len(set(names))
+        assert set(x.decode() for x in names) == allowed
+        assert names.count(b"Init") == 1
+        assert declarations(specimen, "Init") == b" State'\n"
+        for forbidden in (b"\\Delta", b"\\Xi", b"\\prozignore"):
+            assert forbidden not in specimen
+        for name in g["FORBIDDEN_INITIALIZER_NAMES"]:
+            assert name.encode() not in specimen
+
+        # Direct-assignment coverage, including the explicit raw-reference exception
+        # for its two additional equality-chain constraints.
+        coverage_init = init
+        if style == "raw":
+            for chain in chains:
+                coverage_init = coverage_init.replace(chain, b"", 1)
+        seen = []
+        for atom in pieces(predicate(coverage_init, "Init"), True):
+            match = re.fullmatch(rb"([A-Za-z][A-Za-z0-9]*)'\s*=\s*(.+)", atom, re.S)
+            assert match and b"'" not in match.group(2)
+            seen.append(match.group(1).decode())
+        assert len(seen) == len(set(seen))
+        assert set(seen) == set(expected)
+
+        # A second, machine-evaluable equality check supplements—not replaces—the
+        # required complete sptxt valuation.
+        def b_rhs(rhs):
+            return (rhs.replace(r"\emptyset", "{}")
+                       .replace(r"\mapsto", "|->")
+                       .replace(r"\{", "{").replace(r"\}", "}"))
+
+        expected_b = " & ".join(f"{name}=({b_rhs(rhs)})"
+                                for name, rhs in expected.items()) + "\n"
+
+        input_paths = [
+            "docs/spec/points.target.spec.tex", "docs/TESTPLAN.md",
+            ".tmp/init-bisect-dispatch.json", ".tmp/mission029-review-round3.md",
+            str(GEN), str(CONTROL), str(LEADER),
+            ".tmp/mission026/scenario-a.manifest.json",
+            ".tmp/mission026/scenario-a.outputs.json",
+            ".tmp/mission026/init-v3.out", ".tmp/mission026/init-single.out",
+            ".tmp/mission026/normal.out", ".tmp/mission026/normal.log",
+            ".tmp/mission026/properties.out",
+        ]
+        metadata = {
+            "mission": "m-2026-10-18-030", "round": 1, "case": case,
+            "input_sha256": {p: sha(Path(p).read_bytes()) for p in input_paths},
+            "specimen_sha256": sha(specimen),
+            "common_sha256": sha(common),
+            "original_init_sha256": sha(original_init),
+            "selected_init_sha256": sha(init),
+            "state_sha256": sha(state), "invariant_sha256": sha(invariant),
+            "production_fields": selected_list,
+            "persistent_fields": list(expected),
+            "expected_values_z": expected,
+            "assignments": {x: origins[x] for x in selected_list},
+            "style": style, "invariant": inv, "predicate_ids": predicate_ids,
+            "predicate_sha256": {x: sha(predicates[x]) for x in predicate_ids},
+            "schema_names": [x.decode() for x in names],
+            "expected_operation_count": 0,
+            "diagnostic_sentinel": not bool(selected),
+        }
+
+        directory = ROOT / case
+        directory.mkdir(parents=True, exist_ok=False)
+        for name, data in (
+            ("specimen.tex", specimen),
+            ("specimen.json", encoded(metadata)),
+            ("expected.b", expected_b.encode()),
+        ):
+            with (directory / name).open("xb") as stream:
+                stream.write(data)
+        ```
+
+        This code is an execution recipe, **not execution evidence**. Fuzz and the topology checks below remain mandatory.
+
+        ## 4. Deterministic experiment order
+
+        ### 4.1 Initial specimens
+
+        Generate in this order:
+
+        ```sh
+        python3 -B .tmp/mission030/round1/compose.py 00-smoke smoke types atoms
+        python3 -B .tmp/mission030/round1/compose.py 01-constants none types atoms
+
+        python3 -B .tmp/mission030/round1/compose.py 02-full-raw all types raw
+        python3 -B .tmp/mission030/round1/compose.py 03-full-single all types single
+
+        python3 -B .tmp/mission030/round1/compose.py 04-txn txn types atoms
+        python3 -B .tmp/mission030/round1/compose.py 05-monitor monitor types atoms
+        python3 -B .tmp/mission030/round1/compose.py 06-full-atoms all types atoms
+        ```
+
+        Execution gates:
+
+        - If smoke fails, stop: tool/export/topology issue.
+        - If smoke passes but constants-only fails, stop field bisection. Preserve the constant-setup failure and translated statistics; changing field subsets cannot establish that these constants initialize.
+        - Otherwise execute all five production specimens, including both halves even if the first fails.
+        - A successful reduced specimen is diagnostic evidence only.
+
+        ### 4.2 Field-group order
+
+        Ranges below are **one-based, inclusive positions in the manifest arrays**.
+
+        | Group | Fields |
+        |---|---|
+        | T1: namespace and pending deltas | `txn_fields[1..9]` |
+        | T2: image maps and dirty choices | `[10..14]` |
+        | T3: stage and publication records | `[15..19]` |
+        | T4: ownership and cleanup records | `[20..24]` |
+        | T5: path roles and accepted observation | `[25..32]` |
+        | T6: lifecycle control | `[33..40]` |
+        | T7: attempts and cleanup work | `[41..46]` |
+        | T8: events and invocation flags | `[47..51]` |
+        | T9: link/access observation | `[52..55]` |
+        | T10: backup history | `[56..57]` |
+        | T11: authorization | `[58..60]` |
+        | M1: seen/injection/cancellation | `monitor_fields[1..5]` |
+        | M2: death/crash metadata | `[6..8]` |
+        | M3: publication history | `[9..13]` |
+        | M4: replacement witnesses | `[14..15]` |
+        | M5: first bad-latch triple | `[16..18]` |
+        | M6: second bad-latch triple | `[19..21]` |
+        | M7: third bad-latch triple | `[22..24]` |
+
+        Field-subset specimens always use `types atoms`, the unchanged common constant prefix, and exactly the selected declarations/assignments.
+
+        ### 4.3 Bisection algorithm
+
+        Use deterministic delta debugging, not an assumption that failures are monotone.
+
+        For a reproducibly failing ordered list of groups:
+
+        1. Split into two contiguous parts; the left part receives the extra element.
+        2. Test left, right, then their complements, in that order; deduplicate identical selections.
+        3. Reduce only to a specimen reproducing the **same classified failure**.
+        4. If both halves pass but their union fails, retain the union as an interaction candidate. Increase to four contiguous parts, then eight, up to singleton groups.
+        5. Once no group can be removed while reproducing the failure, expand retained groups into their individual fields, preserving manifest order, and repeat.
+        6. Confirm the final reproducer and every claimed successful complement once in a fresh directory.
+
+        A timeout, translation error, topology mismatch, or missing export is **not** a successful complement and cannot justify removing a group.
+
+        If full initialization fails while both exact halves pass, start with the ordered combined list:
+
+        ```text
+        T1 … T11, M1 … M7
+        ```
+
+        If a half itself fails, minimize that half first, transaction before monitor. Preserve other failures rather than assuming one minimal reproducer explains them all.
+
+        **Bound:** at most 64 distinct specimens and 60 minutes of leader execution in this round, reserving eight specimens for confirmation and recombination. On exhaustion, return the smallest tested reproducer and unresolved branches; do not call it minimal.
+
+        ## 5. Predicate-group order
+
+        Predicate bisection begins **only after a complete 84-field `types` specimen has a concrete correct valuation**. All predicate trials retain those same 84 declarations and the same initializer bytes.
+
+        First test complete schema groups, cumulatively:
+
+        1. Filesystem semantics.
+        2. Filesystem semantics + transaction safety.
+        3. Filesystem semantics + transaction safety + monitor safety.
+
+        Also test each group alone if the cumulative test first fails.
+
+        The composer’s exact predicate order is:
+
+        ### Filesystem semantics: F01–F14
+
+        - F01–F08: memberships for `deltaRemove`, `deltaPut`, `emptyBytes`, `bytePrefix`, `imageBytes`, `imageMode`, `imageOwner`, `imageState`, in that order.
+        - F09: empty bytes prefix every byte string.
+        - F10: reflexivity.
+        - F11: antisymmetry.
+        - F12: transitivity.
+        - F13: unique image for every tuple.
+        - F14: image-selector extensionality.
+
+        Do not split inside quantifier bodies.
+
+        ### Transaction safety: T01–T23
+
+        - T01–T03: distinct paths, expected-config cardinality, candidate/backup separation.
+        - T04–T07: cleanup/retention ownership and disjointness.
+        - T08–T11: synced/dirty separation, nonempty choices, complete intended images, exact reached-prefix choices.
+        - T12: visible/durable namespace image coverage.
+        - T13–T18: pending-delta coverage, slots one through six.
+        - T19: published-image completeness.
+        - T20: committed implies revalidated.
+        - T21: sync acknowledgement implies committed.
+        - T22: ended lifecycle constraints.
+        - T23: final retained/cleanup disjointness predicate, retained even though related to T07.
+
+        ### Monitor safety: M01–M09
+
+        The nine `bad* = no` predicates in source order.
+
+        Apply the same ordered delta-debugging algorithm to these groups, then their constituent whole predicates. Never bisect a quantifier, implication, set comprehension, or assignment.
+
+        The final test must use the exact full schemas and exact full `Invariant`, **not** merely the concatenated surviving predicate fragments.
+
+        ## 6. Leader commands and result classification
+
+        ### 6.1 Tool/export preflight
+
+        Capture:
+
+        ```sh
+        probcli -version >.tmp/mission030/round1/tools.version.out 2>&1
+        probcli -help >.tmp/mission030/round1/tools.help.out 2>&1
+        ```
+
+        The persisted earlier engine version is 1.15.1-final, revision:
+
+        ```text
+        d86821c2f59eef7a899ee35d6e3d30bafa2fa347
+        ```
+
+        Confirm the installed help supports the options below, particularly `-init`, `-sptxt`, `-eval`, and history export. Unsupported syntax is a preflight failure, not a model result. Do not silently substitute a different export format.
+
+        Use the smoke export to record in `export-format.json`:
+
+        - How setup/root nodes are represented.
+        - How an `INITIALISATION` edge and its target are represented.
+        - Where persistent variable bindings appear.
+        - The exact Boolean-result syntax for `-eval`.
+        - How invariant-checked and invariant-violating nodes are reported.
+
+        The supplied inputs contain no successful `sptxt` export. Therefore this format calibration is an explicit required gate, not an invented parser claim.
+
+        ### 6.2 Per-specimen commands
+
+        Run from the repository root. For each case:
+
+        ```sh
+        case_dir=.tmp/mission030/round1/cases/04-txn
+
+        fuzz -t "$case_dir/specimen.tex" >"$case_dir/fuzz.out" 2>&1
+        rc=$?
+        printf '%s\n' "$rc" >"$case_dir/fuzz.rc"
+        test "$rc" -eq 0 || exit "$rc"
+
+        probcli "$case_dir/specimen.tex" \
+          -init \
+          -p TIME_OUT 10000 \
+          -p MAX_INITIALISATIONS 100000 \
+          -p MAX_OPERATIONS 100000 \
+          -global_time_out 180000 \
+          -strict \
+          -eval "$(cat "$case_dir/expected.b")" \
+          -sptxt "$case_dir/init.sptxt" \
+          -his "$case_dir/init.trace" -his_option trace_file \
+          -l "$case_dir/init.log" \
+          >"$case_dir/init.out" 2>&1
+        rc=$?
+        printf '%s\n' "$rc" >"$case_dir/init.rc"
+        ```
+
+        Only after concrete initialization passes, run an independent invariant-enabled exploration:
+
+        ```sh
+        probcli "$case_dir/specimen.tex" \
+          -model_check -mc_mode breadth-first -nodead \
+          -p TIME_OUT 10000 \
+          -p MAX_INITIALISATIONS 100000 \
+          -p MAX_OPERATIONS 100000 \
+          -global_time_out 180000 \
+          -c -strict \
+          -sptxt "$case_dir/invariant.sptxt" \
+          -l "$case_dir/invariant.log" \
+          >"$case_dir/invariant.out" 2>&1
+        rc=$?
+        printf '%s\n' "$rc" >"$case_dir/invariant.rc"
+        ```
+
+        No `-noinv`, carrier-size overrides, changed solver preferences, or increased bounds during paired comparisons.
+
+        Because specimens intentionally have no operations, terminal deadlock is expected and suppressed with `-nodead`. Do **not** demand positive operational transition counts from these specimens. Demand initialized nodes and invariant checking instead.
+
+        ### 6.3 Required parsing
+
+        Retain raw outputs; strip ANSI escapes only in the parsing copy.
+
+        Every production specimen must satisfy:
+
+        - Zero `Promoting Schema` diagnostics.
+        - Zero `Z operation:` declarations.
+        - Logged operation count zero.
+        - Logged variable count equal to the specimen inventory.
+        - Exact persistent field-name set in the initialized export.
+        - A real `INITIALISATION` edge and its target valuation.
+        - No acceptance of the setup/root node as an initialized state.
+
+        An `INITIALISATION(...)` substring in source, a debug heading saying “Performing INITIALISATION,” or a history filename is not a witness.
+
+        For every initialized valuation:
+
+        1. Resolve abstract atom names through the same export’s constant valuation.
+        2. Compare every persistent field to `expected_values_z`.
+        3. Compare maps/sets extensionally, not by printed order.
+        4. Reject missing, extra, truncated, symbolic, or unresolved values.
+        5. Require the full `expected.b` evaluation to be Boolean true as a redundant cross-check.
+        6. Retain the complete raw `sptxt`; the Boolean cross-check does not replace it.
+
+        At full recombination this includes all six pending deltas equal to `dIdle`, the four distinct path roles, and:
+
+        ```text
+        intendedImages = {idCandidate ↦ imageCompleteCandidate}
+        authorizedTransport = {httpsTransport}
+        authorizationPassed = yes
+        insecureConsent = no
+        ```
+
+        ### 6.4 Classification table
+
+        Store the engine category separately from the diagnostic interpretation.
+
+        | Classification | Required evidence / interpretation |
+        |---|---|
+        | `INPUT_DRIFT` | A frozen input, block, generated artifact, or manifest differs. No model inference. |
+        | `FUZZ_FAILURE` | Nonzero fuzz result. No ProB run for that specimen. |
+        | `TRANSLATION_FAILURE` | Parse/type/unsupported-construct error, promotion, or wrong operation/state topology. |
+        | `CONSTANT_DETERMINATION_FAILURE` | `det_value_not_found_for_constant`; preserve the named constant and surrounding diagnostics. |
+        | `CONSTANT_SETUP_INCONSISTENT` | Explicit `setup_constants_inconsistent`. Do not infer its semantic cause. |
+        | `CONSTANT_SETUP_NO_WITNESS` | Constants-only specimen emits `setup_constants_fails` or has no setup/initialization witness after successful smoke. |
+        | `INIT_BOUNDARY_FAILURE` | Constants-only passes, but a production specimen emits `setup_constants_fails` without a concrete initial state. Retain that exact engine category; do not relabel it as proven constant inconsistency. |
+        | `NO_INITIAL_STATE` | Translation/setup complete, but no concrete initialized node exists, including exit-zero/zero-state exhaustion. |
+        | `VALUATION_MISMATCH` | Concrete state exists but any declared field differs, is missing, or cannot be resolved. |
+        | `INVARIANT_FAILURE` | A concrete initialized state exists and invariant-enabled checking reports a violation. |
+        | `RESOURCE_UNRESOLVED` | Timeout, cap, interruption, ignored states, unknown constraints, or incomplete exploration/export. |
+        | `INIT_PASS` | Exit zero, correct topology, concrete complete valuation, equality cross-check true, and no error categories. |
+        | `INVARIANT_PASS` | `INIT_PASS` plus an independent invariant-enabled run with initialized nodes checked, none violated or unchecked, and complete exploration. |
+
+        “FINALISE SETUP_CONSTANTS,” `init_not_det_modifies([])`, exit zero alone, and “No counter example found” alone are never pass criteria.
+
+        ## 7. Final full recombination
+
+        No reduced specimen can satisfy the final gate.
+
+        After diagnosis, generate and run:
+
+        ```sh
+        python3 -B .tmp/mission030/round1/compose.py 90-full-raw all full raw
+        python3 -B .tmp/mission030/round1/compose.py 91-full-single all full single
+        python3 -B .tmp/mission030/round1/compose.py 92-full-atoms all full atoms
+        ```
+
+        Required acceptance for any successful form:
+
+        1. Exact 60 transaction and 24 monitor fields.
+        2. Exact Scenario A constants, carrier cardinalities, and filesystem definitions.
+        3. One direct assignment per field, with unchanged intended RHS values.
+        4. Exact full:
+           - `ScenarioAFilesystemSemantics`
+           - `TxnSafety`
+           - `MonitorSafety`
+           - `Invariant`.
+        5. Zero operations and promotions.
+        6. Concrete complete 84-field `sptxt` valuation.
+        7. Invariant-enabled success.
+        8. A second fresh-process composition and execution with identical specimen hashes and equivalent complete valuations.
+        9. Frozen inputs still hash-identical afterward.
+
+        Record all three outcomes, including failures. A normalized form passing does not erase failure of the exact raw form.
+
+        **Integration guard:** if operation-free recombination passes while the generated machine fails, the remaining boundary is full-machine translation/context. Before recommending any generator change, the leader must also test a scratch copy of the full control with only the evidenced initializer-form replacement, preserving all other bytes and the exact 31 ordered wrappers. Failure there returns an unresolved context dependency, not a canonical fix.
+
+        Exhaustive operational coverage, temporal checks, terminal witnesses, and M1/M2 remain the subsequent `docs/TESTPLAN.md` gates. This mission neither runs nor waives them.
+
+        ## 8. Reasoning, rejected alternatives, and invariants
+
+        ### Why this design
+
+        It controls the variables the prior experiments mixed together:
+
+        - Constant setup is tested independently of production state.
+        - Operations and promotion candidates are absent by construction.
+        - Field reduction cannot accidentally create unconstrained state.
+        - Assignment normalization does not invent values.
+        - Predicate reduction occurs only after initialization is independently witnessed.
+        - Full recombination prevents a successful fragment from being mistaken for a successful machine.
+
+        ### Rejected alternatives
+
+        - **Deleting the pending chains canonically now:** the leader’s scratch already shows this is insufficient.
+        - **Copying the library and deleting only wrappers:** helper schemas and operations can remain discoverable.
+        - **Introducing `TxnInitDefinition` or initializer helpers:** repeats the documented discovery/inclusion hazard.
+        - **Dropping assignments while retaining declarations:** changes deterministic initialization into a search problem.
+        - **Weakening types, changing carrier sizes, using `Scope`, or disabling invariants as acceptance:** changes the model under diagnosis.
+        - **Treating a small successful model as the answer:** establishes only that the tool can initialize that smaller model.
+        - **Relying on zero-state exhaustion:** repeats the demonstrated vacuity.
+        - **Assuming `setup_constants_fails` identifies the root cause:** the current evidence does not support that inference.
+
+        ### Non-negotiable invariants
+
+        - Source and format-6 inputs remain unchanged.
+        - Exact finite constants remain present in every non-smoke specimen.
+        - Every declared field has exactly one direct value assignment.
+        - Every reduction is recorded, hashed, and reconstructible.
+        - Operation-free specimens load as operation-free.
+        - Unknown or resource-limited results never count as passing complements.
+        - Final acceptance requires all 84 fields and the full invariant.
+        - No product implementation or speculative source change follows from this design alone.
+
+        ## 9. Acceptance criteria for the returned design
+
+        | Contract criterion | Design provision |
+        |---|---|
+        | Exact extraction/composition without helpers or operations | Positive block allowlist, exact prefix boundary, schema inventory assertions, executable composer |
+        | Preserve constants and initializer provenance | Pure regeneration against format-6 manifests; source/suffix atom provenance; raw and single byte comparisons |
+        | Complete assignment coverage | Exact declaration/assignment set equality for every specimen |
+        | Deterministic field and predicate bisection | Fixed manifest ranges, whole-predicate IDs, ordered interaction-aware reduction |
+        | Commands and failure classification | Explicit fuzz/init/export/invariant commands and fail-closed result classes |
+        | Concrete valuation and artifacts | Complete `sptxt`, redundant equality evaluation, hashes, per-case metadata and classifications |
+        | Full recombination before canonical recommendation | Mandatory 84-field/full-invariant reruns and full-machine integration guard |
+        | No speculative fix | Only testable hypotheses and conditional next boundaries |
+
+        **Unresolved pending leader execution:** constant setup, operation-free initialization, exporter grammar calibration, any minimized reproducer, and full recombination success.
+    - mission: m-2026-10-18-030
+      round: 2
+      created_at: "2026-10-18T22:22:33Z"
+      author: gstack-architect
+      verdict: pass
+      confidence: 0.98
+      files_changed: []
+      evidence:
+        - name: Validated mission/session envelope and complete superseding diagnostic design
+          status: pass
+        - name: Exact schema modes and constituent modes separated with byte-preserving full-schema trials
+          status: pass
+        - name: Deterministic reduction signatures/order/cache/budget and immutable attempt protocol specified
+          status: pass
+        - name: Export calibration/classification and fresh recombination/integration guards executable
+          status: pass
+        - name: No canonical fix, execution claim, or product authorization
+          status: pass
+      prose: |
+        --- ethos-result ---
+        mission: m-2026-10-18-030
+        round: 2
+        author: gstack-architect
+        --- end-ethos-result ---
+
+        ## Recommended design
+
+        Use the accepted **operation-free, byte-provenanced diagnostic experiment**, with five corrections:
+
+        1. Separate **exact schema-group modes** from flattened constituent-predicate modes.
+        2. Use deterministic, signature-preserving delta debugging with explicit partitions, ordering, restarts, caching, and budgets.
+        3. Give every execution a fresh, exclusively created attempt directory; never overwrite evidence.
+        4. Recompose and execute the three full forms under distinct repeat IDs **93–95**, checking specimen bytes and complete valuations.
+        5. Classify tool, export, initialization, and invariant outcomes using explicit precedence and a two-stage export-calibration gate.
+
+        This document supersedes the round-1 design in full. It retains the accepted extraction boundary, constants, assignments, inventories, command options, and full-machine integration guard. It proposes **no canonical fix**.
+
+        **Status:** returned for independent review. This response does not authorize execution, canonical edits, or product work. I performed read-only inspection only: no shell execution, file edits, Beads/Git mutation, or delegation.
+
+        ## 1. Authority, evidence, and scope
+
+        Read for this correction:
+
+        - `.tmp/result-030.yaml`
+        - `.tmp/reflection-030-round1.yaml`
+        - `.tmp/mission030-design.md`
+        - The complete `.tmp/mission030-review-round1.md`
+        - `.tmp/init-bisect-dispatch.json`
+        - Relevant authoritative specification, generator, control, manifests, test-plan, architecture, and ADR sections.
+
+        The persisted worker result’s `verdict: pass` is not execution acceptance. The reviewer’s `continue` disposition governs this correction.
+
+        ### Architectural reconciliation
+
+        - `docs/spec/points.target.spec.tex` remains authoritative.
+        - Its active `TxnVars`, `TxnInit`, monitor blocks, and Scenario A describe **six pending slots and 84 persistent fields**.
+        - The historical three-slot draft, including the older summary in `DESIGN.md`, is not an input to specimen construction.
+        - `docs/adr/0007-formal-spec-as-design-source.md` and `internal/doc.go` keep implementation downstream of formal acceptance.
+        - `docs/TESTPLAN.md` retains the subsequent full-machine, coverage, temporal, terminal-witness, and M1/M2 obligations.
+
+        ### Existing evidence retained—not newly reproduced
+
+        The round-1 evidence establishes only these diagnostic starting points:
+
+        - Recognizing `Invariant`, printing setup timing, or recognizing deterministic initialization does not establish a concrete initialized state.
+        - Zero-state exhaustion with uncovered operations is vacuous.
+        - The leader’s chain-removal experiment still failed and still contained 31 operations.
+        - A small composite-state example initialized successfully.
+        - Constant-precompilation output warrants investigation but does not prove carrier collapse or a remedy.
+
+        No conclusion below assumes that constants-only, operation-free initialization, or recombination succeeds.
+
+        ## 2. Scratch boundary and immutable inputs
+
+        After separate execution authorization, the leader may create only new artifacts beneath:
+
+        ```text
+        .tmp/mission030/round2/
+          compose.py
+          run.sh
+          frozen-inputs.json
+          export-format.json
+          preflight/
+            attempt-001/
+              tools.version.out
+              tools.version.rc
+              tools.help.out
+              tools.help.rc
+              classification.json
+          cases/
+            <unique-case-id>/
+              specimen.tex
+              specimen.json
+              expected.b
+              attempts/
+                init-001/
+                  fuzz.out
+                  fuzz.rc
+                  init.out
+                  init.rc
+                  init.log
+                  init.trace
+                  init.sptxt
+                  started.json
+                  completed.json
+                  interrupted.json          # only if applicable
+                  classification.json
+                  valuation.json             # only if a complete valuation exists
+                invariant-001/
+                  invariant.out
+                  invariant.rc
+                  invariant.log
+                  invariant.sptxt
+                  started.json
+                  completed.json
+                  interrupted.json          # only if applicable
+                  classification.json
+                  valuation.json
+              classification.json
+              valuation.json                 # complete, consolidated comparison record
+          decisions/
+            000001.json
+            ...
+          confirmations.json
+          recombination.json
+          integration.json
+        ```
+
+        All published JSON artifacts use exclusive creation. Decision records are individually numbered, exclusively created files rather than an ambiguously resumed append log.
+
+        **Never overwrite or regenerate in place:**
+
+        - `docs/spec/points.target.spec.tex`
+        - `docs/TESTPLAN.md`
+        - `.tmp/mission026/generate.py`
+        - `.tmp/mission026/scenario-a.manifest.json`
+        - `.tmp/mission026/scenario-a.outputs.json`
+        - Any existing control, mutant, specimen, or evidence artifact.
+
+        The dispatch’s general write-set does not override its explicit read-only diagnostic context.
+
+        ### Freeze gate
+
+        Record hashes of all consumed inputs before any specimen execution. Recheck them before each execution and after the experiment. Stop on drift.
+
+        These are **recorded reference hashes**, not measurements made during this correction:
+
+        | Region | Recorded SHA-256 |
+        |---|---|
+        | Authoritative source | `6140dbafa54bc4af8898d3ab15b8e34df45860ab58458c69575f7934780337be` |
+        | Generated control | `d2a090cecb08070a99f86ceaea972c9056226c1368002dbc58fcd27eae8c012e` |
+        | Source `TxnInit` predicate | `a034b02e54a060471bdf77c9adb6fd0850ccb760f11840b4a139dd8e6760fa37` |
+        | Source `MonitorInit` predicate | `1b5f43f6a1476d8a38506615f6794078b1295c96ed971430771a1a99cc331772` |
+        | Filesystem definitions | `c848b1e11579af9c587234e4e118100a3e48f9cc93fa53483461c5cfc7e7ef41` |
+        | Filesystem-semantics schema | `a2b9df194aad9f2ada4c3c72b22a52d3ccdf74131d19cb2af91197b3ccd8f455` |
+        | Generated `Init` | `f45a5335b40ccfac61f7fb3a6a55b055dfd45f685a9ec95e5e1e7314021bf25c` |
+        | Generated `Invariant` | `561a7330cf803272065e5b04743251231db1f7bc04329bbac68b35f54ef5b1cd` |
+        | Generated `State` | `ca52029a7be86c9a71c1770f40f93bf03133675a467dc4e8ec75552ca26c0300` |
+
+        Also freeze the generator, both manifests, leader single-assignment control, dispatch, round-1 artifacts, prior pivot artifact, consumed logs, scripts, tool binaries/version, and calibrated parser description.
+
+        ## 3. Exact specimen composition
+
+        ### 3.1 Accepted extraction retained
+
+        Every non-smoke specimen starts with:
+
+        1. The exact generated-control prefix ending immediately before the unique:
+           ```tex
+           \begin{schema}{TxnVars}
+           ```
+           Currently this is control lines 1–112: preamble, carrier/free types, exact Scenario A finite scope, and all ten filesystem expression definitions.
+        2. The exact authoritative `monitor.types` block.
+        3. Selected `TxnVars` and/or `CheckMonitor` declarations.
+        4. Requested complete safety schemas, if using an exact schema mode.
+        5. `State`, the sole `Init`, and `Invariant`.
+        6. `\end{document}`.
+
+        Do not copy “everything before `State`.” That includes operations and helpers.
+
+        Operation-free specimens contain no operation wrappers, frames, `MonitorUpdate`, initializer helper schemas, `Scope`, `\prozignore`, `\Delta`, or `\Xi`.
+
+        ### 3.2 Initializer forms retained
+
+        - **`raw`:** exact generated `Init`, including both relational chains.
+        - **`single`:** exact generated `Init` with only these two complete lines removed:
+          ```tex
+          	pendingDeltaOne' = pendingDeltaTwo' = pendingDeltaThree' \\
+          	pendingDeltaFour' = pendingDeltaFive' = pendingDeltaSix' \\
+          ```
+        - **`atoms`:** the 84 direct assignments extracted mechanically from `single`, preserving every assignment’s interior bytes and RHS.
+
+        Require:
+
+        - Generated `Init` equals the authoritative initializer predicates plus the exact Scenario A suffix rendered by the frozen generator.
+        - The complete leader single-assignment control equals the generated control with exactly those two lines removed.
+        - Every selected production declaration has exactly one direct assignment.
+        - No assignment targets an omitted field.
+        - No RHS references an omitted production field.
+        - No primed field occurs on an RHS.
+        - Every assignment has unique authoritative-block/suffix provenance.
+
+        Partial-field specimens use `atoms` and remove declarations and assignments together.
+
+        ### 3.3 Exact schema modes—correction 1
+
+        The following modes are distinct from constituent-predicate modes:
+
+        | CLI mode | Complete schemas copied, in order |
+        |---|---|
+        | `schema:F` | `ScenarioAFilesystemSemantics` |
+        | `schema:T` | `TxnSafety` |
+        | `schema:M` | `MonitorSafety` |
+        | `schema:F+T` | filesystem, transaction |
+        | `schema:F+M` | filesystem, monitor |
+        | `schema:T+M` | transaction, monitor |
+        | `schema:F+T+M`, alias `full` | all three |
+
+        Every selected schema is copied **byte-for-byte from the frozen control**, including its declaration inclusion and predicate body.
+
+        `Invariant` declaration-includes exactly `State`. Its predicate contains only the selected schema names in F/T/M order. For example:
+
+        ```tex
+        \begin{schema}{Invariant}
+         State
+        \where
+         ScenarioAFilesystemSemantics \\
+         TxnSafety
+        \end{schema}
+        ```
+
+        For `full`/`schema:F+T+M`, use the **exact generated `Invariant` bytes**, not a reconstruction.
+
+        All exact schema modes retain all 84 fields. No schema mode substitutes extracted predicate fragments for its named schemas.
+
+        Comma-separated `Fxx/Txx/Mxx` selections remain available **only for the later constituent phase**. Their `Invariant` contains the selected complete predicate fragments, not full schemas.
+
+        ### 3.4 Constants-only and smoke controls retained
+
+        Constants-only has zero production fields and one diagnostic sentinel:
+
+        ```tex
+        \begin{schema}{State}
+         diagnosticReady : Bool
+        \end{schema}
+        \begin{schema}{Init}
+         State'
+        \where
+         diagnosticReady' = yes
+        \end{schema}
+        \begin{schema}{Invariant}
+         State
+        \end{schema}
+        ```
+
+        It retains the entire common constant prefix. Its persistent inventory is exactly `{diagnosticReady}`.
+
+        Smoke uses the same schemas but only the exact `types.bool` block and minimal preamble. Neither control establishes production initialization.
+
+        ### 3.5 Complete composer
+
+        Proposed path: `.tmp/mission030/round2/compose.py`.
+
+        This is a future execution recipe, not executed code. It uses only the inspected definitions prefix of the frozen generator; it does not import or execute the generator’s writing tail.
+
+        `--preview` renders and validates in memory, emitting metadata to stdout without creating a case. It supports cache lookup before case admission.
+
+        ```python
+        from pathlib import Path
+        import hashlib
+        import json
+        import re
+        import sys
+
+        ROOT = Path(".tmp/mission030/round2/cases")
+        GEN = Path(".tmp/mission026/generate.py")
+        CONTROL = Path(".tmp/mission026/txn-absent.tex")
+        LEADER = Path(".tmp/mission026/txn-absent-single-assign.tex")
+        ROW = b" " + bytes([92, 92, 10])
+        END = b"\\end{document}\n"
+
+        def sha(data):
+            return hashlib.sha256(data).hexdigest()
+
+        def encoded(value):
+            return (json.dumps(value, indent=2, sort_keys=True) + "\n").encode()
+
+        generator = GEN.read_bytes()
+        cut = b"\nraw = SOURCE.read_bytes()\n"
+        assert generator.count(cut) == 1
+        library = generator.split(cut, 1)[0]
+        g = {"__name__": "__mission030_library__"}
+        exec(compile(library, str(GEN), "exec"), g)
+
+        source = Path("docs/spec/points.target.spec.tex").read_bytes()
+        blocks, anchors, initializers = g["validate_source"](source)
+        manifest = json.loads(
+            Path(".tmp/mission026/scenario-a.manifest.json").read_bytes()
+        )
+        outputs = json.loads(
+            Path(".tmp/mission026/scenario-a.outputs.json").read_bytes()
+        )
+        assert manifest["format_version"] == outputs["format_version"] == 6
+        g["validate_manifest"](manifest, source, blocks, initializers)
+
+        rebuilt, rebuilt_outputs = g["build_outputs"](
+            source, blocks, initializers, manifest
+        )
+        assert rebuilt_outputs == outputs
+        for name, data in rebuilt.items():
+            assert Path(".tmp/mission026", name).read_bytes() == data
+
+        control = CONTROL.read_bytes()
+        schema = g["schema_bytes"]
+        predicate = g["schema_predicate"]
+        declarations = g["schema_declarations"]
+        txn = manifest["txn_fields"]
+        monitor = manifest["monitor_fields"]
+        all_fields = txn + monitor
+        assert len(txn) == 60 and len(monitor) == 24
+        assert len(set(all_fields)) == 84
+
+        original_init = schema(control, "Init")
+        assert original_init == g["render_init"](initializers)
+        chains = [
+            b"\tpendingDeltaOne' = pendingDeltaTwo' = pendingDeltaThree'" + ROW,
+            b"\tpendingDeltaFour' = pendingDeltaFive' = pendingDeltaSix'" + ROW,
+        ]
+        single_init = original_init
+        single_control = control
+        for chain in chains:
+            assert single_init.count(chain) == 1
+            assert single_control.count(chain) == 1
+            single_init = single_init.replace(chain, b"", 1)
+            single_control = single_control.replace(chain, b"", 1)
+        assert LEADER.read_bytes() == single_control
+        assert schema(LEADER.read_bytes(), "Init") == single_init
+
+        def pieces(data, conjunctions=False):
+            answer, stack = [], []
+            begin = i = 0
+            pairs = {ord(")"): ord("("), ord("}"): ord("{"), ord("]"): ord("[")}
+            separators = [b"\\\\"]
+            if conjunctions:
+                separators.append(b"\\land")
+            while i < len(data):
+                sep = next(
+                    (s for s in separators if not stack and data.startswith(s, i)),
+                    None,
+                )
+                if sep:
+                    item = data[begin:i].strip()
+                    assert item
+                    answer.append(item)
+                    i += len(sep)
+                    begin = i
+                    continue
+                c = data[i]
+                if c in (ord("("), ord("{"), ord("[")):
+                    stack.append(c)
+                elif c in pairs:
+                    assert stack and stack.pop() == pairs[c]
+                i += 1
+            assert not stack
+            item = data[begin:].strip()
+            assert item
+            answer.append(item)
+            return answer
+
+        assignments = {}
+        assignment_order = []
+        for atom in pieces(predicate(single_init, "Init"), True):
+            match = re.fullmatch(rb"([A-Za-z][A-Za-z0-9]*)'\s*=\s*(.+)", atom, re.S)
+            assert match is not None
+            name = match.group(1).decode()
+            rhs = match.group(2).strip()
+            assert name not in assignments
+            assert b"'" not in rhs and b"=" not in rhs
+            rhs_names = set(re.findall(rb"[A-Za-z][A-Za-z0-9]*", rhs))
+            assert not rhs_names.intersection(x.encode() for x in all_fields)
+            assignments[name] = (atom, rhs)
+            assignment_order.append(name)
+        assert set(assignments) == set(all_fields)
+        assert len(assignments) == 84
+
+        origins = {}
+        sources = {
+            "init.txn": initializers["init.txn"],
+            "monitor.init": initializers["monitor.init"],
+            "scenario-a.assignments": g["SCENARIO_A_ASSIGNMENTS"],
+        }
+        for name, (atom, rhs) in assignments.items():
+            found = [(key, body.index(atom)) for key, body in sources.items()
+                     if atom in body]
+            assert len(found) == 1
+            origins[name] = {
+                "origin": found[0][0],
+                "byte_offset": found[0][1],
+                "atom_sha256": sha(atom),
+                "rhs_sha256": sha(rhs),
+            }
+
+        boundary = b"\\begin{schema}{TxnVars}\n"
+        assert control.count(boundary) == 1
+        prefix = control[:control.index(boundary)]
+        monitor_types = blocks["monitor.types"]
+        assert control.count(monitor_types) == 1
+        common = prefix + monitor_types
+
+        def make_schema(name, decl, pred=None):
+            result = f"\\begin{{schema}}{{{name}}}\n".encode() + decl
+            if pred is not None:
+                result += b"\\where\n" + pred
+                if not result.endswith(b"\n"):
+                    result += b"\n"
+            return result + b"\\end{schema}\n"
+
+        def project_declarations(name, inventory, selected):
+            chosen = set(inventory) & selected
+            if not chosen:
+                return b""
+            if chosen == set(inventory):
+                return schema(control, name)
+            rows, observed = [], []
+            for row in pieces(declarations(control, name)):
+                left, right = row.split(b":", 1)
+                names = [x.strip().decode() for x in left.split(b",")]
+                keep = [x for x in names if x in chosen]
+                observed.extend(keep)
+                if keep:
+                    rows.append(b" " + ", ".join(keep).encode() + b" :" + right)
+            assert observed == [x for x in inventory if x in chosen]
+            return make_schema(name, ROW.join(rows) + b"\n")
+
+        fs = predicate(control, "ScenarioAFilesystemSemantics")
+        starts = [m.start() for m in re.finditer(
+            rb"(?m)^(?: [A-Za-z]+ \\in |\t\\forall )", fs
+        )]
+        assert len(starts) == 14 and starts[0] == 0
+        fs_parts = []
+        for i, start in enumerate(starts):
+            stop = starts[i + 1] if i + 1 < len(starts) else len(fs)
+            part = fs[start:stop].rstrip()
+            if i + 1 < len(starts):
+                assert part.endswith(b"\\\\")
+                part = part[:-2].rstrip()
+            fs_parts.append(part.strip())
+
+        tx_parts = pieces(predicate(control, "TxnSafety"))
+        mon_parts = pieces(predicate(control, "MonitorSafety"), True)
+        assert len(tx_parts) == 23 and len(mon_parts) == 9
+        predicates = {}
+        for tag, rows in (("F", fs_parts), ("T", tx_parts), ("M", mon_parts)):
+            for i, row in enumerate(rows, 1):
+                predicates[f"{tag}{i:02}"] = row
+
+        schema_groups = {
+            "F": "ScenarioAFilesystemSemantics",
+            "T": "TxnSafety",
+            "M": "MonitorSafety",
+        }
+        exact_modes = {
+            "schema:F": ["F"],
+            "schema:T": ["T"],
+            "schema:M": ["M"],
+            "schema:F+T": ["F", "T"],
+            "schema:F+M": ["F", "M"],
+            "schema:T+M": ["T", "M"],
+            "schema:F+T+M": ["F", "T", "M"],
+        }
+
+        args = sys.argv[1:]
+        preview = len(args) == 5 and args[-1] == "--preview"
+        if preview:
+            args = args[:-1]
+        assert len(args) == 4
+        case, choice, inv, style = args
+        assert re.fullmatch(r"[a-z0-9][a-z0-9-]*", case)
+        assert style in {"raw", "single", "atoms"}
+        if inv == "full":
+            inv = "schema:F+T+M"
+
+        selections = {
+            "smoke": [], "none": [], "txn": txn,
+            "monitor": monitor, "all": all_fields,
+        }
+        selected_list = selections.get(choice)
+        if selected_list is None:
+            selected_list = choice.split(",")
+            assert len(selected_list) == len(set(selected_list))
+            assert set(selected_list) <= set(all_fields)
+        selected = set(selected_list)
+        selected_list = [x for x in all_fields if x in selected]
+        assert style == "atoms" or selected == set(all_fields)
+        assert inv == "types" or selected == set(all_fields)
+
+        if choice == "smoke":
+            preamble = (b"\\documentclass{article}\n\\usepackage{fuzz}\n"
+                        b"\\begin{document}\n" + blocks["types.bool"])
+        else:
+            preamble = common
+
+        parts = [preamble]
+        declaration_names = []
+        if selected:
+            for name, inventory in (("TxnVars", txn), ("CheckMonitor", monitor)):
+                declaration_schema = project_declarations(name, inventory, selected)
+                if declaration_schema:
+                    parts.append(declaration_schema)
+                    declaration_names.append(name)
+            state = make_schema(
+                "State", ROW.join(x.encode() for x in declaration_names) + b"\n"
+            )
+            if selected == set(all_fields):
+                state = schema(control, "State")
+            if style == "raw":
+                init = original_init
+            elif style == "single":
+                init = single_init
+            else:
+                atoms = [assignments[x][0] for x in assignment_order if x in selected]
+                init = make_schema("Init", b" State'\n", ROW.join(atoms))
+            expected = {x: assignments[x][1].decode() for x in selected_list}
+        else:
+            assert style == "atoms" and inv == "types"
+            state = make_schema("State", b" diagnosticReady : Bool\n")
+            init = make_schema("Init", b" State'\n", b" diagnosticReady' = yes")
+            expected = {"diagnosticReady": "yes"}
+
+        predicate_ids, selected_schema_names = [], []
+        if inv in exact_modes:
+            selected_schema_names = [schema_groups[x] for x in exact_modes[inv]]
+            for name in selected_schema_names:
+                parts.append(schema(control, name))
+            if inv == "schema:F+T+M":
+                invariant = schema(control, "Invariant")
+            else:
+                invariant = make_schema(
+                    "Invariant", b" State\n",
+                    ROW.join(b" " + name.encode() for name in selected_schema_names),
+                )
+        elif inv == "types":
+            invariant = make_schema("Invariant", b" State\n")
+        else:
+            requested = inv.split(",")
+            assert len(requested) == len(set(requested))
+            assert set(requested) <= set(predicates)
+            predicate_ids = [x for x in predicates if x in requested]
+            inv = ",".join(predicate_ids)
+            invariant = make_schema(
+                "Invariant", b" State\n",
+                ROW.join(predicates[x] for x in predicate_ids),
+            )
+
+        parts.extend([state, init, invariant, END])
+        specimen = b"".join(parts)
+        names = [x.decode() for x in
+                 re.findall(rb"\\begin\{schema\}\{([^}]+)\}", specimen)]
+        expected_names = (declaration_names + selected_schema_names
+                          + ["State", "Init", "Invariant"])
+        assert names == expected_names
+        assert len(names) == len(set(names))
+        assert declarations(specimen, "Init") == b" State'\n"
+        assert declarations(specimen, "Invariant") == b" State\n"
+
+        for name in schema_groups.values():
+            if name in selected_schema_names:
+                exact = schema(control, name)
+                assert schema(specimen, name) == exact
+                assert specimen.count(exact) == 1
+            else:
+                assert f"\\begin{{schema}}{{{name}}}\n".encode() not in specimen
+        if selected_schema_names:
+            assert pieces(predicate(specimen, "Invariant")) == [
+                x.encode() for x in selected_schema_names
+            ]
+        if inv == "schema:F+T+M":
+            assert invariant == schema(control, "Invariant")
+
+        for forbidden in (b"\\Delta", b"\\Xi", b"\\prozignore"):
+            assert forbidden not in specimen
+        for name in g["FORBIDDEN_INITIALIZER_NAMES"]:
+            assert name.encode() not in specimen
+
+        coverage_init = init
+        if style == "raw":
+            for chain in chains:
+                assert coverage_init.count(chain) == 1
+                coverage_init = coverage_init.replace(chain, b"", 1)
+        seen = []
+        for atom in pieces(predicate(coverage_init, "Init"), True):
+            match = re.fullmatch(rb"([A-Za-z][A-Za-z0-9]*)'\s*=\s*(.+)", atom, re.S)
+            assert match and b"'" not in match.group(2)
+            seen.append(match.group(1).decode())
+        assert len(seen) == len(set(seen))
+        assert set(seen) == set(expected)
+
+        def b_rhs(rhs):
+            return (rhs.replace(r"\emptyset", "{}")
+                       .replace(r"\mapsto", "|->")
+                       .replace(r"\{", "{").replace(r"\}", "}"))
+
+        expected_b = " & ".join(
+            f"{name}=({b_rhs(rhs)})" for name, rhs in expected.items()
+        ) + "\n"
+
+        input_paths = [
+            "docs/spec/points.target.spec.tex", "docs/TESTPLAN.md",
+            ".tmp/init-bisect-dispatch.json", ".tmp/mission029-review-round3.md",
+            ".tmp/result-030.yaml", ".tmp/reflection-030-round1.yaml",
+            ".tmp/mission030-design.md", ".tmp/mission030-review-round1.md",
+            str(GEN), str(CONTROL), str(LEADER),
+            ".tmp/mission026/scenario-a.manifest.json",
+            ".tmp/mission026/scenario-a.outputs.json",
+            ".tmp/mission026/init-v3.out", ".tmp/mission026/init-single.out",
+            ".tmp/mission026/normal.out", ".tmp/mission026/normal.log",
+            ".tmp/mission026/properties.out",
+        ]
+        metadata = {
+            "mission": "m-2026-10-18-030", "round": 2, "case": case,
+            "input_sha256": {p: sha(Path(p).read_bytes()) for p in input_paths},
+            "specimen_sha256": sha(specimen),
+            "common_sha256": sha(common),
+            "original_init_sha256": sha(original_init),
+            "selected_init_sha256": sha(init),
+            "state_sha256": sha(state), "invariant_sha256": sha(invariant),
+            "production_fields": selected_list,
+            "persistent_fields": list(expected),
+            "expected_values_z": expected,
+            "assignments": {x: origins[x] for x in selected_list},
+            "style": style, "invariant": inv,
+            "predicate_ids": predicate_ids,
+            "predicate_sha256": {x: sha(predicates[x]) for x in predicate_ids},
+            "selected_schema_names": selected_schema_names,
+            "selected_schema_sha256": {
+                x: sha(schema(control, x)) for x in selected_schema_names
+            },
+            "schema_names": names,
+            "expected_operation_count": 0,
+            "diagnostic_sentinel": not bool(selected),
+        }
+
+        if preview:
+            sys.stdout.buffer.write(encoded(metadata))
+        else:
+            directory = ROOT / case
+            directory.mkdir(parents=True, exist_ok=False)
+            for name, data in (
+                ("specimen.tex", specimen),
+                ("specimen.json", encoded(metadata)),
+                ("expected.b", expected_b.encode()),
+            ):
+                with (directory / name).open("xb") as stream:
+                    stream.write(data)
+        ```
+
+        The leader must additionally verify the case’s source/generated hashes against `frozen-inputs.json`; an assertion failure is not a model result.
+
+        ## 4. Execution order, inventories, and deterministic minimization
+
+        ### 4.1 Baselines
+
+        Compose and execute in this order, stopping at the stated gates:
+
+        ```sh
+        python3 -B .tmp/mission030/round2/compose.py 00-smoke smoke types atoms
+        python3 -B .tmp/mission030/round2/compose.py 01-constants none types atoms
+        python3 -B .tmp/mission030/round2/compose.py 02-full-raw all types raw
+        python3 -B .tmp/mission030/round2/compose.py 03-full-single all types single
+        python3 -B .tmp/mission030/round2/compose.py 04-txn txn types atoms
+        python3 -B .tmp/mission030/round2/compose.py 05-monitor monitor types atoms
+        python3 -B .tmp/mission030/round2/compose.py 06-full-atoms all types atoms
+        ```
+
+        1. Smoke must pass tool/export calibration.
+        2. Constants-only must pass constant-valuation calibration.
+        3. Only then run all five production baselines, including both halves even if one fails.
+        4. Do not field-bisect `raw` or `single` by silently switching styles. Field reduction applies to failing **`atoms/types`** seeds.
+        5. Preserve raw/single-only failures as initializer-form/context evidence.
+
+        ### 4.2 Field-group inventory retained
+
+        Positions are **one-based inclusive manifest-array positions**.
+
+        | Group | Manifest positions |
+        |---|---|
+        | T1 namespace/pending deltas | `txn_fields[1..9]` |
+        | T2 image maps/dirty choices | `[10..14]` |
+        | T3 stage/publication records | `[15..19]` |
+        | T4 ownership/cleanup | `[20..24]` |
+        | T5 paths/accepted observation | `[25..32]` |
+        | T6 lifecycle | `[33..40]` |
+        | T7 attempts/cleanup work | `[41..46]` |
+        | T8 events/invocation flags | `[47..51]` |
+        | T9 link/access observations | `[52..55]` |
+        | T10 backup history | `[56..57]` |
+        | T11 authorization | `[58..60]` |
+        | M1 seen/injection/cancellation | `monitor_fields[1..5]` |
+        | M2 death/crash metadata | `[6..8]` |
+        | M3 publication history | `[9..13]` |
+        | M4 replacement witnesses | `[14..15]` |
+        | M5 first bad-latch triple | `[16..18]` |
+        | M6 second bad-latch triple | `[19..21]` |
+        | M7 third bad-latch triple | `[22..24]` |
+
+        Use the actual manifest arrays, not a handwritten replacement inventory.
+
+        If transaction and monitor halves fail, process transaction first, then monitor, as separate failure branches. If both pass but their full union fails, process the ordered list `T1…T11,M1…M7`. Other failures remain separately recorded.
+
+        ### 4.3 Exact schema trials precede constituent trials
+
+        Predicate diagnosis requires a complete, correct 84-field types-only initialization.
+
+        Choose one passing initializer style and hold its bytes fixed throughout predicate diagnosis. Deterministic preference: `atoms`, then `single`, then `raw`. Record the chosen baseline and initializer hash.
+
+        Run exact modes in this order:
+
+        ```text
+        schema:F
+        schema:F+T
+        schema:F+T+M
+        schema:T
+        schema:M
+        schema:F+M
+        schema:T+M
+        ```
+
+        The first three retain the accepted cumulative order. The remaining modes provide all individual and pairwise comparisons without flattening.
+
+        Example commands for the preferred style:
+
+        ```sh
+        python3 -B .tmp/mission030/round2/compose.py 20-pred-001 all schema:F atoms
+        python3 -B .tmp/mission030/round2/compose.py 20-pred-002 all schema:F+T atoms
+        python3 -B .tmp/mission030/round2/compose.py 20-pred-003 all full atoms
+        python3 -B .tmp/mission030/round2/compose.py 20-pred-004 all schema:T atoms
+        python3 -B .tmp/mission030/round2/compose.py 20-pred-005 all schema:M atoms
+        python3 -B .tmp/mission030/round2/compose.py 20-pred-006 all schema:F+M atoms
+        python3 -B .tmp/mission030/round2/compose.py 20-pred-007 all schema:T+M atoms
+        ```
+
+        Process the first failing cumulative seed’s signature. Other signatures are recorded, not silently merged into that branch.
+
+        Before constituent reduction, compose the equivalent **complete flattened predicate selection** for the retained exact group set. It must reproduce the same normalized failure signature in a fresh execution. If it does not, stop constituent reduction: report a **schema-topology-sensitive boundary**, retaining both results. Do not attribute an exact-schema failure to a fragment that fails differently.
+
+        ### 4.4 Predicate inventory retained
+
+        | IDs | Whole predicates |
+        |---|---|
+        | F01–F08 | Memberships for `deltaRemove`, `deltaPut`, `emptyBytes`, `bytePrefix`, `imageBytes`, `imageMode`, `imageOwner`, `imageState` |
+        | F09 | Empty bytes prefix every byte string |
+        | F10 | Reflexivity |
+        | F11 | Antisymmetry |
+        | F12 | Transitivity |
+        | F13 | Unique image for every field tuple |
+        | F14 | Image-selector extensionality |
+        | T01–T03 | Distinct paths, expected-config cardinality, candidate/backup separation |
+        | T04–T07 | Cleanup/retention ownership and disjointness |
+        | T08–T11 | Synced/dirty separation, nonempty choices, complete intended images, exact reached-prefix choices |
+        | T12 | Visible/durable namespace image coverage |
+        | T13–T18 | Pending-delta coverage, slots one through six |
+        | T19 | Published-image completeness |
+        | T20 | Committed implies revalidated |
+        | T21 | Sync acknowledgement implies committed |
+        | T22 | Ended lifecycle constraints |
+        | T23 | Final retained/cleanup disjointness, retained separately from T07 |
+        | M01–M09 | Nine `bad* = no` predicates in source order |
+
+        Never split within a quantifier, implication, comprehension, assignment, or other constituent predicate.
+
+        ### 4.5 Failure identity—correction 2
+
+        Record both a full observed signature and its comparison identity:
+
+        ```text
+        phase
+        classification
+        engine_category
+        normalized_primary_diagnostic
+        normalized_diagnostic_sequence
+        named_constant_or_null
+        topology:
+          promotion_count
+          operation_count
+          expected_variable_count
+          observed_variable_count
+          variable_count_delta
+          setup_node_count_or_unknown
+          initialization_edge_count_or_unknown
+          initialized_target_count_or_unknown
+        exit:
+          exit_status_or_null
+          signal_or_null
+        ```
+
+        Normalization is deliberately narrow:
+
+        - Strip ANSI escapes in the parsing copy only.
+        - Replace the known attempt-root path with `<ATTEMPT>`.
+        - Normalize line endings and runs of diagnostic whitespace.
+        - Remove only calibrated standalone timestamp, elapsed-time, and PID decorations.
+        - Preserve engine categories, constant/field/schema names, predicate text, diagnostic ordering, and semantic locations.
+        - Do not reduce an entire diagnostic block to `setup_constants_fails`.
+        - Select the primary diagnostic deterministically from the category-producing block in stdout, then log if absent. Preserve the complete normalized diagnostic sequence as a secondary equality check.
+        - If primary-diagnostic extraction is ambiguous, mark the result unusable for reduction.
+
+        **Topology normalization for field projection:** actual variable count necessarily changes when fields are intentionally removed. Store both actual counts. For identity comparison only, replace the expected selected-field count by `<SELECTED>` and compare `observed − expected` exactly. Do not normalize operation/promotion counts, missing topology, or a nonzero count discrepancy away.
+
+        This is the only intentional topology-count normalization. A candidate must satisfy its own exact declared-field topology independently.
+
+        Reduction eligibility is limited to stable model-boundary failures, such as constant determination/setup, initialization-boundary/no-state, valuation, or invariant failure. Tool, input, export, translation/topology, interruption, and resource failures are not passing complements and are not substitutes for the target failure.
+
+        ### 4.6 Cache key
+
+        Compute a preview before admitting an execution case. Cache by:
+
+        ```text
+        (
+          ordered production field names,
+          ordered predicate IDs,
+          ordered exact schema groups,
+          initializer style,
+          canonical invariant mode,
+          specimen SHA-256,
+          frozen-inputs hash,
+          composer hash,
+          tool identity,
+          complete command/preferences vector,
+          export-calibration hash
+        )
+        ```
+
+        Case ID and attempt path are metadata and are not specimen inputs.
+
+        Cache hits reuse an immutable prior result with a recorded reference. They do not count as fresh confirmation. Timeouts and other unresolved outcomes may be cached to avoid repeated work but cannot justify a reduction.
+
+        Fresh confirmations and IDs 93–95 explicitly bypass the cache.
+
+        ### 4.7 Deterministic delta-debug pseudocode
+
+        `items` is always ordered by the retained manifest/group/predicate order. `TEST` performs preview, cache lookup, budget admission, composition, execution, classification, and an immutable decision record.
+
+        ```text
+        PARTITION(items, requested_n):
+            n = min(requested_n, len(items))
+            q, r = divmod(len(items), n)
+            # Exactly n nonempty contiguous parts.
+            # First r parts have q+1 items; remaining parts have q.
+            return consecutive slices of sizes:
+                   [q+1 repeated r times, q repeated n-r times]
+
+        CANDIDATES(items, n):
+            parts = PARTITION(items, n)
+            candidates = parts in increasing part index
+            then append:
+                items with part[0] removed,
+                items with part[1] removed,
+                ...
+            discard empty candidates
+            discard candidates equal to items
+            deduplicate by ordered item IDs, retaining first occurrence
+            return candidates
+
+        REDUCE(seed, fixed_context, target_signature, bucket):
+            require seed has a completed target-failure result
+            replay seed once, fresh and uncached, charged to bucket
+            if replay signature != target_signature:
+                return seed, NONREPRODUCIBLE, no minimality claim
+
+            current = seed
+            n = min(2, len(current))
+
+            while len(current) >= 2:
+                changed = false
+
+                for candidate in CANDIDATES(current, n):
+                    if budget/time exhausted:
+                        return smallest tested target reproducer, EXHAUSTED
+
+                    result = TEST(candidate, fixed_context, bucket)
+
+                    if result is eligible AND
+                       result.comparison_signature == target_signature:
+                        record reduction current -> candidate
+                        current = candidate
+                        n = min(2, len(current))
+                        changed = true
+                        break               # restart at two parts immediately
+
+                    record PASS, DIFFERENT_FAILURE, or UNRESOLVED;
+                    none of those outcomes permits removing items
+
+                if changed:
+                    continue
+
+                if n == len(current):
+                    return current, NO_FURTHER_TESTED_REDUCTION
+
+                n = min(2*n, len(current))
+                # Thus 2, 4, 8, 16, ...; last granularity is singleton parts.
+
+            return current, SINGLE_ITEM
+        ```
+
+        Examples:
+
+        - 18 items at four parts: sizes `5,5,4,4`.
+        - 18 items at eight parts: sizes `3,3,2,2,2,2,2,2`.
+        - At each granularity: all parts left-to-right, then all complements left-to-right.
+        - At singleton granularity, complements remove items in original order.
+
+        After group reduction completes, expand retained groups to individual fields, preserving manifest order, and apply the same algorithm. Predicate groups expand to whole F/T/M predicates only after the flattening bridge reproduces the target signature.
+
+        No monotonicity assumption is made. Passing halves do not imply a passing union.
+
+        “Smallest tested” uses `(item count, canonical ordered item-ID tuple)` as a deterministic tie-break. It is not global minimality.
+
+        ### 4.8 Explicit budget
+
+        Maximum **64 execution suites**, counting repeats and failed/interrupted suites—not merely distinct hashes:
+
+        | Bucket | Maximum suites | Use |
+        |---|---:|---|
+        | Baseline | 7 | IDs 00–06 |
+        | Field diagnosis | 20 | Fresh seed replays and all group/field candidates across field branches |
+        | Predicate diagnosis | 20 | Seven exact modes, seed replays, flattening bridge, and constituent candidates |
+        | Confirmations | 9 | Up to three final reproducers plus up to six claimed successful contrasts/complements |
+        | Full recombination | 6 | IDs 90–95 |
+        | Full-machine integration | 2 | Unchanged full control plus one evidenced initializer-form replacement |
+        | **Total** | **64** | No borrowing from reserved buckets |
+
+        Each suite contains fuzz, one initialization process, and—only after initialization acceptance—one invariant process. Thus at most 128 specimen ProB invocations, plus two tool-information calls. Calibration uses the baseline cases, not extra uncounted specimens.
+
+        Additional limits:
+
+        - Hard total leader execution budget: **60 minutes**.
+        - Stop new diagnosis admissions by minute 40, preserving the remaining time for confirmation/recombination.
+        - Every process has the existing ProB 180-second global timeout and an outer watchdog.
+        - Case admission reserves a bucket slot before composition/execution; interruption consumes it.
+        - No automatic retries. A retry requires a new case ID, fresh composition, and an available allocated slot.
+        - Unused slots do not authorize new branches.
+        - At time exhaustion, terminate the active process group and classify the attempt accordingly.
+        - Unexecuted reserved tests remain explicitly **not run**. Reservation does not guarantee completion.
+
+        At most three final minimized branches may be confirmed: transaction, monitor—or combined interaction in their place—and one predicate branch.
+
+        At most six successful contrasts may be promoted from observations to confirmed claims. Select them deterministically: baseline half contrasts first, then final-reproducer contrasts in decision order. All other successful trials remain labeled **single-run observations**, not confirmed successful complements.
+
+        On exhaustion, return the smallest tested reproducer, missing confirmations, and unresolved branches. Do not call it minimal.
+
+        ## 5. Fresh attempts, commands, and interruption handling
+
+        ### 5.1 Exclusive evidence protocol—correction 3
+
+        1. Create `round2` exclusively. If it exists, do not reuse it.
+        2. Create each case directory exclusively through the composer.
+        3. For each phase, create `attempts/init-001` or `attempts/invariant-001` exclusively.
+        4. Never rerun either phase into an existing attempt directory.
+        5. Before invoking a tool, assert every expected output name is absent, including dangling symlinks.
+        6. Use `umask 077`, shell `noclobber`, and exclusive JSON writes.
+        7. ProB-owned output paths must be absent in the fresh private attempt directory. No other process may write there.
+        8. Preserve partial artifacts after failure or interruption. Do not clean or “repair” them.
+        9. A later observer may exclusively add a missing classification from retained evidence; it may not rerun the tool or replace any artifact.
+
+        A path collision is `ATTEMPT_ADMISSION_FAILURE`, not a model result. It must not cause truncation.
+
+        ### 5.2 Tool preflight
+
+        Run only after the execution recipe is approved. The leader creates a fresh preflight attempt and captures:
+
+        ```sh
+        (
+          set -uC
+          umask 077
+          p=.tmp/mission030/round2/preflight/attempt-001
+          mkdir -p .tmp/mission030/round2/preflight
+          mkdir "$p" || exit 1
+
+          for f in tools.version.out tools.version.rc tools.help.out tools.help.rc; do
+            test ! -e "$p/$f" && test ! -L "$p/$f" || exit 1
+          done
+
+          if probcli -version >"$p/tools.version.out" 2>&1; then rc=0; else rc=$?; fi
+          printf '%s\n' "$rc" >"$p/tools.version.rc"
+
+          if probcli -help >"$p/tools.help.out" 2>&1; then rc=0; else rc=$?; fi
+          printf '%s\n' "$rc" >"$p/tools.help.rc"
+        )
+        ```
+
+        The persisted version is `1.15.1-final`, revision:
+
+        ```text
+        d86821c2f59eef7a899ee35d6e3d30bafa2fa347
+        ```
+
+        Verify actual version and support for `-init`, `-sptxt`, `-eval`, `-his`, `-his_option trace_file`, logging, and all existing checking options. Unsupported syntax/version is `TOOL_PREFLIGHT_FAILURE`; do not substitute formats or preferences.
+
+        ### 5.3 Per-case commands
+
+        The following shell structure is proposed for `.tmp/mission030/round2/run.sh`. It preserves the accepted ProB arguments. The caller checks frozen inputs, budgets, and remaining global time before invocation.
+
+        The external watchdog duration is capped by remaining mission time. With adequate remaining time, use `190s`; leave at most five further seconds for forced termination. Do not launch if that would exceed the hard mission deadline.
+
+        ```sh
+        #!/usr/bin/env bash
+        set -uC
+        umask 077
+
+        case_id=$1
+        phase=$2
+        watchdog=$3                     # e.g. 190s; supplied from remaining budget
+        base=.tmp/mission030/round2/cases
+        case_dir="$base/$case_id"
+
+        test -f "$case_dir/specimen.tex" || exit 1
+        test -f "$case_dir/expected.b" || exit 1
+        case "$phase" in init|invariant) ;; *) exit 1 ;; esac
+
+        # Before invariant invocation, the leader must already have accepted the
+        # init-001 classification as INIT_PASS.
+        mkdir -p "$case_dir/attempts"
+        attempt="$case_dir/attempts/$phase-001"
+        mkdir "$attempt" || exit 1
+
+        if test "$phase" = init; then
+          outputs="fuzz.out fuzz.rc init.out init.rc init.log init.trace init.sptxt"
+        else
+          outputs="invariant.out invariant.rc invariant.log invariant.sptxt"
+        fi
+        for f in $outputs started.json completed.json interrupted.json \
+                 classification.json valuation.json; do
+          test ! -e "$attempt/$f" && test ! -L "$attempt/$f" || exit 1
+        done
+
+        printf '{"phase":"%s","status":"started"}\n' "$phase" \
+          >"$attempt/started.json"
+
+        trap 'printf "{\"signal\":\"INT\"}\n" >"$attempt/interrupted.json"; exit 130' INT
+        trap 'printf "{\"signal\":\"TERM\"}\n" >"$attempt/interrupted.json"; exit 143' TERM
+        trap 'printf "{\"signal\":\"HUP\"}\n" >"$attempt/interrupted.json"; exit 129' HUP
+
+        if test "$phase" = init; then
+          if timeout --signal=TERM --kill-after=5s "$watchdog" \
+               fuzz -t "$case_dir/specimen.tex" >"$attempt/fuzz.out" 2>&1; then
+            rc=0
+          else
+            rc=$?
+          fi
+          printf '%s\n' "$rc" >"$attempt/fuzz.rc"
+
+          if test "$rc" -ne 0; then
+            printf '{"phase":"init","stopped_after":"fuzz","rc":%s}\n' "$rc" \
+              >"$attempt/completed.json"
+            exit "$rc"
+          fi
+
+          if timeout --signal=TERM --kill-after=5s "$watchdog" \
+            probcli "$case_dir/specimen.tex" \
+              -init \
+              -p TIME_OUT 10000 \
+              -p MAX_INITIALISATIONS 100000 \
+              -p MAX_OPERATIONS 100000 \
+              -global_time_out 180000 \
+              -strict \
+              -eval "$(cat "$case_dir/expected.b")" \
+              -sptxt "$attempt/init.sptxt" \
+              -his "$attempt/init.trace" -his_option trace_file \
+              -l "$attempt/init.log" \
+              >"$attempt/init.out" 2>&1; then
+            rc=0
+          else
+            rc=$?
+          fi
+          printf '%s\n' "$rc" >"$attempt/init.rc"
+        else
+          if timeout --signal=TERM --kill-after=5s "$watchdog" \
+            probcli "$case_dir/specimen.tex" \
+              -model_check -mc_mode breadth-first -nodead \
+              -p TIME_OUT 10000 \
+              -p MAX_INITIALISATIONS 100000 \
+              -p MAX_OPERATIONS 100000 \
+              -global_time_out 180000 \
+              -c -strict \
+              -sptxt "$attempt/invariant.sptxt" \
+              -l "$attempt/invariant.log" \
+              >"$attempt/invariant.out" 2>&1; then
+            rc=0
+          else
+            rc=$?
+          fi
+          printf '%s\n' "$rc" >"$attempt/invariant.rc"
+        fi
+
+        printf '{"phase":"%s","rc":%s}\n' "$phase" "$rc" \
+          >"$attempt/completed.json"
+        exit "$rc"
+        ```
+
+        **Supervision requirement:** execute each script in its own process group. The leader’s supervisor records launch time, deadline, wait status, and termination cause, and terminates the entire group on interruption/deadline. The watchdog supplied to the ProB command must be recomputed after fuzz if fuzz consumed material time; a suite cannot receive a fresh global-time allowance.
+
+        A `completed.json` means the wrapper returned from its commands, **not** semantic success.
+
+        - Recorded external cancellation/signal: `ATTEMPT_INTERRUPTED`.
+        - Deadline/watchdog expiry, including its forced kill: `RESOURCE_UNRESOLVED`, reason `timeout`.
+        - Missing completion after a started attempt, without a reliable timeout record: `ATTEMPT_INTERRUPTED`, reason `completion_unknown`.
+        - Missing outputs from an otherwise normally completed process follow the export rules below.
+        - No interrupted attempt enters the semantic-result cache as a reproducing failure or pass.
+
+        No `-noinv`, carrier-size overrides, altered solver preferences, or increased bounds are permitted in paired comparisons.
+
+        Deadlock is expected in operation-free specimens and suppressed by `-nodead`. Require initialized nodes and invariant checking, not positive operational transition counts.
+
+        ## 6. Export calibration, valuation checks, and classification
+
+        ### 6.1 Calibration—correction 5
+
+        There is no successful `sptxt` sample in the supplied evidence. Do not invent its grammar.
+
+        Calibration is sequential:
+
+        **A. Smoke**
+
+        Using `00-smoke`, establish and record:
+
+        - Root/setup representation, including any documented implicit setup for a model without axiomatic constants.
+        - The actual initialization-edge representation and target-node linkage.
+        - Persistent variable-name/value encoding.
+        - Exact `-eval` Boolean-result syntax.
+        - Complete versus truncated output.
+        - Invariant checked/violated/unchecked indicators and exploration completion.
+        - Actual topology-statistic syntax.
+        - Diagnostic blocks used by the classifier.
+
+        Smoke must provide the sentinel’s concrete initialized valuation and an independent invariant-check result.
+
+        **B. Constants-only**
+
+        Using `01-constants`, additionally establish:
+
+        - Concrete named-constant and carrier valuations.
+        - How initialization targets refer to that constant setup.
+        - Resolution of exported abstract atoms to the named Scenario A roles.
+        - Exact finite cardinalities:
+          `Path=4`, `Identity=1`, `Owner=1`, `Mode=1`,
+          `ByteString=3`, `Delta=4`, `FileImage=6`.
+
+        Smoke success alone does not establish the constant-valuation representation.
+
+        Publish `export-format.json` exclusively only after both stages pass. It records exact observed grammar examples, supported version, parsing rules, normalization rules, and fixture hashes. If calibration cannot establish required data, stop before production specimens.
+
+        No alternate export format or ad hoc parsing fallback is authorized.
+
+        ### 6.2 Mandatory topology and concrete-state checks
+
+        Every production execution must demonstrate:
+
+        - Zero `Promoting Schema` diagnostics.
+        - Zero `Z operation:` declarations.
+        - Logged operation count zero.
+        - Logged variable count equal to its selected persistent inventory.
+        - Exact persistent field-name inventory.
+        - A concrete initialization edge and target—not merely root/setup.
+        - Complete constant setup needed to resolve the target’s values.
+
+        The following do not constitute a witness:
+
+        - An `INITIALISATION` substring in source.
+        - A “Performing INITIALISATION” heading.
+        - “FINALISE SETUP_CONSTANTS.”
+        - `init_not_det_modifies([])`.
+        - A history filename.
+        - Exit zero or “No counter example found.”
+
+        ### 6.3 Extensional valuation contract
+
+        For every initialization target:
+
+        1. Resolve abstract atoms using **that export’s own constant valuation**.
+        2. Compare every declared field against `expected_values_z`.
+        3. Interpret sets and relations extensionally, ignoring printed order.
+        4. Reject missing bindings, truncation, symbolic/unresolved values, and ambiguous atom resolution.
+        5. Require the entire `expected.b` evaluation to be Boolean true as a redundant check.
+        6. Retain the complete raw export.
+
+        Canonical comparison representation:
+
+        - Named carrier atom: typed role, such as `["atom","Path","pConfig"]`.
+        - Free-type value: typed constructor.
+        - Tuple: ordered recursively canonicalized elements.
+        - Set/relation: recursively canonicalized elements, deduplicated and sorted by canonical JSON bytes.
+        - Function/map: its typed extensional set of ordered pairs.
+        - State valuation: mapping from every persistent field name to its canonical value.
+        - Initialization result: canonical set of complete state valuations, preserving all distinct initialized valuations—not just the first.
+
+        Constant-role resolution must be unique. Do not equate raw atom labels across processes.
+
+        The consolidated `valuation.json` contains:
+
+        ```text
+        complete: true
+        specimen_sha256
+        persistent_fields
+        canonical_constants
+        init_valuation_set
+        invariant_initial_valuation_set
+        ```
+
+        Require the two valuation sets within a successful suite to agree.
+
+        At full recombination, comparison includes all 84 fields, all six deltas equal to `dIdle`, four distinct path roles, and:
+
+        ```text
+        intendedImages = {idCandidate ↦ imageCompleteCandidate}
+        authorizedTransport = {httpsTransport}
+        authorizationPassed = yes
+        insecureConsent = no
+        ```
+
+        ### 6.4 Ordered classification
+
+        Store raw engine categories, all observed issues, and one primary classification. Apply this precedence; retain lower-priority findings as secondary evidence.
+
+        | Order | Classification | Rule |
+        |---:|---|---|
+        | Admission | `INPUT_DRIFT` | Frozen source, generated bytes, manifests, scripts, or tool identity changed. No model inference. |
+        | Admission | `ATTEMPT_ADMISSION_FAILURE` | Fresh directory/output contract failed. Do not invoke into that location. |
+        | 1 | `ATTEMPT_INTERRUPTED` | Recorded external interruption, unexplained signal termination, or started attempt without reliable completion. |
+        | 2 | `RESOURCE_UNRESOLVED` | Recorded timeout/deadline, cap, ignored states, unknown constraints, or incomplete exploration. A timeout-caused kill remains timeout, not external interruption. |
+        | 3 | `TOOL_PREFLIGHT_FAILURE` | Unsupported CLI syntax/version, missing executable, launch failure, or unsupported required export/evaluation option. |
+        | 4 | `FUZZ_FAILURE` | Normally completed nonzero fuzz result. Do not run ProB for that specimen. |
+        | 5 | `TRANSLATION_FAILURE` | Model parse/type/unsupported-construct diagnostics, promotion, or incorrect loaded operation/state topology. |
+        | 6a | `CONSTANT_DETERMINATION_FAILURE` | Explicit `det_value_not_found_for_constant`; retain the named constant and diagnostic block. |
+        | 6b | `CONSTANT_SETUP_INCONSISTENT` | Explicit `setup_constants_inconsistent`; no inferred semantic cause. |
+        | 6c | `CONSTANT_SETUP_NO_WITNESS` | Constants-only reports `setup_constants_fails`; or a complete, calibrated negative search proves no setup/initialization witness. |
+        | 6d | `INIT_BOUNDARY_FAILURE` | Constants-only passed; a production specimen reports `setup_constants_fails` without an accepted concrete initial target. Preserve that engine category. |
+        | 7 | `EXPORT_FORMAT_FAILURE` | Present export cannot be parsed using the calibrated grammar, contains unsupported syntax, or required grammar is uncalibrated. |
+        | 8 | `EXPORT_INCOMPLETE` | Missing/empty export, missing required root/setup/edge/target linkage, missing constant or persistent-variable data, truncation, or unresolved symbolic values. |
+        | 9 | `NO_INITIAL_STATE` | Calibrated, complete output and completed search explicitly establish zero initialized targets after translation/setup; not merely absence of an edge in an incomplete export. |
+        | 10 | `VALUATION_MISMATCH` | A concrete, complete, resolved initialized valuation exists but differs from the expected values/cardinalities, or the equality cross-check is false. |
+        | 11 | `INVARIANT_FAILURE` | A concrete target exists and calibrated evidence identifies an invariant violation. |
+        | 12 | `ENGINE_FAILURE` | Otherwise unexplained nonzero exit or fatal engine diagnostic. Never reinterpret it as success. |
+        | 13 | `INIT_PASS` | Exit zero, calibrated complete target/constant valuations, exact topology, all expected values, Boolean equality true, and no preceding failure. |
+        | 14 | `INVARIANT_PASS` | `INIT_PASS` plus independent complete invariant-enabled exploration: initialized states checked, none violated or unchecked, no resource/error condition, matching initial valuations. |
+
+        Clarifications:
+
+        - Explicit engine setup failures take precedence over the missing export they caused; record the export deficiency secondarily.
+        - Translation/topology failures precede all initialization interpretations.
+        - Missing initialization evidence is `EXPORT_INCOMPLETE` unless a calibrated complete negative search explicitly proves absence.
+        - Missing persistent bindings are `EXPORT_INCOMPLETE`, not a valuation comparison against nonexistent data.
+        - Missing `-eval` output is incomplete evidence; unrecognized result syntax is a format failure.
+        - Smoke’s permitted implicit setup must be documented during calibration; it is not permission to omit Scenario A constant setup.
+        - Timeout/interruption defeats semantic acceptance even if an earlier part of the same output looks successful.
+        - Fresh executions that disagree are recorded as `NONREPRODUCIBLE` at the comparison level; retain each attempt’s own primary classification.
+
+        ## 7. Confirmation and full recombination
+
+        ### 7.1 Confirmation claims
+
+        Final reproducer confirmation and every **claimed confirmed** successful contrast use a new case ID and new composition process, followed by fresh attempts.
+
+        Before comparing outcomes, require identical specimen bytes and hashes for the original/confirmation pair. Compare failure signatures for failures and complete extensional valuations for successful pairs.
+
+        A failed confirmation leaves the branch unconfirmed. It does not trigger unlimited retries.
+
+        ### 7.2 Six executable recombination cases—correction 4
+
+        Each command is a separate Python process:
+
+        ```sh
+        python3 -B .tmp/mission030/round2/compose.py 90-full-raw all full raw
+        python3 -B .tmp/mission030/round2/compose.py 91-full-single all full single
+        python3 -B .tmp/mission030/round2/compose.py 92-full-atoms all full atoms
+
+        python3 -B .tmp/mission030/round2/compose.py 93-full-raw-repeat all full raw
+        python3 -B .tmp/mission030/round2/compose.py 94-full-single-repeat all full single
+        python3 -B .tmp/mission030/round2/compose.py 95-full-atoms-repeat all full atoms
+        ```
+
+        Execute each case with its own `init-001` attempt and, only after `INIT_PASS`, its own `invariant-001` attempt.
+
+        No repeat may be satisfied from cache.
+
+        Compare the pairs:
+
+        ```text
+        90-full-raw    ↔ 93-full-raw-repeat
+        91-full-single ↔ 94-full-single-repeat
+        92-full-atoms  ↔ 95-full-atoms-repeat
+        ```
+
+        Exact byte comparison commands:
+
+        ```sh
+        cmp .tmp/mission030/round2/cases/90-full-raw/specimen.tex \
+            .tmp/mission030/round2/cases/93-full-raw-repeat/specimen.tex
+
+        cmp .tmp/mission030/round2/cases/91-full-single/specimen.tex \
+            .tmp/mission030/round2/cases/94-full-single-repeat/specimen.tex
+
+        cmp .tmp/mission030/round2/cases/92-full-atoms/specimen.tex \
+            .tmp/mission030/round2/cases/95-full-atoms-repeat/specimen.tex
+        ```
+
+        The comparison record must additionally calculate and compare SHA-256, check each against `specimen.json`, and compare canonical valuations. Case IDs, timestamps, attempt paths, and metadata-file hashes do not enter specimen-byte comparison.
+
+        The following is the comparison procedure once classifications and canonical valuations exist:
+
+        ```python
+        from pathlib import Path
+        import hashlib
+        import json
+
+        root = Path(".tmp/mission030/round2")
+        pairs = [
+            ("90-full-raw", "93-full-raw-repeat"),
+            ("91-full-single", "94-full-single-repeat"),
+            ("92-full-atoms", "95-full-atoms-repeat"),
+        ]
+        records = []
+
+        for left, right in pairs:
+            a, b = root / "cases" / left, root / "cases" / right
+            ab, bb = (a / "specimen.tex").read_bytes(), (b / "specimen.tex").read_bytes()
+            ah, bh = hashlib.sha256(ab).hexdigest(), hashlib.sha256(bb).hexdigest()
+            am = json.loads((a / "specimen.json").read_bytes())
+            bm = json.loads((b / "specimen.json").read_bytes())
+            ac = json.loads((a / "classification.json").read_bytes())
+            bc = json.loads((b / "classification.json").read_bytes())
+
+            same_bytes = ab == bb and ah == bh
+            valid_hashes = ah == am["specimen_sha256"] and bh == bm["specimen_sha256"]
+            record = {
+                "left": left, "right": right,
+                "left_sha256": ah, "right_sha256": bh,
+                "same_specimen_bytes": same_bytes,
+                "metadata_hashes_valid": valid_hashes,
+                "left_classification": ac["classification"],
+                "right_classification": bc["classification"],
+                "valuation_comparison": "not_applicable",
+                "accepted": False,
+            }
+
+            if ac["classification"] == bc["classification"] == "INVARIANT_PASS":
+                av = json.loads((a / "valuation.json").read_bytes())
+                bv = json.loads((b / "valuation.json").read_bytes())
+                keys = (
+                    "persistent_fields", "canonical_constants",
+                    "init_valuation_set", "invariant_initial_valuation_set",
+                )
+                equivalent = (
+                    av["complete"] is True and bv["complete"] is True
+                    and av["specimen_sha256"] == ah
+                    and bv["specimen_sha256"] == bh
+                    and all(av[k] == bv[k] for k in keys)
+                    and av["init_valuation_set"] == av["invariant_initial_valuation_set"]
+                    and bv["init_valuation_set"] == bv["invariant_initial_valuation_set"]
+                )
+                record["valuation_comparison"] = "equal" if equivalent else "different"
+                record["accepted"] = same_bytes and valid_hashes and equivalent
+            else:
+                record["same_failure_signature"] = (
+                    ac.get("comparison_signature") is not None
+                    and ac.get("comparison_signature") == bc.get("comparison_signature")
+                )
+
+            records.append(record)
+
+        with (root / "recombination.json").open("x") as stream:
+            json.dump({"pairs": records}, stream, indent=2, sort_keys=True)
+            stream.write("\n")
+        ```
+
+        Record all three forms, including failures. A normalized form passing does not erase raw-form failure. If required classification artifacts are absent because execution stopped, record the pair as incomplete rather than fabricate a comparison.
+
+        ### 7.3 Recombination acceptance
+
+        A form is accepted only when **both members of its pair** have:
+
+        1. Exactly 60 transaction plus 24 monitor fields.
+        2. Exact Scenario A constants, finite scope, and filesystem definitions.
+        3. All 84 unchanged direct RHS assignments; `raw` additionally retains its two chains.
+        4. Exact full filesystem, transaction, and monitor safety schemas.
+        5. Exact generated full `Invariant`.
+        6. Zero operations and promotions.
+        7. Complete concrete 84-field initialization exports.
+        8. Independent invariant-enabled success.
+        9. Identical specimen bytes/hashes across fresh compositions.
+        10. Equivalent complete extensional valuations across fresh executions.
+        11. Unchanged frozen inputs after execution.
+
+        No reduced specimen can satisfy this gate.
+
+        ### 7.4 Full-machine integration guard retained
+
+        If operation-free recombination passes while the generated machine fails, the remaining boundary is full-machine translation/context—not an established generator remedy.
+
+        Before any generator-change recommendation, use the two reserved integration suites:
+
+        - `96-integration-control`: fresh scratch byte-copy of the unchanged full control.
+        - `97-integration-evidenced`: fresh scratch full control with only the successfully evidenced initializer-form replacement.
+
+        Require:
+
+        - Every byte outside the single `Init` region unchanged.
+        - Exact full safety schemas and `Invariant`.
+        - Exact 84 persistent fields.
+        - Exact **31 ordered operation wrappers** from the manifest, with no promotions or extras.
+        - Concrete correct initialization and applicable full-machine checking evidence.
+
+        Do not apply the operation-free zero-operation assertion to these integration cases.
+
+        If the replacement still fails, return an unresolved context dependency. If the budget cannot complete integration, return integration **not established**. Neither outcome authorizes a canonical fix.
+
+        Exhaustive wrapper coverage, temporal properties, terminal witnesses, and M1/M2 remain the subsequent `docs/TESTPLAN.md` gates; this mission does not waive them.
+
+        ## 8. Reasoning, rejected alternatives, and invariants
+
+        ### Why these corrections
+
+        - Exact schema modes isolate schema-inclusion topology without silently replacing it with flattened predicates.
+        - Deterministic partitions and narrow failure signatures keep reductions reproducible and prevent one engine category from hiding different defects.
+        - Fresh attempts and exclusive outputs prevent stale logs, histories, or exports from being associated with a later process.
+        - Separate repeat IDs make the second-process requirement executable.
+        - Ordered classification distinguishes tool/export limitations from actual initialization or invariant evidence.
+
+        ### Rejected alternatives
+
+        - Canonically deleting the pending chains now.
+        - Changing finite carriers, initial values, or solver preferences.
+        - Deleting assignments while retaining their declarations.
+        - Copying the operation library and removing only obvious wrappers.
+        - Adding initializer helpers or `Scope`.
+        - Flattening full schemas during the exact-group phase.
+        - Treating export absence, timeout, or topology failure as a passing complement.
+        - Calling a budget-limited result minimal.
+        - Reusing case/attempt directories.
+        - Treating a successful fragment or zero-state exhaustion as full-machine acceptance.
+        - Treating `setup_constants_fails` as proof of a specific semantic cause.
+
+        ### Non-negotiable invariants
+
+        - Source, format-6 inputs, and product code remain unchanged.
+        - Every non-smoke specimen retains the exact finite constants.
+        - Every selected production declaration has exactly one direct assignment.
+        - Exact schema trials preserve complete selected schema bytes and predicate-position references.
+        - Operation-free specimens must actually load as operation-free.
+        - Every decision is reproducible from immutable inputs, specimen bytes, commands, and evidence.
+        - Unknown, interrupted, incomplete, and resource-limited outcomes never count as success.
+        - Full acceptance requires all 84 fields and the exact full invariant.
+        - No speculative product or canonical source change follows from this design alone.
+
+        ## 9. Bounded implementation and acceptance plan
+
+        | Step | Repository-relative paths | Acceptance criterion |
+        |---|---|---|
+        | Freeze and prepare | `.tmp/mission030/round2/frozen-inputs.json`, `compose.py`, `run.sh` | Exclusive new root; frozen hashes agree; no canonical writes |
+        | Calibrate | `preflight/attempt-001/`, cases `00-smoke`, `01-constants`, `export-format.json` beneath that root | Supported tool syntax; concrete smoke target; complete Scenario A constant representation |
+        | Run baselines and diagnosis | Cases `02`–`06`, `10-field-*`, `20-pred-*`, `decisions/*.json` | Exact inventories; deterministic algorithm; signature-preserving reductions; bucket/time limits enforced |
+        | Confirm bounded claims | Cases `80-confirm-*`, `confirmations.json` | Fresh uncached processes; identical specimen bytes; matching signatures or complete valuations |
+        | Recombine | Cases `90`–`95`, `recombination.json` | All three outcomes retained; any accepted form passes the full paired gate |
+        | Test integration conditionally | Cases `96`–`97`, `integration.json` | Full control context preserved, including exact 31 wrappers; otherwise explicitly unresolved |
+
+        **Correction-round acceptance:** independent review can trace each of the five findings to an executable mechanism and explicit failure behavior, without inventing schema modes, candidate ordering, output-reuse rules, repeat IDs, export categories, or additional budget.
+
+        **Still unproved:** export calibration, constant setup, operation-free initialization, any reduced reproducer, full recombination, and full-machine integration.

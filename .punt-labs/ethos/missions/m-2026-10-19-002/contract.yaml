@@ -1,0 +1,34 @@
+mission_id: m-2026-10-19-002
+status: closed
+type: audit
+created_at: "2026-10-19T07:12:21Z"
+updated_at: "2026-10-19T07:20:57Z"
+closed_at: "2026-10-19T07:20:57Z"
+leader: claude
+worker: gstack-security
+evaluator:
+    handle: gstack-reviewer
+    pinned_at: "2026-10-19T07:12:21Z"
+    hash: 88ecc72be07579df04d8892d37d70adffa65c0f4bb4cb8925f5d72612d4176fb
+inputs:
+    ticket: points-yy5.1.4.1.2.1.1.1.1.1.1
+write_set:
+    - .bin/check-agent-permissions.py
+    - .bin/check-agent-tool-smoke.sh
+    - .bin/check-dev-config.sh
+    - .opencode/agents/gstack-implementer.md
+    - .opencode/agents/gstack-reviewer.md
+    - docs/WORKFLOW.md
+success_criteria:
+    - Complete effective shell allowlist and baseline/order/effect policy are structurally validated; wildcard/action/conflict fixtures rejected
+    - Live allow/deny evidence and matcher limitation documentation are accurate and sufficient
+    - Reviewer harness-switch authority is removed and workflow remains OpenCode
+    - Qodo portability/cleanup ERROR rules pass; return stop or actionable findings
+budget:
+    rounds: 1
+    reflection_after_each: true
+current_round: 1
+round_decisions:
+    version: 1
+    entries: []
+context: 'Final read-only audit of corrected OpenCode gstack permission root fix in ~/Coding/personal/.tmp/opencode/points-gstack-synthetic-permission. Prior m-2026-10-19-001 security/reviewer artifacts found static effective-rule gap; now fixed with complete structural shell-policy validator + self-tests. Review all six files and evidence: make check-dev/check/diff pass; focused live smoke proves 3 exact commands exit0 exact output no signal/timeout, and inline/alternate-script/alternate-root/make-eval denied. Runtime matcher limits for chaining/cwd/backslash explicitly documented as workflow guardrails per AGENTS, not containment. Qodo ERROR 4081942/4081955 apply and evidence is present. No edits/mutations.'

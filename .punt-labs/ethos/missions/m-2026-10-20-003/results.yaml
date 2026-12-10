@@ -1,0 +1,17 @@
+results:
+    - mission: m-2026-10-20-003
+      round: 1
+      created_at: "2026-10-20T07:32:49Z"
+      author: gstack-security
+      verdict: fail
+      confidence: 0.99
+      files_changed: []
+      evidence:
+        - name: Direct Python/probcli grants removed and Make-first policy present
+          status: pass
+        - name: Smoke cleanup masked residue and workdir was not bound
+          status: fail
+        - name: Dangling symlink preexisting output was not protected
+          status: fail
+      prose: |
+        Full artifact: .tmp/prob-security-review.md. All three findings are corrected in the current diff; this worker round remains failed pending evaluator review.

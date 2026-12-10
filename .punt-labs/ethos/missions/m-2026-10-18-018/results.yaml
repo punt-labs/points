@@ -1,0 +1,814 @@
+results:
+    - mission: m-2026-10-18-018
+      round: 1
+      created_at: "2026-10-18T18:30:29Z"
+      author: gstack-architect
+      verdict: pass
+      confidence: 0.96
+      files_changed: []
+      evidence:
+        - name: Complete delta to mission 017 with ratified D1-D4 decisions and exact backup transaction design
+          status: pass
+        - name: Deterministic backup path/collision/mode/warning/manual rollback semantics specified
+          status: pass
+        - name: Two-file state machine, commit point, cancellation/crash/durability/reporting/concurrency frames specified
+          status: pass
+        - name: Insecure HTTP opt-in, JSON-only, safe-parent, stable findings, Z obligations, TTF matrix, and bounded artifact plan specified
+          status: pass
+        - name: Leader reconciled mission contract transcription against current points-yy5.1 and points-yy5.1.4 Beads
+          status: pass
+      prose: |
+        ## Recommended design
+
+        **Separate untrusted observations from coherent managed state, and model Slice 1 as an atomic, narrowly owned OpenCode V2 configuration update.** `route` establishes local configuration coherence; `status` describes the selected file; `verify` evaluates that observation plus a bounded authenticated catalog probe. Verification succeeds only when both phases pass.
+
+        The selectable fixture is **exactly**:
+
+        - `bedrock/gpt-5.6-sol`
+        - `openai/gpt-6-astra`
+
+        It is not the entire set of models Bifrost serves, nor the entire set of declarations permitted in an existing OpenCode configuration.
+
+        ### Worker-result metadata
+
+        ```yaml
+        mission: m-2026-10-18-017
+        ticket: points-yy5.1.4
+        round: 1
+        author: gstack-architect
+        result_type: formal_architecture_design
+        files_changed: []
+        git_mutations: []
+        ethos_mutations: []
+        pr_mutations: []
+        implementation_authorized: false
+        summary: >
+          Proposed raw/coherent state separation, non-vacuous verification and
+          transition proofs, exact two-model fixture, OpenCode V2 ownership and
+          rendering contract, local/live findings, preservation frames, and
+          partition-derived verification plan.
+        ```
+
+        This is worker-authored design/evidence content, **not an evaluator reflection**. The leader should persist it; `gstack-reviewer` should evaluate the saved result.
+
+        ---
+
+        ## 1. Inputs and reconciliation
+
+        ### Ratified inputs consumed
+
+        Read:
+
+        - `.punt-labs/ethos/missions/m-2026-10-18-017/contract.yaml`
+        - `.punt-labs/ethos/missions/m-2026-10-18-009/contract.yaml`
+        - `.punt-labs/ethos/missions/m-2026-10-18-009/results.yaml`
+        - `.punt-labs/ethos/missions/m-2026-10-18-009/reflections.yaml`
+
+        Mission 017 explicitly supersedes the earlier one-model/local-only proposal with:
+
+        - Mandatory explicit `--config PATH`.
+        - Mandatory explicit `--base-url URL`.
+        - The two fixture models above.
+        - Literal `{env:BIFROST_VK}`.
+        - Local **and** bounded live verification.
+        - Unit, integration, installed-binary, actual-OpenCode, and live-identity evidence.
+
+        The hosted Bead could not be read directly: the attempted read-only `bd` shell command was denied. I used mission 017’s recorded ratified inputs rather than inventing missing Bead details. The leader must reconcile this result against the current Bead before dispatching implementation.
+
+        ### Existing patterns retained
+
+        - Pure selection logic separated from I/O: `internal/doc.go`, `DESIGN.md`.
+        - Single static configuration writer, not a request-path process.
+        - Preservation of agent and session choices.
+        - Existing V2 field names and Responses transport:
+          - `.bin/check-live-models.sh:61–89`
+          - `docs/opencode/03-models-routing.md:56–65`
+          - `docs/opencode/07-config-precedence.md:54–80`
+        - Thin-slice delivery rather than building all horizontal packages first:
+          `.opencode/skills/incremental-delivery/SKILL.md`.
+
+        ### Material defects in the present specification
+
+        | Finding | Evidence | Proposed disposition |
+        |---|---|---|
+        | `VerifyFail` is impossible because it includes invariant-bearing `Config`. | Target spec lines 191–219 and 450–462. | Correct in this formal update. |
+        | The apply theorem includes `Δ Config`, importing post-state coherence into its hypothesis. | Lines 489–495. | Prove the unconstrained effect establishes coherence instead. |
+        | Empty harness selection is neither successful nor necessarily refused. | `RouteOk` requires nonempty input; `RouteRefused` omits its negation. | Add explicit refusal and totality obligation. |
+        | Refusal prose promises distinct codes, but every branch returns `1`. | Lines 361–383. | Separate stable reason codes from process exit status. |
+        | Provider membership alone does not express exact fixture membership. | Source contract and `RouteOk`. | Add explicit model-membership validation. |
+        | OpenCode rendering uses stale singular `provider/options`, `small_model`, and `agent` terminology. | Lines 524–527. | Replace with V2 representation and preservation contract. |
+        | Registration is conflated with a filtered picker view that may be empty. | Lines 106–113, 180–181, 281–288. | Separate required registration from optional picker filtering. |
+        | Subscription eligibility is not actually restricted to Claude Code. A dual-protocol source admits non-Claude `subauth`. | Lines 208–210, 345–346, 575–578. | Correct the intended rule in the touched formal predicates; retain regression witnesses. |
+
+        The last defect is a contradiction of the specification’s stated credential policy, not a request to expand Slice 1’s authentication features.
+
+        ---
+
+        ## 2. Proposed Z schemas and operations
+
+        These are exact structural and predicate proposals for transcription into the target `.tex`. **They have not yet been type-checked or model-checked as changed artifacts.**
+
+        ### 2.1 Raw state versus coherent state
+
+        Introduce `RawConfig` containing the existing state declarations without their coherence predicates:
+
+        ```text
+        RawConfig
+          configured : ℙ Source
+          routeVia   : Harness ⇸ Source
+          model      : Harness ⇸ ModelId
+          hauth      : Harness ⇸ AuthMode
+          override   : ℙ Harness
+          aliases    : Tier ⇸ ModelId
+          registered : Harness ⇸ ℙ ModelId
+          shown      : Harness ⇸ ℙ ModelId
+        ```
+
+        Define `Config` by including `RawConfig` and imposing coherence.
+
+        Retain the existing domain, source, protocol, default, alias, and override invariants, with these amendments:
+
+        1. Exact selectable-model membership is separate from provider membership.
+        2. `hauth(h) = subauth ⇒ h = claudecode`.
+        3. Required native registration contains the selected default.
+        4. Picker filtering is not allowed to remove required registration.
+
+        For source snapshots, add:
+
+        ```text
+        selectableModels : Source → ℙ ModelId
+
+        ∀ s : Source; m : selectableModels(s) •
+          providerOf(m) ∈ srcServes(s)
+        ```
+
+        This is the model set accepted by the configured source adapter/snapshot. It is **not a claim of current network availability**.
+
+        For registration:
+
+        ```text
+        needsRegistration = {pi, opencode}
+
+        dom registered = needsRegistration ∩ dom routeVia
+
+        ∀ h : dom registered •
+          model(h) ∈ registered(h) ∧
+          registered(h) ⊆ selectableModels(routeVia(h))
+        ```
+
+        `registered` represents the registration required by the managed route, **not every pre-existing declaration in a user’s native file**. That distinction permits preservation of unrelated model entries without certifying them.
+
+        For picker semantics:
+
+        - Keep native picker availability distinct from support for an independently managed filter.
+        - OpenCode V2’s `providers.<id>.models` is a registration map. It must not be modeled as merely `matchesPattern ∩ served`.
+        - Slice 1 does not write a picker filter or prune registrations.
+        - An empty optional filtered view is legal; an absent registration for the selected OpenCode default is not.
+
+        Do not retain prose claiming that an empty abstract `shown(opencode)` means an empty physical OpenCode model registry. If the generic `shown` schema is retained, make its domain depend on adapters with a separately managed filter, rather than simply `showsPicker`.
+
+        ### 2.2 Represent malformed observations explicitly
+
+        Raw typed route maps still cannot represent malformed bytes, unreadable files, or wrong JSON types. Add a separate observation layer:
+
+        ```text
+        ReadOutcome ::= absent | unreadable | malformed | decoded
+        ShapeOutcome ::= shapeOK | wrongRoot | wrongContainer | ambiguousEncoding
+
+        ObservedConfig
+          RawConfig
+          readOutcome  : ReadOutcome
+          shapeOutcome : ShapeOutcome
+          native       : NativeObservation
+        ```
+
+        `NativeObservation` should represent the relevant V2 slots using missing/invalid/present alternatives rather than assuming each field already has the expected type:
+
+        - Root default reference.
+        - Bifrost provider object.
+        - Provider package.
+        - Settings object, base URL, and credential reference.
+        - Model registry and selected registration.
+        - Route-affecting override conflicts.
+
+        The observation decoder is total over its input bytes/read outcome. A decoding failure produces an observation and findings; it does not manufacture an empty valid configuration.
+
+        **Neither `ObservedConfig` nor its initializer includes `Config`.**
+
+        The checker must admit an arbitrary external observation through `ObserveExternal` or equivalent input-driven initialization. Otherwise the invalid states remain unreachable even after replacing `Ξ Config` textually.
+
+        ### 2.3 Separate predicates from transition effects
+
+        Factor the existing route operation into:
+
+        - `RouteInput`
+        - `RoutePre`
+        - `RouteEffect`
+        - `RouteOk`
+        - `RouteRefused`
+
+        Recommended structure:
+
+        ```text
+        RoutePre:
+          coherent pre-state
+          hs? ≠ ∅
+          s? ∈ configured
+          every selected harness speaks a protocol exposed by s?
+          m? ∈ selectableModels(s?)
+          providerOf(m?) ∈ srcServes(s?)
+          a? ∈ srcAuth(s?)
+          a? = subauth ⇒ hs? ⊆ {claudecode}
+          selected Claude route has all four routable tier assignments
+
+        RouteEffect:
+          Δ RawConfig
+          explicit assignments for every state component
+          no Config' inclusion
+
+        RouteOk == RoutePre ∧ RouteEffect
+        ```
+
+        Keep the existing route-map override semantics and untouched-harness frames. Set the required registration for affected registration-bearing harnesses to the selected model. Concrete writers may preserve additional declarations without treating them as newly certified managed registrations.
+
+        Prove:
+
+        ```text
+        RoutePre ∧ RouteEffect ⇒ Config'
+        ```
+
+        Do **not** include `Config'` in the hypothesis of that proof.
+
+        Similarly factor `UnrouteEffect` over `Δ RawConfig`, including removal from `registered`, and prove preservation from a coherent pre-state.
+
+        Make the general refusal operation total:
+
+        ```text
+        RouteRefused:
+          Ξ RawConfig
+          same complete RouteInput signature
+          ¬ RoutePre
+          reasons! = exact set of violated preconditions
+        ```
+
+        Use stable enumerated refusal reasons, including `emptySelection`. Preserve process exit `1` as an execution/refusal outcome; do not confuse it with the reason identity.
+
+        The concrete Slice 1 operation can repair or replace owned fields in a parseable file. It need not require the entire incoming file to describe a coherent managed route. Its postcondition is **OpenCode slice coherence**, not a claim that unrelated harnesses or declarations have been repaired.
+
+        ### 2.4 Exact fixture constants
+
+        Introduce named, pairwise-distinct constants:
+
+        ```text
+        bifrostFixture : Source
+        sol, astra, unsupported : ModelId
+
+        fixtureModels = {sol, astra}
+        selectableModels(bifrostFixture) = fixtureModels
+        sol ≠ astra
+        unsupported ∉ fixtureModels
+        ```
+
+        Bind them in prose and adapter tests:
+
+        | Constant | Exact token |
+        |---|---|
+        | `sol` | `bedrock/gpt-5.6-sol` |
+        | `astra` | `openai/gpt-6-astra` |
+
+        Give `unsupported` the same provider as one supported model in a negative witness. This proves selection is not accidentally accepted merely because its provider is served.
+
+        The concrete request predicate is:
+
+        ```text
+        harness? = opencode
+        source? = bifrostFixture
+        model? ∈ fixtureModels
+        configPath? is explicit
+        baseURL? is explicit and valid
+        ```
+
+        No prefix matching, aliases, case folding, model substitution, “latest” resolution, or implicit third model.
+
+        ### 2.5 Read-only verification with a real failure branch
+
+        Define verification over `Ξ ObservedConfig`, not `Ξ Config`.
+
+        Represent probe outcomes separately:
+
+        ```text
+        ProbeOutcome ::=
+            notRun
+          | credentialMissing
+          | timedOut
+          | cancelled
+          | transportFailed
+          | redirectRefused
+          | authRejected
+          | httpFailed
+          | invalidCatalog
+          | catalog ⟨ℙ ModelId⟩
+        ```
+
+        Define total, deterministic `localFindings(observation)` and `liveFindings(observation, probe)` functions by the finding predicates in §4. Do not leave them uninterpreted axioms.
+
+        Then:
+
+        ```text
+        LocalPass(o) ⇔ localFindings(o) = ∅
+
+        LivePass(o, p) ⇔
+          p = catalog(C) for some C
+          ∧ selectedModel(o) ∈ C
+
+        VerifyPass ⇔ LocalPass(o) ∧ LivePass(o, p)
+        VerifyFail ⇔ ¬VerifyPass
+        ```
+
+        `notRun` never counts as live success.
+
+        Evaluation sequencing:
+
+        1. Decode and evaluate local findings.
+        2. If local validation prevents a safe, meaningful probe, do not send a request.
+        3. Otherwise resolve `BIFROST_VK` in memory.
+        4. Perform one bounded authenticated catalog request.
+        5. Return both phase outcomes and structured findings.
+
+        A valid empty catalog is not malformed; it lacks the selected model and therefore fails verification.
+
+        **Claim boundary:** catalog verification establishes authenticated advertised availability at probe time. It does not establish that an actual OpenCode request used that model. That stronger claim belongs to real-harness/live-identity acceptance.
+
+        ---
+
+        ## 3. OpenCode V2 rendering and preservation
+
+        ### 3.1 New-file representation
+
+        For a route selecting Sol:
+
+        ```json
+        {
+          "model": "bifrost/bedrock/gpt-5.6-sol",
+          "providers": {
+            "bifrost": {
+              "package": "@opencode/ai/providers/openai-compatible/responses",
+              "settings": {
+                "baseURL": "<explicit validated API base URL>",
+                "apiKey": "{env:BIFROST_VK}"
+              },
+              "models": {
+                "bedrock/gpt-5.6-sol": {
+                  "name": "bedrock/gpt-5.6-sol"
+                }
+              }
+            }
+          }
+        }
+        ```
+
+        For Astra, substitute `openai/gpt-6-astra` in the selected registration and root default.
+
+        Do not invent limits, costs, variants, or capability metadata. The inspected V2 schema allows minimal registrations; actual-harness acceptance must validate the shipped representation.
+
+        Do not write:
+
+        - `provider`
+        - `options`
+        - `small_model`
+        - `agent`
+        - `agents.title.model`
+        - Any other agent assignment.
+
+        Do not migrate or delete legacy fields silently. Incompatible existing representations must be reported or refused according to the supported-input policy.
+
+        ### 3.2 Exact ownership
+
+        The update owns these leaves:
+
+        ```text
+        /model
+        /providers/bifrost/package
+        /providers/bifrost/settings/baseURL
+        /providers/bifrost/settings/apiKey
+        ```
+
+        It may create the selected model entry if absent:
+
+        ```text
+        /providers/bifrost/models/<JSON-Pointer-escaped selected model token>
+        ```
+
+        For example, the key’s JSON Pointer segment is `bedrock~1gpt-5.6-sol`.
+
+        Existing compatible selected-model metadata is preserved. Unrelated provider/model declarations are preserved.
+
+        **Do not deep-replace the entire `providers`, `bifrost`, `settings`, or `models` map.**
+
+        ### 3.3 Conflict policy
+
+        Preservation alone is insufficient. V2 permits per-model `modelID`, package, settings, headers, body, and variants that can override the intended wire route.
+
+        Recommend:
+
+        - Preserve compatible metadata.
+        - Refuse a selected registration or provider overlay that can change endpoint, credential, transport, enabled state, or wire model beyond the supported slice.
+        - Report `ROUTE_OVERRIDE_CONFLICT`.
+        - Never silently delete the conflict or claim successful routing while preserving a contradictory override.
+
+        For the first slice, a conservative supported-overlay policy is preferable to implementing a complete OpenCode effective-configuration evaluator. The accepted/refused overlay fields must be enumerated in tests, not delegated to an undocumented “looks compatible” heuristic.
+
+        This conflict policy requires explicit acceptance by the leader/operator; see §8.
+
+        ### 3.4 Formal frame conditions
+
+        For successful routing:
+
+        ```text
+        all files except the explicit target remain byte-identical
+        all session state remains unchanged
+        all environment/credential-store state remains unchanged
+
+        all pre-existing native declarations outside owned leaves remain
+        semantically identical
+
+        all existing model registrations remain semantically identical,
+        except no incompatible selected registration is accepted
+
+        selected registration exists after the operation
+        root default names exactly the selected Bifrost-qualified model
+        ```
+
+        Creating missing ancestor objects is permitted only to install owned leaves.
+
+        User-authored `agents`, including maintenance agents, are opaque preserved content. Separate agent files and session stores are outside the read/write set. Do not introduce per-agent pin validation into `verify`.
+
+        For refusals and pre-commit failures:
+
+        ```text
+        target bytes' = target bytes
+        target existence' = target existence
+        target metadata' = target metadata
+        other files' = other files
+        sessions' = sessions
+        ```
+
+        For `status` and `verify`, the same frame applies unconditionally. No cache, ownership marker, last-selection file, or credential file is written.
+
+        ### 3.5 Atomicity boundary
+
+        Specify a single-file commit point:
+
+        ```text
+        read/validate → construct candidate → validate candidate
+        → stage safely → commit by atomic replacement
+        ```
+
+        Before the commit point, cancellation or failure preserves the original target. Concurrent cooperating `points` writers must serialize and revalidate the snapshot under their write protocol.
+
+        Do not claim that a normal POSIX rename plus a prior hash check is an atomic compare-and-swap against arbitrary external editors. State the concurrency assumptions explicitly.
+
+        Also distinguish:
+
+        - **Refused/pre-commit failure:** unchanged target.
+        - **Committed operation followed by reporting failure:** target may already contain the committed result.
+
+        An unconditional promise that every nonzero process exit implies unchanged bytes is not implementable across post-commit stdout failures or process death. `docs/TESTPLAN.md` should express the actual commit boundary rather than retain that overbroad promise.
+
+        ---
+
+        ## 4. Findings and command behavior
+
+        ### Finding record
+
+        Use one shared structured record for human and JSON rendering:
+
+        ```text
+        code        stable machine identifier
+        phase       input | local | live | write
+        harness     opencode
+        source      bifrost, when established
+        config      explicit target path
+        field       JSON Pointer or null
+        model       exact model token or null
+        message     safe human explanation
+        ```
+
+        Do not include raw credential values, authorization headers, response bodies, or full configuration dumps. Human messages may evolve; codes and field meanings should be tested.
+
+        ### Proposed stable codes
+
+        | Code | Predicate |
+        |---|---|
+        | `UNSUPPORTED_HARNESS` | Requested harness is outside Slice 1. |
+        | `UNSUPPORTED_SOURCE` | Requested source is outside Slice 1. |
+        | `MODEL_NOT_IN_FIXTURE` | Requested/observed selected token is not one of the two fixture models. |
+        | `INVALID_BASE_URL` | Endpoint does not meet the accepted URL contract. |
+        | `CONFIG_NOT_FOUND` | No target file for a read/verify operation. Route may create it under the accepted path policy. |
+        | `CONFIG_UNREADABLE` | File read fails. |
+        | `CONFIG_MALFORMED` | Invalid or ambiguous supported encoding. |
+        | `CONFIG_SHAPE_INVALID` | Root or traversed managed container has the wrong type. |
+        | `ROUTE_NOT_CONFIGURED` | No selected managed Bifrost route can be observed. |
+        | `TRANSPORT_MISMATCH` | Bifrost package is not the required Responses package. |
+        | `CREDENTIAL_REFERENCE_MISMATCH` | Managed API key field is not literally `{env:BIFROST_VK}`. |
+        | `MODEL_NOT_REGISTERED` | Exact selected model registration is absent. |
+        | `ROUTE_OVERRIDE_CONFLICT` | Preserved configuration defeats or ambiguously overrides the managed route. |
+        | `CREDENTIAL_MISSING` | Required environment credential is unavailable to the live probe. |
+        | `SOURCE_TIMEOUT` | Probe exceeds its deadline. |
+        | `SOURCE_UNREACHABLE` | DNS/connect/TLS/transport failure. |
+        | `SOURCE_REDIRECT_REFUSED` | Endpoint attempts a redirect; credential forwarding is not allowed. |
+        | `SOURCE_AUTH_REJECTED` | HTTP 401 or 403. |
+        | `SOURCE_HTTP_ERROR` | Other unsuccessful HTTP status. |
+        | `SOURCE_CATALOG_INVALID` | Catalog cannot be decoded within structural/size limits. |
+        | `MODEL_NOT_SERVED` | Successful decoded catalog does not contain the exact selected token. |
+        | `CANCELLED` | Operation cancellation before completion. |
+        | `UNSAFE_CONFIG_PATH` | Unsupported target type, symlink, ownership, or unsafe path condition. |
+        | `CONFIG_CHANGED` | Detected concurrent target change prevents a safe commit. |
+        | `CONFIG_WRITE_FAILED` | Staging or pre-commit persistence fails. |
+
+        Report live phase `not_run` with a reason when local validation prevents probing; do not invent a successful live finding.
+
+        ### CLI contract to carry into the artifacts
+
+        ```text
+        points route --harness opencode --source bifrost \
+          --model <one of the two exact tokens> \
+          --config PATH --base-url URL
+
+        points status --harness opencode --config PATH
+
+        points verify --harness opencode --config PATH
+        ```
+
+        Optional JSON output should expose the same facts and finding codes.
+
+        - `route`: performs local validation and writes static configuration; no live credential is needed to write the literal reference.
+        - `status`: reports **observed file state**, not remembered intent, effective session state, or live health.
+        - `verify`: exits zero only when local and live checks pass.
+        - Usage errors: exit `2`.
+        - Refusals/execution/verification failures: exit `1`.
+        - Successful command result: exit `0`.
+        - Machine result goes to stdout; diagnostics go to stderr. JSON mode must not mix human prose into stdout.
+
+        The precise status representation for absent/unmanaged state should be reconciled with the parent Bead’s full UX contract; that detailed prior worker handoff is not present in the saved mission result.
+
+        ---
+
+        ## 5. Verification strategy and TTF partitions
+
+        Add the partition matrix to **`docs/TESTPLAN.md`**, not a new tracking document.
+
+        ### Formal obligations
+
+        Require all of these before product implementation:
+
+        1. `InitConfig` is satisfiable.
+        2. `RoutePre ∧ RouteEffect ⇒ Config'`, without assuming `Config'`.
+        3. `Config ∧ UnrouteEffect ⇒ Config'`.
+        4. Refusal leaves all modeled state unchanged.
+        5. Route/refusal coverage is total for typed requests.
+        6. Route success and refusal are mutually exclusive.
+        7. Verification pass and fail are exhaustive and exclusive.
+        8. Local coherence alone cannot imply full verification success.
+        9. Unexecuted live verification cannot pass.
+        10. Required registration contains the selected default even with an empty optional picker filter.
+        11. Native update frames preserve user/session/unrelated state.
+        12. Exact fixture membership excludes a same-provider unsupported model.
+        13. Reapplying an identical route is semantically idempotent.
+        14. A→B selects B exactly and preserves A’s existing registration.
+        15. Subscription authentication is rejected for every non-Claude harness.
+
+        ### Non-vacuity witnesses
+
+        Record concrete satisfying bindings/traces, not just “no invariant violation”:
+
+        - Successful Sol route.
+        - Successful Astra route.
+        - Sol→Astra switch.
+        - Unsupported same-provider model refusal.
+        - Empty-harness-set refusal.
+        - Missing registration verification failure.
+        - Wrong Responses package failure.
+        - Malformed observation failure.
+        - Locally valid route with missing credential failure.
+        - Locally valid route with timeout failure.
+        - Successful catalog response lacking the selected model.
+        - Local and live success.
+        - Preserved agent model different from the root default.
+        - Preserved unrelated model declaration outside the two-model fixture.
+
+        Use model bounds with at least:
+
+        - Three model atoms: two supported plus one unsupported.
+        - Enough source/protocol/auth valuations to exercise negative branches.
+        - An unchanged user-state sentinel.
+        - Both passing and failing probe outcomes.
+
+        Explore more than one constant valuation where source capabilities are constants. One favorable source valuation is insufficient evidence of refusal coverage.
+
+        ### TTF matrix
+
+        | Partition family | Required distinctions |
+        |---|---|
+        | `R-FIXTURE` | Sol; Astra; unsupported model sharing a served provider; malformed/empty token. |
+        | `R-INPUT` | Missing explicit path/URL; unsupported harness/source; duplicate/conflicting CLI arguments. |
+        | `R-FILE` | Absent target; valid existing target; malformed encoding; wrong managed-container type; unreadable target. |
+        | `R-MERGE` | Missing provider; existing provider; missing selected entry; compatible existing entry; conflicting selected override. |
+        | `R-FRAME` | Agents and maintenance agents; other providers; other model entries; settings siblings; arbitrary unknown declarations; separate files; sessions. |
+        | `R-SWITCH` | A→B; B→A; A→A; switching endpoint; unsupported selection after a successful route. |
+        | `R-WRITE` | Unsafe path; unwritable parent; stage/write/sync/replace failure; cancellation; cooperating concurrent invocations; detected external edit. |
+        | `V-LOCAL` | Every local finding independently; multiple independent findings; no unrelated-agent false positive. |
+        | `V-LIVE` | Missing credential; timeout; cancellation; transport/TLS failure; redirect; 401/403; other status; invalid/oversized catalog; empty catalog; selected model absent/present. |
+        | `V-COMBINE` | Local fail/no request; local pass/live fail; local pass/live pass; no `not_run` success. |
+        | `OUTPUT` | Stable codes; deterministic ordering; stdout/stderr; exit codes; credential/body redaction. |
+
+        Refused operations and pre-commit fault cases must compare **bytes, existence, permissions, and artifact set**, not merely decoded JSON.
+
+        ### Full pyramid
+
+        **Unit**
+
+        - Exact fixture membership.
+        - Pure request validation.
+        - Merge planning and frames.
+        - Finding classification.
+        - URL parsing/catalog derivation.
+        - Phase composition and refusal totality.
+
+        **Filesystem/HTTP integration**
+
+        - `t.TempDir()` with representative native configurations.
+        - `httptest.Server` for authenticated catalog outcomes.
+        - Exact request path and authorization behavior.
+        - No request after blocking local failures.
+        - Injected file-write failures and cancellation.
+        - Snapshot/preservation and concurrency tests.
+
+        **Installed binary**
+
+        Build/install the exact candidate binary into an isolated test location and run:
+
+        ```text
+        route Sol → status → verify
+        route Astra → status → verify
+        route unsupported → assert unchanged
+        ```
+
+        Use a local HTTP fixture for deterministic default acceptance. Assert no writes outside the isolated target and no hidden dependency on the developer’s global configuration.
+
+        **Actual OpenCode**
+
+        For each selected fixture model:
+
+        1. Route into the isolated explicit configuration.
+        2. Start fresh OpenCode work with that configuration.
+        3. Do **not** supply `--model` or use a pinned agent that bypasses the root default.
+        4. Confirm registration and loaded provider package.
+        5. Complete a real tool-capable turn.
+        6. Observe the selected model/provider from OpenCode telemetry.
+
+        **Live identity**
+
+        Perform Sol→Astra using the same target and real endpoint. Correlate fresh-session telemetry with upstream/wire evidence for each model. A successful answer or `/models` membership alone does not establish execution identity.
+
+        Capture the exact OpenCode version and candidate binary identity. Live release gates must fail, not silently skip, when required credentials or evidence are unavailable.
+
+        ---
+
+        ## 6. Bounded artifact implementation plan
+
+        The next documentation/spec implementation mission should edit **only** the five contract paths.
+
+        | Path | Change | Acceptance criteria |
+        |---|---|---|
+        | `docs/spec/points.target.spec.tex` | Raw/coherent split; observation layer; exact model set; registration semantics; factored effects; total refusals; local/live verification; V2 rendering; ownership/commit frames. | Fuzz passes; ProB checks and witness traces cover §5; no proof assumes the property it claims to establish. |
+        | `docs/TESTPLAN.md` | Add named TTF partitions and full Slice 1 pyramid; distinguish pre-commit failure from committed/reporting failure. | Every new operation, finding, and frame maps to a partition and an appropriate test layer. |
+        | `DESIGN.md` | Document selected-file scope, V2 merge boundary, raw observations, registration versus picker filtering, local/live claim boundary, no session control. | No statement implies all OpenCode agents or existing sessions necessarily follow the root default. |
+        | `docs/adr/0001-routing-not-model-setting.md` | Clarify root-default ownership; preserve all named/maintenance agent choices; limit verification claims to managed route/registration. | Remove the overbroad implication that every referenceable user model is certified or rewritten. |
+        | `docs/adr/0004-multi-source-per-harness-routing.md` | Distinguish managed default-route choice from all effective native request routing; record exact model membership in addition to provider capability. | Per-harness operator choice remains; explicit native agent/session choices remain user-owned exceptions, not drift errors. |
+
+        Preserve the ADRs’ original decision history and add dated clarification sections rather than silently rewriting their context.
+
+        ### Required commands/evidence after transcription
+
+        ```text
+        fuzz docs/spec/points.target.spec.tex
+        make spec
+        make check
+        ```
+
+        Additionally, the leader must run ProB using the installed version’s supported Z-loading, model-checking, and assertion-checking options. Persist:
+
+        - Exact command and version.
+        - Finite bounds and constant valuations.
+        - Initialization/state/transition counts.
+        - Exhaustion versus truncation.
+        - Invariant/deadlock/assertion results.
+        - The positive and negative witness traces listed above.
+
+        The repository currently has **no ProB Makefile target**; `make spec` runs fuzz only. Do not report it as model checking. Do not expand this mission’s write set merely to add a runner.
+
+        Later product implementation should deliver the whole thin route/status/verify path through the real CLI, not separate core/catalog/writer milestones. No Go changes are authorized by this design mission.
+
+        ---
+
+        ## 7. Reasoning and rejected alternatives
+
+        ### Why this design
+
+        - Raw observations make corruption and drift representable.
+        - Separate transition effects make proofs meaningful.
+        - Exact model membership prevents provider-level validation from widening the slice.
+        - Minimal registration supports OpenCode without claiming ownership of its whole catalog.
+        - Explicit field frames protect user-authored agents and unrelated declarations.
+        - Local/live separation makes both the exit contract and evidence limits honest.
+        - A single-file operation keeps the first implementation bounded.
+
+        ### Rejected alternatives
+
+        - **Keep verification on `Config`:** failure remains unreachable.
+        - **Add only `ok = 0` examples:** examples do not repair the state space.
+        - **Treat all provider models as selectable:** violates the exact fixture.
+        - **Replace `providers.bifrost.models` wholesale:** deletes user declarations.
+        - **Preserve arbitrary selected-model overrides and still report success:** can send a different model, endpoint, or credential.
+        - **Set title/small/maintenance models to the root default:** violates ownership.
+        - **Call catalog success proof of live execution identity:** confuses advertisement with execution.
+        - **Write a last-selection sidecar:** creates a second authority and enables stale status.
+        - **Port the predecessor script:** its fallback-on-parse-error, title-agent mutation, catalog pruning, and stale transport behavior are explicitly unsuitable.
+
+        ---
+
+        ## 8. Substantive decisions requiring confirmation
+
+        The following are recommendations, **not claims of prior ratification**.
+
+        ### D1 — Meaning and safety policy of `--base-url`
+
+        Recommend that it mean the **full OpenCode API base**, such as:
+
+        ```text
+        https://gateway.example/openai/v1
+        ```
+
+        For this static Bifrost adapter, derive the catalog URL from the same validated base:
+
+        ```text
+        .../openai/v1 → .../v1/models
+        ```
+
+        Reject userinfo, query, fragment, malformed URLs, and unsupported path shapes rather than guessing a second endpoint.
+
+        Confirm the HTTP policy explicitly. The inspected development tooling uses a private-network HTTP gateway. Silently introducing HTTPS-only behavior would change that deployment; silently treating plaintext bearer transmission as harmless would also be wrong. HTTPS with loopback HTTP for tests is the safer default; non-loopback HTTP needs an explicit operator decision.
+
+        ### D2 — Existing route-affecting overrides
+
+        Recommend non-destructive refusal rather than mutation or silent acceptance. Confirm the conservative supported-overlay list before implementation.
+
+        ### D3 — Supported document encoding
+
+        Recommend plain JSON for the first slice, preserving unknown values semantically and rejecting duplicate keys/unsupported JSONC instead of dropping comments or ambiguous values. If JSONC support is required now, it changes the parser/preservation implementation and needs an explicit partition.
+
+        ### D4 — Path creation and commit guarantees
+
+        Recommend an explicit target file with an existing safe parent directory; no implicit global-path discovery or arbitrary directory-tree creation. Confirm this and the pre-commit/post-commit distinction before promising universal “failure leaves bytes unchanged.”
+
+        These decisions do not alter the ratified fixture, ownership, or live-verification requirements.
+
+        ### Follow-up for the leader
+
+        `docs/spec/points.fleet.spec.tex` still models forcing side/agent requests to the selected model. It conflicts with the authoritative target’s user-owned-agent policy and is outside this mission’s write set. Track its reconciliation with `discovered-from:points-yy5.1.4`; do not silently expand this artifact update.
+
+        ---
+
+        ## Evidence returned
+
+        | Criterion | Status | Evidence |
+        |---|---|---|
+        | Contract and recorded ratified product inputs read | Pass | Mission 017 contract; mission 009 results and reflection, paths above. |
+        | Current architecture/spec/code reconciled | Pass | Target spec; `DESIGN.md`; ADRs; `internal/doc.go`; `cmd/points/main.go`; `cmd/points/main_test.go`. |
+        | V2 field and override behavior inspected | Pass | Repository live-check scripts and OpenCode docs; external checkout `4617210822bdbb31e5749751afbfb4584ccedac8`, especially `packages/schema/src/config/provider.ts`, `packages/schema/src/config/model.ts`, and `packages/core/src/config/plugin/provider.ts`. This is source evidence, not shipped-harness acceptance. |
+        | Existing target spec type-check baseline | Pass | `fuzz docs/spec/points.target.spec.tex` completed successfully with no output. |
+        | Repository baseline identified | Pass | `7a24bc7c7566ba9235d53f7ff3922e85b69a1ba0`. |
+        | Read-only execution | Pass | No edits or mutations performed; `git status --short` returned empty before and after inspection. |
+        | Direct hosted Bead reconciliation | Unresolved | Read-only `bd` command denied; leader must compare current Bead with this result. |
+        | Changed-spec fuzz/ProB verification | Unresolved | Proposal only; no changed files exist. Must precede product implementation. |
+        | Product/harness/live acceptance | Unresolved | Not executed by this design mission; required strategy specified above. |
+
+        **Handoff:** persist this proposal, resolve D1–D4 against the current Bead, obtain the independent evaluator’s reflection, then dispatch a bounded artifact-writing mission. Do not interpret the successful baseline fuzz run as verification of the proposed design.
+    - mission: m-2026-10-18-018
+      round: 2
+      created_at: "2026-10-18T18:35:56Z"
+      author: gstack-architect
+      verdict: pass
+      confidence: 0.96
+      files_changed: []
+      evidence:
+        - name: Session/mission correlation validated by extract-subagent-result.sh against exact mission metadata
+          status: pass
+        - name: Wrong mission-017 session was rejected for expected mission 018
+          status: pass
+        - name: Correct mission-018 artifact contains exact backup/warning and two-file state-machine sections
+          status: pass
+        - name: Leader reconciled ratified D1-D4 current Beads against the mission contract
+          status: pass
+      prose: "## Worker result\n\n```yaml\nmission: m-2026-10-18-018\nround: 1\nauthor: gstack-architect\nticket: points-yy5.1.4\nresult_type: correction_design\nfiles_changed: []\nimplementation_authorized: false\nevaluation: pending_independent_evaluator\n```\n\n# Recommended design\n\nRetain mission 017’s raw/coherent state separation, exact two-model fixture, OpenCode V2 rendering, registration/picker distinction, local-plus-live verification, and agent/session preservation.\n\nReplace its conflict-refusal proposal with **detect → snapshot → stage → publish backup → commit config → report**:\n\n- Conflicting Bifrost routing overlays are corrected, not rejected merely because they exist.\n- Before correction, save the original configuration’s exact bytes and POSIX permission mode to **`<config-path>.points.bak`**.\n- Backup publication is exclusive: an existing entry at that pathname causes refusal; never overwrite, reuse, rotate, or silently delete it.\n- The backup must be durably published before the configuration commit.\n- The configuration has one atomic replacement point. There is **no atomic transaction covering both directory entries**.\n- Before config commit, failures preserve the original config. After commit, durability, cleanup, cancellation, or reporting failures must explicitly report that the config was committed; they must not claim rollback.\n- Non-loopback HTTP requires a fresh **`--allow-insecure-http`** on each command that authorizes such a route or sends credentials. It never disables TLS verification or enables redirects.\n- Slice 1 accepts strict JSON and requires an existing safe parent directory. It does not migrate JSONC, create parents, implement backup rotation, or add a recovery daemon/journal.\n\n## 1. Authority and reconciliation\n\nThe fixed rulings are recorded in:\n\n- `.punt-labs/ethos/missions/m-2026-10-18-018/contract.yaml:20-30`\n- `.punt-labs/ethos/missions/m-2026-10-18-017/contract.yaml:21-31`\n- `.punt-labs/ethos/missions/m-2026-10-18-017/results.yaml`\n\n**Evidence limitation:** direct `bd ready --json` / `bd show points-yy5.1.4 --json` access was denied. I used the leader-authored mission contract’s transcription of the operator rulings. The leader/evaluator must confirm that transcription against the current Beads before accepting the artifact. I did not claim or update either issue.\n\nThe repository remains a scaffold:\n\n- `cmd/points/main.go:52-54` returns “not implemented” for the relevant commands.\n- `internal/doc.go` establishes package boundaries, not an implemented transaction framework.\n- The target specification still has invariant-bearing `Config` inside `VerifyFail`, making that failure unreachable.\n- Its OpenCode section still describes the old `provider.options`, `small_model`, and singular `agent` representation.\n- `docs/TESTPLAN.md:25-26` currently promises too much for interrupted operations. It must distinguish config preservation before commit from committed-but-report-failed outcomes and crash residue.\n\nExisting architecture supports this correction: ADR-0001 gives points routing/default ownership; ADR-0002 excludes a daemon; ADR-0003 separates pure decisions from delivery; ADR-0004 makes route selection operator-owned.\n\n# Reasoning\n\nA routing command must actually establish the requested route. Preserving an overriding endpoint, auth header, package, or request-body model can silently defeat the command. Conversely, replacing those fields without preserving the original would discard recoverable user state.\n\nA full-file, exclusive backup provides straightforward recovery without introducing a points state database. A fixed backup pathname makes collision handling deterministic and prevents “latest backup” selection mistakes.\n\nTwo adjacent files cannot be made atomically visible as a pair using ordinary filesystem operations. The correct contract is therefore **ordered publication with a single config commit point**, not a fictitious two-file atomic transaction.\n\n# 2. CLI, endpoint, and verification contract\n\n## Commands\n\n```text\npoints route --harness opencode --source bifrost --model MODEL \\\n  --config PATH --base-url URL [--allow-insecure-http] [--json]\n\npoints status --harness opencode --config PATH [--json]\n\npoints verify --harness opencode --config PATH \\\n  [--allow-insecure-http] [--json]\n```\n\nThe fixture is exactly:\n\n```text\nbedrock/gpt-5.6-sol\nopenai/gpt-6-astra\n```\n\nA served provider does not make another model admissible. Membership is checked by exact model ID.\n\n`route` is an offline config operation. It writes the literal `{env:BIFROST_VK}` and does not resolve credentials or fetch a catalog. `verify` resolves the credential and performs bounded authenticated live verification. `status` does neither.\n\n### Endpoint meaning\n\nDefine `--base-url` as the **Bifrost deployment root**, optionally including a deployment prefix:\n\n```text\nroot:       https://gateway.example/prefix\nOpenCode:   https://gateway.example/prefix/openai/v1\ncatalog:    https://gateway.example/prefix/v1/models\nResponses:  https://gateway.example/prefix/openai/v1/responses\n```\n\nRemove one optional trailing slash during canonicalization. Do not silently strip a supplied `/openai/v1` or `/v1/models`; report `E_BASE_URL_INVALID` with the documented root-URL requirement.\n\nAccept only an absolute HTTP(S) URL with a nonempty hostname and valid optional port. Reject userinfo, query, fragment, control characters, backslashes, dot-segment paths, and encoded path separators/dot-segment ambiguity. Never echo a rejected raw URL containing possible credentials.\n\n`verify` derives the deployment root only from a structurally valid managed `settings.baseURL` ending in `/openai/v1`. It does not substitute a default gateway or accept a second endpoint flag that could probe somewhere other than the observed route.\n\n### HTTP permission\n\n| Transport | Route | Verify |\n|---|---|---|\n| HTTPS | Normal | Normal TLS verification |\n| Literal loopback HTTP | Normal | Normal |\n| `localhost` HTTP | Normal | Dial only loopback addresses |\n| Other HTTP, no opt-in | `E_INSECURE_HTTP` before writes | `E_INSECURE_HTTP`, no request |\n| Other HTTP, opt-in | Allowed with warning | Allowed with warning |\n\nLoopback means parsed IP loopback—IPv4 `127.0.0.0/8`, IPv6 `::1`, including correctly parsed mapped loopback—or the exact case-normalized hostname `localhost`, optionally ending in one DNS root dot. Do not grant an exemption to arbitrary DNS names merely because they currently resolve to loopback.\n\nFor points’ live HTTP client:\n\n- No redirects, including same-origin redirects.\n- No retries.\n- Ten-second total request deadline, including DNS and body consumption.\n- Maximum four MiB catalog body.\n- No environment-derived proxy.\n- Normal certificate and hostname verification.\n- No credential or response-body dumps in diagnostics.\n- `localhost` resolution must not result in a non-loopback connection.\n\n`--allow-insecure-http` is invocation-scoped consent, not persisted metadata. A later `verify` requires it again. `status` can report an insecure route without requiring consent because it sends no credentials.\n\n**Boundary:** the no-redirect guarantee applies to requests made by points. Writing an OpenCode endpoint does not itself change OpenCode’s HTTP redirect implementation.\n\n### Findings\n\nRetain mission 017’s local/live distinction. Add or pin these codes:\n\n| Code | Meaning |\n|---|---|\n| `E_BASE_URL_INVALID` | Unsupported or ambiguous endpoint |\n| `E_INSECURE_HTTP` | Required HTTP opt-in missing |\n| `W_INSECURE_HTTP` | Non-loopback HTTP explicitly permitted |\n| `E_CONFIG_FORMAT` | JSONC, duplicate keys, malformed JSON, or non-object root |\n| `E_CONFIG_SHAPE` | Relevant existing containers have incompatible types |\n| `E_PARENT_MISSING` / `E_PATH_UNSAFE` | Unsafe destination boundary |\n| `E_WRITE_BUSY` | Cooperating writer owns parent-directory lock |\n| `E_BACKUP_EXISTS` | Backup pathname already exists |\n| `E_BACKUP_WRITE` | Backup staging/publication/durability failure |\n| `E_CONFIG_CHANGED` | Config changed since snapshot |\n| `E_CONFIG_WRITE` | Config staging/publication failure |\n| `E_CANCELLED` | Cancellation before config commit |\n| `E_CLEANUP` | Cleanup incomplete; residual artifacts listed |\n| `E_DURABILITY` | Config committed, directory durability confirmation failed |\n| `E_REPORT` | Result delivery failed; commit state remains authoritative |\n| `W_ROUTE_OVERWRITE` | Conflicting routing overlays were corrected after backup |\n| `E_LIVE_REDIRECT` | Live endpoint returned a redirect |\n| `E_CREDENTIAL_MISSING` | Required environment credential unavailable |\n| `E_LIVE_TIMEOUT`, `E_LIVE_AUTH`, `E_LIVE_UNREACHABLE` | Distinct live failures |\n| `E_LIVE_CATALOG`, `E_LIVE_MODEL_ABSENT` | Invalid catalog or exact model absent |\n\nInvalid CLI syntax/unsupported command combinations exit `2`; operational refusal or verification failure exits `1`; successful operation, including an idempotent no-op, exits `0`. Warnings alone do not change success to failure.\n\n`verify` passes only when local coherence and the live exact-model check both pass. A blocking local failure produces an explicit live-skipped result, never an invented live pass.\n\n# 3. Rendering, ownership, and conflict classification\n\n## Canonical selected route\n\nFor selected model `M` and deployment root `R`, write:\n\n```json\n{\n  \"model\": \"bifrost/M\",\n  \"providers\": {\n    \"bifrost\": {\n      \"package\": \"@opencode/ai/providers/openai-compatible/responses\",\n      \"env\": [\"BIFROST_VK\"],\n      \"settings\": {\n        \"baseURL\": \"R/openai/v1\",\n        \"apiKey\": \"{env:BIFROST_VK}\"\n      },\n      \"models\": {\n        \"M\": {\n          \"modelID\": \"M\",\n          \"disabled\": false,\n          \"capabilities\": {\n            \"tools\": true\n          }\n        }\n      }\n    }\n  }\n}\n```\n\nThis is a merge skeleton, not permission to replace enclosing objects. Do not invent context/output limits or a picker pattern. Register the selected model without deleting previously registered models.\n\nThe inspected OpenCode source confirms that provider, model, and variant overlays are distinct, and that model overrides are applied late:\n\n- `packages/schema/src/config/provider.ts:31-100`\n- `packages/core/src/config/plugin/provider.ts:54-159`\n- `packages/ai/src/providers/openai-compatible-responses.ts:49-60`\n\n## Normalization boundary\n\nUse one pure normalization function for route planning and local verification. It returns:\n\n```text\nnewDocument\nchangedPaths\nconflictPaths\n```\n\nPaths are RFC 6901 JSON pointers, sorted lexicographically by UTF-8 bytes.\n\nNormalize the following within `providers.bifrost`:\n\n1. Set provider `package`, `env`, `settings.baseURL`, and `settings.apiKey` to the canonical values.\n2. Remove provider `canonical`, preventing inheritance from another provider.\n3. Remove model-level `package`, `settings.baseURL`, and `settings.apiKey` overrides from Bifrost model declarations; they inherit the selected provider route.\n4. Remove corresponding endpoint/auth settings from declared variants.\n5. Remove route/auth-control headers at provider, model, and variant scope, including nested settings header maps:\n   - Case-insensitive `authorization`, `proxy-authorization`, `host`, `api-key`, `x-api-key`, `openai-organization`, `openai-project`, `x-provider-api-keys`.\n   - Case-insensitive prefixes `x-bf-` and `x-bifrost-`.\n6. Remove explicit request-body `model` overrides at those scopes, including `settings.body.model` and legacy `settings.extraBody.model`.\n7. Remove `settings.provider` overrides at those scopes; do not allow a retained overlay to redefine transport identity.\n8. Set the selected declaration’s `modelID=M`, `disabled=false`, and `capabilities.tools=true`.\n\nPreserve non-routing header/body/settings leaves. Preserve variant IDs, ordering, and non-routing options. Preserve unselected declarations’ model identities, metadata, limits, capabilities, and disabled state. In particular, do not reinterpret an unselected declaration’s `modelID` alias as an agent pin that points owns.\n\nAbsent containers may be created. A relevant container that is present but has the wrong type is a shape refusal, not permission to destroy its contents. Do not prune pre-existing empty containers merely for formatting.\n\n### What triggers a backup?\n\nA conflict is an **existing routing/registration value that normalization replaces or removes**, excluding the root default-model assignment.\n\nConsequently:\n\n- Adding missing route fields or a missing selected registration is not a conflict.\n- Repeating an already canonical selection is not a conflict.\n- Changing only the root default from fixture A to fixture B is not a conflict.\n- Changing an existing endpoint, credential reference, package, selected registration identity, or disabling override is a conflict.\n- Removing a route-affecting header/body/model/variant override is a conflict.\n- An identical existing canonical value is not a conflict.\n- Missing config implies no conflict and no backup.\n\n`backupRequired = conflictPaths ≠ ∅`.\n\nAfter normalization, the selected route must satisfy local coherence. If it does not, fail before staging; never write a config and hope live verification repairs the design.\n\n### Preservation frame\n\nNever mutate:\n\n- `agents` or any per-agent model, including maintenance agents;\n- agent files, sessions, selected variants, history, or approvals;\n- other provider declarations;\n- unrelated root fields, MCP, permissions, commands, skills, LSP, formatter, or CLI preferences;\n- unselected model metadata outside the routing-overlay rules above.\n\nUnrelated JSON is preserved semantically, including exact numeric values; do not round-trip numbers through `float64`. Whole-file formatting may change on a real commit. An idempotent route does **not** reformat the file or change its mtime.\n\nLocal verification is scoped to the explicit file and selected route. It must not claim to have evaluated OpenCode’s entire layered/session-effective configuration.\n\n# 4. Exact backup and warning policy\n\n## Backup pathname and content\n\nLet `P` be the absolute, validated config pathname:\n\n```text\nB = P + \".points.bak\"\n```\n\nExample:\n\n```text\n/home/operator/.config/opencode/opencode.json.points.bak\n```\n\nNo timestamps, numeric suffixes, content-hash reuse, automatic rotation, or overwrite flag.\n\nA successful conflict correction leaves:\n\n```text\nP = newly rendered config\nB = exact pre-operation bytes of P\n```\n\nThe backup preserves the original POSIX permission bits. It is a copy, not a hard link to the original config inode. It does not promise preservation of timestamps, inode numbers, ACLs, or extended attributes.\n\nThe new config preserves the original supported permission mode. A newly created config is mode `0600`.\n\nThe bounded supported metadata contract is an owner-controlled regular file with owner read/write, no executable/special bits, and no group/other write permission. Extended ACL configurations that cannot be shown to satisfy the same access restriction must be rejected, not silently weakened.\n\nThe original may contain credentials. Backups copy those bytes intentionally; points must never interpolate a new credential value into either artifact or print the original contents.\n\n## Exclusive collision behavior\n\nIf **anything** occupies `B`—regular file, same-content file, symlink, dangling symlink, directory, or special file—return `E_BACKUP_EXISTS` when a backup is required.\n\n- Do not follow it.\n- Do not compare-and-reuse it.\n- Do not truncate it.\n- Do not choose another name.\n- Do not change `P`.\n\nAn existing backup does not block a true no-op or a non-conflicting route that requires no backup. Those operations leave it untouched.\n\n## Warning\n\nEmit exactly one overwrite warning for a committed conflict correction:\n\n```text\nwarning[W_ROUTE_OVERWRITE]: replaced Bifrost routing overrides; backup=\"<B>\"; paths=<sorted JSON-pointer array>\n```\n\nPaths and filenames use JSON escaping in human output to prevent terminal-control injection. Never print old or new values.\n\nFor JSON output, place the warning in the result’s `warnings` array; do not duplicate human warnings on stderr.\n\nRequired result fields:\n\n```text\noutcome: unchanged | committed | refused | failed\ncommitted: boolean\ndurability: not_applicable | confirmed | uncertain\nconfig_path\nbackup_path: string | null\nwarnings[]\nfindings[]\nresidual_artifacts[]\n```\n\n`backup_path` identifies a backup created by this operation, not an unrelated pre-existing backup.\n\nHuman mode writes warnings/errors to stderr and successful result text to stdout. Emit warnings before the final success line, after commit. If reporting fails, do not roll back.\n\nPre-commit failure does not emit `W_ROUTE_OVERWRITE`, because nothing was overwritten. If cleanup leaves a published backup, report its pathname as a residual artifact instead.\n\n## Operator rollback\n\nRollback is explicitly manual in Slice 1:\n\n1. Stop competing editors/points invocations.\n2. Inspect the backup and current config without publishing secrets.\n3. If current config is still the result being reversed, restore the backup bytes and mode through a sibling temporary file and atomic replacement of `P`.\n4. Retain the backup until recovery is confirmed.\n5. Archive/remove the backup intentionally before a future conflicting route.\n\nDo not implement automatic restore based only on the presence of `.points.bak`; it may belong to an earlier successful operation.\n\n# 5. Safe paths and concurrency\n\nRequire:\n\n- Existing immediate parent directory; no implicit `mkdir`.\n- No symlink traversal in the destination path.\n- Immediate parent owned by the effective user and not group/other writable.\n- Ancestors controlled by that user or root and not writable by untrusted users.\n- Existing config is a regular file owned by the effective user, with supported mode and link count one.\n- No device, FIFO, socket, directory, or symlink targets.\n- No reliance on path-string checks followed by unrestricted opens.\n\nUse a validated directory descriptor and descriptor-relative operations. Verify identity and metadata on opened objects, not only a prior pathname `stat`.\n\nSerialize cooperating points writers with a **nonblocking advisory exclusive lock on the parent-directory descriptor**. This adds no persistent lock-file artifact and also handles same-directory path aliases. Contention returns `E_WRITE_BUSY`.\n\nKeep the lock from snapshot through commit and cleanup. Read operations acquire a shared lock only while taking their file snapshot; do not hold it during network verification.\n\nImmediately before config commit, revalidate the target’s existence, identity, bytes, and mode against the snapshot. A detected external edit yields `E_CONFIG_CHANGED`.\n\n**Concurrency limit:** ordinary replacement cannot provide compare-and-swap against arbitrary non-cooperating editors. The guarantee assumes external writers do not race the final check/commit window. Same-UID hostile mutation and unsupported filesystem locking semantics are outside the supported transaction contract; do not advertise protection against them.\n\n# 6. Two-file state machine\n\nThere are two persistent result artifacts, config `P` and optional backup `B`. Temporary staging files are additional transient artifacts, not hidden commits.\n\nUse exclusive sibling staging files:\n\n```text\n.<basename>.points-config.<nonce>.tmp\n.<basename>.points-backup.<nonce>.tmp\n```\n\nA nonce is 128 random bits encoded as 32 lowercase hex digits. Tests inject the nonce source. Retry exclusive creation at most 32 times; then return a staging failure. Public artifact naming and decisions do not depend on clock time or randomness.\n\n| State | Persistent state | Next action |\n|---|---|---|\n| `Observed` | Original `P`; original namespace | Validate request, path, JSON and shape; acquire snapshot under lock |\n| `Planned` | Unchanged | Normalize; calculate sorted conflicts; check backup collision |\n| `NoOp` | Unchanged | Return `unchanged`; no stages, backup, chmod, or formatting |\n| `Staged` | Unchanged | Fully write config stage and, if required, backup stage; set modes; sync files |\n| `BackupPublished` | Original `P`; new exact backup `B` | Publish backup exclusively; sync parent; remove backup staging name; sync cleanup |\n| `ReadyToCommit` | Original `P`; optional durable `B` | Revalidate target and cancellation |\n| `ConfigCommitted` | New `P`; optional durable `B` | Config publication has succeeded; never restore automatically |\n| `Durable` | New `P`; optional durable `B` | Parent-directory sync succeeded |\n| `Reported` | Same | Deliver warnings/result; release resources |\n| `Aborted` | Original `P`; possibly reported cleanup residue | Return nonzero with `committed=false` |\n| `CommittedFailure` | New `P`; optional `B`/residue | Return nonzero with `committed=true` |\n\n### Publication operations\n\n**Backup publication:** create `B` by an atomic no-replace link from its fully written, synced backup staging inode. This is a temporary link to the **copy**, not to original `P`. If the filesystem cannot support the required exclusive publication and sync semantics, fail; do not fall back to overwriting or streaming directly into `B`.\n\nAfter linking, sync the parent directory before proceeding. Unlink the backup stage and sync the parent again.\n\n**Existing config:** atomic same-directory rename of the config stage over `P` is the config commit point.\n\n**Initially absent config:** exclusive no-replace publication of the config stage as `P` is the config commit point. Do not overwrite a concurrently created file.\n\nAfter config publication, sync the parent directory. Remove any remaining config staging link and account for cleanup failure explicitly.\n\n### Failure and cancellation rules\n\n- Any validation/refusal before staging leaves the namespace untouched.\n- Any staging, backup-publication, backup-sync, target-revalidation, or pre-commit cancellation failure leaves original `P` intact.\n- On pre-commit abort, remove stages and a backup **created by this invocation**, only after checking artifact identity. Never remove a pre-existing entry or a replacement created by another actor.\n- If cleanup fails, return `E_CLEANUP` plus the original failure and exact residual paths. Config remains unchanged; “no files changed” would be false.\n- Cancellation observed before the config publication prevents commit.\n- Cancellation racing with successful publication is a committed outcome. The syscall result decides; cancellation cannot retroactively undo it.\n- After config publication, attempt durability/cleanup even if the context is cancelled.\n- A failed final directory sync yields `committed=true`, `durability=uncertain`, `E_DURABILITY`.\n- Reporting failure leaves the committed config and backup intact. Try to report `E_REPORT` on the remaining stream; if both streams are unavailable, only a nonzero exit may be observable.\n- Never automatically restore after config commit.\n\n### Crash guarantee\n\nProcess death can leave complete staging files or a published backup with the old config. Ordinary errors and catchable cancellation permit cleanup; `SIGKILL` and power loss do not.\n\nTherefore:\n\n- Before config commit, `P` remains old.\n- After the atomic config publication, readers see an entire old or new file, never a streamed partial config.\n- Before final directory sync, crash durability of the latest config publication is uncertain.\n- A successfully completed conflict correction has a synced backup preceding the synced config publication.\n- No startup auto-recovery or stale-file deletion is included. A leftover `B` causes deterministic collision refusal on the next conflict.\n\n# 7. Formal delta to mission 017\n\nRetain the proposed structure:\n\n1. `RawConfig` / `ObservedConfig` can represent malformed, incomplete, and incoherent observations.\n2. `Config` adds coherence predicates; it is not the input universe of verification.\n3. `RoutePre` and `RouteEffect` are factored.\n4. The selected registration is separate from the picker view.\n5. Exact fixture membership is stronger than provider membership.\n6. Local and live findings are separate observations.\n7. User-owned agent/session state is represented by frame conditions, not normalized to the default.\n\nAdd a filesystem transaction model with:\n\n```text\ndisk             : Path ⇸ FileImage\noriginal         : optional FileImage\ncandidate        : FileImage\nconfigPath       : Path\nbackupPath       : Path\nownedStages      : ℙ Path\ncreatedBackup    : Bool\nconflicts        : ℙ JSONPointer\nphase            : Phase\ncommitted        : Bool\ndurability       : Durability\nreportState      : ReportState\nlockHeld         : Bool\n```\n\n`FileImage` includes bytes, permission mode, ownership, and an abstract identity token. Model symlink/special-file collisions separately from valid regular-file images.\n\nAdd operations corresponding to the state table, including:\n\n- `PlanConflict`, `PlanNoConflict`, `PlanNoOp`;\n- `Stage`, `PublishBackup`, `ConfirmBackupDurable`;\n- `CommitExisting`, `CommitAbsent`;\n- `AbortClean`, `AbortCleanupFail`;\n- `ConfirmConfigDurable`, `DurabilityFail`;\n- `ReportOk`, `ReportFail`, `Crash`.\n\n### Required invariants/theorems\n\n- **Backup-before-overwrite:** a committed conflict correction has a preceding durable backup whose bytes and mode equal the snapshot.\n- **Exclusive backup:** no transition replaces an existing backup entry.\n- **Pre-commit config preservation:** before commit, `P` equals the original image or remains absent.\n- **Atomic config image:** `P` is old or complete candidate, never partial staging content.\n- **Monotonic commit:** once true, `committed` never becomes false.\n- **Reporting frame:** reporting transitions do not change disk or logical route state.\n- **Cleanup ownership:** abort removes only identities created by that transaction.\n- **Unrelated-files frame:** outside `P`, newly created `B`, and owned stages, disk is unchanged.\n- **User-state frame:** agent/session/unrelated JSON projection is unchanged by normalization.\n- **Insecure-request authorization:** a non-loopback HTTP request carrying credentials implies invocation opt-in.\n- **Redirect refusal:** a redirect response cannot produce another credential-bearing request.\n- **Idempotence:** canonical input plus identical selection produces `NoOp`.\n- **Selected-route establishment:** `RoutePre ∧ RouteEffect` establishes selected-route coherence without assuming `Config′` in the theorem’s hypothesis.\n\nDo not require arbitrary observed user state to become globally coherent. Prove the selected managed projection and preserve the rest.\n\nReplace the old all-errors-no-op claim with:\n\n```text\nrefusal                         ⇒ no filesystem mutation\nordinary failure before commit ⇒ original config preserved\nfailure after commit            ⇒ committed state reported honestly\ncrash                           ⇒ atomic config image; residue/durability qualified\n```\n\nA published backup changes the filesystem but does not advance `routeVia` or `model`. The logical route transition occurs at config commit, not backup publication or successful printing.\n\n# 8. Tests and acceptance criteria\n\nUse named TTF partitions, not one broad “atomic write” test.\n\n| Partition | Required assertion |\n|---|---|\n| `Conflict.None` | No backup for missing fields, canonical values, or root-default-only switch |\n| `Conflict.Provider` | Endpoint/package/auth/canonical corrections each trigger backup |\n| `Conflict.ModelVariant` | Late model/variant routing overrides cannot defeat selected route |\n| `Conflict.Headers` | Case variants and all listed routing headers handled; unrelated headers preserved |\n| `Conflict.Body` | Body-model overrides corrected; unrelated body/settings preserved |\n| `Conflict.Preservation` | Agents, maintenance pins, sessions, other providers and model metadata unchanged |\n| `Backup.Exact` | Original whitespace, trailing newline, Unicode, numeric lexemes and mode preserved byte-for-byte |\n| `Backup.Collision` | File, same-content file, directory, symlink and dangling symlink all refuse without mutation |\n| `Backup.Secrets` | Old secrets may exist only in original/backup; no diagnostics expose them |\n| `JSON.Strict` | Comments, trailing commas, nested/escaped duplicate keys, multiple documents and non-object roots refuse |\n| `Path.Safe` | Missing parent, symlink components, unsafe ownership/modes, hardlinks and special files refuse |\n| `Write.StageFaults` | Create/write/short-write/chmod/sync/close failures preserve original |\n| `Write.BackupFaults` | Link/parent-sync/unlink failures never allow config commit |\n| `Write.CommitFaults` | Rename/no-replace failure leaves original; owned backup cleanup tested |\n| `Write.PostCommit` | Directory-sync/report/cleanup failure keeps new config and reports `committed=true` |\n| `Cancel.Boundaries` | Inject cancellation before/after every transition and at commit race |\n| `Crash.Boundaries` | Subprocess kill checkpoints expose only allowed old/new images and residue |\n| `Concurrency.Cooperating` | Two writers serialize or return busy; no lost update |\n| `Concurrency.External` | Pre-commit edit detected; pre-existing/replaced artifacts never deleted |\n| `HTTP.Policy` | HTTPS, literal loopback, localhost, private/public HTTP, opt-in and no-opt-in |\n| `HTTP.Redirect` | All redirect classes refused; destination receives zero requests/credentials |\n| `HTTP.Bounds` | Timeout, oversized/malformed/empty catalog, auth failure, absent exact model |\n| `Output.Warning` | One stable warning, sorted paths, escaped filenames, no values |\n| `Output.EPIPE` | Broken stdout/stderr after commit does not roll back |\n| `Repeat.NoOp` | Second identical route preserves bytes, inode/mtime and artifact count |\n| `Switch.AB` | Both exact fixture models work through route → status → verify |\n\n### Pyramid\n\n**Pure tests:** URL normalization/classification, exact fixture membership, JSON-pointer sorting, normalization/conflict classification, preservation projections, result-state mapping.\n\n**Filesystem/HTTP integration:** real temporary files and `httptest` servers; injected syscall failures; complete transaction ordering and cleanup evidence; no live vendors.\n\n**Installed binary:** isolated home/config directory, both fixture models, conflict backup/warning, backup collision, HTTP consent, live redirect refusal, unchanged-file assertions, and post-commit reporting failure.\n\n**Actual OpenCode:** generated config must load and complete a tool-using turn. Capture effective package, selected model identity, and wire/telemetry evidence for A→B switching. A successful answer or `/models` response alone does not prove generation used the intended model.\n\n### Formal acceptance\n\nBefore product implementation:\n\n- `fuzz docs/spec/points.target.spec.tex` passes.\n- ProB invariant and assertion checks pass.\n- Reachable witnesses exist for every transaction phase, refusal family, cleanup residue, post-commit failure, malformed observation, and `VerifyFail`.\n- Positive and negative witnesses establish that conflict detection, backup necessity, and HTTP permission are not vacuous.\n- A successful operation exists for each fixture model.\n- Removing backup-before-commit or opt-in guards produces counterexamples.\n- Model-check bounds, command lines, reports, and explored-state counts are retained by the leader.\n\nNo changed-spec verification or executable test result is claimed by this read-only mission.\n\n# 9. Rejected alternatives\n\n- **Keep refusing route conflicts:** contradicts the operator decision.\n- **Overwrite without backup:** loses recoverability.\n- **Replace entire Bifrost/provider objects:** destroys unrelated declarations and options.\n- **Rename original config to backup first:** creates a missing-config window.\n- **Write directly into the final backup:** exposes a partial backup and confuses recovery.\n- **Overwrite or reuse an existing backup:** destroys provenance or prior recovery state.\n- **Timestamp/numbered rotation:** unnecessary policy and nondeterministic artifact selection.\n- **Claim atomicity for both files:** unsupported by the chosen filesystem interface.\n- **Rollback after reporting or directory-sync failure:** can overwrite a valid committed result or a later edit.\n- **Persist insecure-HTTP consent in OpenCode config:** adds ownership/state and lets later credential transmission inherit stale consent.\n- **Follow “safe” redirects:** unnecessarily widens credential destinations.\n- **JSONC conversion or implicit parent creation:** expands the ratified slice.\n- **Persistent journal/recovery service:** unnecessary for this bounded single-config writer.\n\n# 10. Bounded implementation plan\n\n## Formal predecessor — current issue\n\nModify only the mission’s declared artifact paths:\n\n1. **`docs/spec/points.target.spec.tex`**  \n   Integrate mission 017’s refactor and this transaction/transport correction.  \n   **Acceptance:** named predicates and operations type-check; ProB witnesses and counterexample obligations above are satisfied.\n\n2. **`docs/TESTPLAN.md`**  \n   Add the named partitions and correct the unconditional interruption/rollback promises.  \n   **Acceptance:** every new operation/failure phase maps to a named test obligation at the appropriate layer.\n\n3. **`DESIGN.md`**  \n   Document explicit-file scope, V2 representation, backup publication versus config commit, per-invocation HTTP consent, and filesystem/concurrency assumptions.  \n   **Acceptance:** no claim of pairwise atomicity, global-effective verification, or post-commit rollback remains.\n\n4. **`docs/adr/0001-routing-not-model-setting.md`**  \n   Clarify routing-overlay normalization versus protected agent/model-choice state.  \n   **Acceptance:** ownership boundaries match the normalization table and preservation frame.\n\n5. **`docs/adr/0004-multi-source-per-harness-routing.md`**  \n   Record operator-controlled endpoint selection and the approved backup-overwrite/HTTP policy as the concrete Slice 1 refinement.  \n   **Acceptance:** no conflict-refusal decision remains presented as the ratified design.\n\nThe leader assigns edits to `gstack-implementer`, then independent evaluation to `gstack-reviewer`. This result does not authorize bypassing formal verification.\n\n## Subsequent thin product slice\n\nUse the established package boundaries; do not build a general transaction framework first:\n\n- `cmd/points/main.go`\n- `cmd/points/main_test.go`\n- `internal/route/opencode.go`\n- `internal/route/opencode_test.go`\n- `internal/harness/opencode.go`\n- `internal/harness/opencode_test.go`\n- `internal/harness/transaction.go`\n- `internal/harness/transaction_test.go`\n- `internal/verify/opencode.go`\n- `internal/verify/opencode_test.go`\n- `tests/e2e/opencode_test.go`\n- `tests/acceptance/opencode_test.go`\n\n**Acceptance:** first get the real binary’s route → status → local/live verify path running against an isolated local fixture; then widen that same path with backup conflicts and fault partitions. Require `make check`, tagged executable acceptance, and actual-OpenCode/live-identity evidence before declaring the product slice complete.\n\n## Evidence handoff\n\n| Criterion | Status | Evidence |\n|---|---|---|\n| Read governing spec and architecture | Complete | Target spec, DESIGN, ADRs 0001–0007, TESTPLAN, CLI scaffold inspected |\n| Consume mission 017 result | Complete | Saved contract/results at the paths cited above |\n| Consume ratified decisions | Contract transcription read; direct Beads confirmation outstanding | Mission 018 contract line 30; Beads shell denied |\n| Exact backup/warning/transaction correction | Supplied | Sections 3–7 |\n| TTF and bounded artifact plan | Supplied | Sections 8–10 |\n| Files/Git/Ethos/PR mutations | None | Read-only inspection; denied shell request not retried through another mechanism |\n| Changed-spec/model-check/test evidence | Not run | No files changed; future acceptance gates explicitly identified |\n\n**Leader:** persist the complete correction design, not only its summary. The evaluator should assess it and author the reflection independently.\n"

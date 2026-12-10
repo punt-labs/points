@@ -1,0 +1,121 @@
+results:
+    - mission: m-2026-08-29-017
+      round: 1
+      created_at: "2026-08-29T17:09:44Z"
+      author: adb
+      verdict: pass
+      confidence: 0.9
+      files_changed:
+        - path: .bin/prune-plugin-cache-versions.sh
+          added: 117
+          removed: 0
+        - path: .bin/README.md
+          added: 1
+          removed: 0
+      evidence:
+        - name: shellcheck -x -P SCRIPTDIR .bin/prune-plugin-cache-versions.sh
+          status: pass
+        - name: make lint (shellcheck on .bin/ + markdownlint on CLAUDE.md)
+          status: pass
+        - name: make check (check-catalog-pins target fails — pre-existing stale z-spec pin in .docs/projects-catalog.md, confirmed identical on origin/main, outside .bin write-set, tracked separately on chore/fix-catalog-pin-and-agent-tools)
+          status: fail
+        - name: end-to-end fixture test — preview mode makes zero changes, lists correct removals
+          status: pass
+        - name: end-to-end fixture test — --apply removes only non-active versions, keeps manifest-active + single-version plugins
+          status: pass
+        - name: end-to-end fixture test — plugin with manifest version "unknown" is skipped, not guessed at
+          status: pass
+        - name: end-to-end fixture test — --help, unknown flag, missing --marketplace dir all behave correctly
+          status: pass
+        - name: end-to-end fixture test — corrupt (non-JSON) manifest fails loudly with a distinct error instead of silently skipping every plugin
+          status: pass
+        - name: python3 .bin/health/script-safety.py — new script has zero operational-safety violations
+          status: pass
+      open_questions:
+        - make check fails on this branch due to check-catalog-pins (stale z-spec pin), identical on origin/main — pre-existing and outside this mission's .bin write-set. Not blocking this PR; flagging for evaluator awareness.
+        - No Agent/Task tool was available to this worker to invoke code-reviewer/silent-failure-hunter directly. Did a manual walkthrough covering the same ground and fixed one finding (manifest JSON validation). Evaluator may want to run the automated agents as part of review.
+      prose: |
+        Added .bin/prune-plugin-cache-versions.sh per the mission contract:
+        previews by default, requires --apply to delete (matches
+        install-all-local.sh's convention, not the .tmp/ draft's inverted one);
+        keep-version resolved from ~/.claude/plugins/installed_plugins.json
+        scope=user entries, never highest semver; missing/"unknown" manifest
+        versions are skipped, not guessed; --marketplace flag defaults to
+        punt-labs. Updated .bin/README.md's script catalog.
+
+        Two commits: the script + README (13ab540), then a local-review fix
+        (16c5b7b) after a manual silent-failure walkthrough surfaced that a
+        corrupt manifest file was indistinguishable from a legitimate
+        missing-scope-entry case — added an upfront `jq empty` validation
+        that fails loudly instead.
+
+        Verified end-to-end against a synthetic fixture (a sed-repointed copy
+        of the script with CACHE_ROOT/MANIFEST redirected to a scratch dir
+        under .tmp/, since this worktree's sandbox refuses any HOME
+        override). PR: https://github.com/punt-labs/punt-labs/pull/91 — not
+        merged, per instructions, pending leader/evaluator review.
+
+        CHANGELOG.md was intentionally left untouched: CLAUDE.md reserves it
+        ("The only files the COO authors directly... CHANGELOG.md...") and it
+        was outside this mission's .bin write-set.
+    - mission: m-2026-08-29-017
+      round: 2
+      created_at: "2026-08-29T17:17:19Z"
+      author: adb
+      verdict: pass
+      confidence: 0.92
+      files_changed:
+        - path: .bin/prune-plugin-cache-versions.sh
+          added: 153
+          removed: 0
+      evidence:
+        - name: shellcheck -x -P SCRIPTDIR .bin/prune-plugin-cache-versions.sh
+          status: pass
+        - name: make check (shellcheck .bin/ + markdownlint CLAUDE.md targets)
+          status: pass
+        - name: 'make check-catalog-pins on origin/main (1bda709) vs this branch: identical pre-existing failure, out of write-set, not regressed'
+          status: skip
+        - name: 'reproduced djb''s ln -s symlink attack: evil-plugin/1.0.0 symlinked to external target dir, manifest keep-version=1.0.1 — preview + --apply both reported and skipped the symlink; target dir contents survived --apply byte-for-byte'
+          status: pass
+        - name: 'happy path: good-plugin/1.0.0 (real dir, non-kept) + 1.0.1 (real dir, kept) — --apply removed only 1.0.0, 1.0.1 survived'
+          status: pass
+        - name: --marketplace 'a/b' rejected before PLUGIN_ROOT construction
+          status: pass
+        - name: preview/apply output includes fully resolved absolute path of the target
+          status: pass
+      prose: |
+        Round 2 fix for the CWE-59 symlink-following rm -rf defect djb reproduced in round 1.
+
+        Replaced the trailing-slash glob enumeration (both the plugin-dir loop and
+        the nested version-dir loop) with `find -mindepth 1 -maxdepth 1 -type d`,
+        which reports a symlink-to-directory as type `l` and excludes it from the
+        real-directory walk entirely — no `[ -d ... ]` test resolving through a
+        symlink remains anywhere in the enumeration path. Added a parallel `-type
+        l` pass at both the plugin and version level so any symlink encountered is
+        explicitly reported ("skip ... is a symlink, refusing to touch: <path>")
+        and counted as skipped, never silently vanishing from the output as a
+        bare `[ -d ]` continue would have done. Added a second, defense-in-depth
+        `[ -L "${version_path}" ]` guard immediately before the `rm -rf` call
+        itself to close the TOCTOU window between enumeration and deletion.
+
+        Re-ran djb's exact reproduction (symlinked "version" dir pointing outside
+        the cache tree, made the non-kept version per the manifest) against the
+        fixed script: preview reports the symlink and skips it, --apply reports
+        the same and performs no deletion, and the symlink's target directory and
+        its contents are confirmed byte-for-byte intact afterward. Confirmed the
+        legitimate delete path (a real non-kept version directory) is unaffected
+        and still removed under --apply.
+
+        Also implemented the requested fast-follow: --marketplace values
+        containing "/" are now rejected outright (exit 2) before PLUGIN_ROOT is
+        constructed, and preview/apply output now includes the fully resolved
+        absolute path of the directory being removed (version_path is already
+        absolute by construction from ${HOME}), not just the bare plugin/version
+        strings, so --apply is an informed decision.
+
+        shellcheck -x -P SCRIPTDIR is clean on the script. `make check`'s
+        shellcheck (.bin/) and markdownlint (CLAUDE.md) targets both pass;
+        check-catalog-pins fails identically on origin/main (commit 1bda709,
+        z-spec pin stale) and touches no file in this mission's write-set —
+        confirmed pre-existing and out of scope per djb's round-1 reflection,
+        re-verified here rather than taken on faith.

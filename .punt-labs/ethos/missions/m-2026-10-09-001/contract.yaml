@@ -1,0 +1,54 @@
+mission_id: m-2026-10-09-001
+status: closed
+type: implement
+created_at: "2026-10-09T15:05:02Z"
+updated_at: "2026-10-09T15:40:01Z"
+closed_at: "2026-10-09T15:40:01Z"
+leader: claude
+worker: gstack-implementer
+evaluator:
+    handle: gstack-reviewer
+    pinned_at: "2026-10-09T15:05:02Z"
+    hash: 88ecc72be07579df04d8892d37d70adffa65c0f4bb4cb8925f5d72612d4176fb
+inputs: {}
+write_set:
+    - .bin/model-provider.sh
+    - CHANGELOG.md
+    - .tmp/wt-mp-fallback
+success_criteria:
+    - 'shellcheck passes: shellcheck -x -P SCRIPTDIR .bin/model-provider.sh exits 0 with zero warnings.'
+    - make check exits 0 (shellcheck on .bin + markdownlint on CLAUDE.md) before every commit.
+    - grep -nE CLAUDE_FALLBACK\|claude_for\|BIFROST_CLAUDE_MODEL\|persisted_cmodel\|prior_is_fallback over .bin/model-provider.sh returns nothing.
+    - 'Behavior verified in a scratch repo dir created under .tmp/ (NEVER the real workspace .envrc.local). Paste actual output for each: (a) use openrouter/anthropic/claude-sonnet-5 -> ANTHROPIC_MODEL is that exact id plus [1m] if applicable, the four ANTHROPIC_DEFAULT_* vars resolve to openrouter/anthropic/... tiers; (b) use openrouter/auto -> ANTHROPIC_MODEL written as openrouter/auto VERBATIM, NO bedrock/opus-4-8 anywhere in the block, the four ANTHROPIC_DEFAULT_* vars OMITTED; (c) use bedrock/claude-sonnet-5 -> unchanged correct behavior, bedrock tiers resolve; (d) status on each reads back cleanly with no fallback prose and no reference to a model the user did not select. Read the written file via python3 -c "print(open(.envrc.local).read())" since the harness blocks cat of .envrc.local paths.'
+    - 'CHANGELOG.md gets a ## [Unreleased] entry under Fixed describing removal of fallback model-substitution and the new verbatim / loud-fail behavior.'
+    - Commit incrementally — one commit per logical step (file group, single concern, or single PR-equivalent slice). Each commit must pass make check. Do not accumulate more than 30 minutes of uncommitted changes.
+    - 'No shellcheck suppressions added to pass the gate. Fix the code. One bash command per invocation (no &&/||/; chains). Prefer mv over rm; .tmp scratch dirs can be left in place. Each commit message ends with: Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>'
+budget:
+    rounds: 2
+    reflection_after_each: true
+current_round: 2
+context: |
+    `.bin/model-provider.sh` selects the model/route/auth for every local AI tool (Claude Code, codex, pi, opencode) via the Bifrost gateway. Claude Code is Claude-only: it errors (unrecognized_model) on a non-Claude id. The script currently HIDES that by substituting a working Claude model instead of letting the pick fail.
+
+    THE BUG (operator-reproduced): selecting any non-Claude openrouter id (e.g. `openrouter/auto`) in a repo with no prior Claude selection silently pins Claude Code's ANTHROPIC_MODEL to the hardcoded CLAUDE_FALLBACK `bedrock/claude-opus-4-8` — the operator's "opus 4" surprise. The fallback did not just pick wrong, it HID the fact that the selection was not honored.
+
+    OPERATOR RULING (verbatim intent): "I do not want any fallback logic. I pick something and it works or it does not. Period." Fallback logic is confusing and hides bugs. ALL of it comes out. A pick is written verbatim and either works or fails loudly — never silently substituted.
+
+    WHAT TO REMOVE (every form of silent model-substitution):
+    1. The CLAUDE_FALLBACK constant (`CLAUDE_FALLBACK="bedrock/claude-opus-4-8"`, ~line 143) and every reference to it.
+    2. The claude_for() function and its 3-branch chooser (selection -> last Claude on record -> hardcoded fallback). ANTHROPIC_MODEL is set directly from the selected model, verbatim (keep the existing `[1m]` marker logic when the catalog reports the window >= ONE_M_THRESHOLD on the bifrost route). There is no "cmodel" distinct from the selection anymore — replace cmodel uses in write_block with the selection model directly.
+    3. The BIFROST_CLAUDE_MODEL variable entirely: stop writing it in write_block, stop reading it back at script top (the `claude_model=...` line and any get() read of it), and delete the whole persisted_cmodel / prior_is_fallback poisoning-guard block in write_block that exists only to manage the fallback read-back.
+    4. claude_tier()'s internal fallback: today on a catalog miss it returns the reference id itself (silent substitution onto a different tier). Change it to resolve a real catalog id OR return empty (print nothing). The caller already guards each emit with is_prefixed, so an empty return simply OMITS that ANTHROPIC_DEFAULT_*_MODEL var — the correct loud-failure behavior. Update claude_tier's doc comment: no more "fall back to the prefixed reference" invariant. Remove the write_block "degraded resolution" note/warning that only existed because all tiers collapsing to cmodel was the outage signal.
+
+    WHAT TO KEEP (NOT fallback):
+    - The four ANTHROPIC_DEFAULT_{OPUS,SONNET,HAIKU,FABLE}_MODEL vars and the `[1m]` marker. The tier-default vars are a prefix-translation fix for a Claude Code bug (bare `claude-sonnet-5-5` -> Bifrost 400 "could not auto resolve a provider", breaks every subagent spawn, bead punt-1bc). They resolve each tier in the SELECTED model's own provider family from the catalog, or are omitted. When the selection is non-Claude, claude_tier returns empty for every tier (is_claude guard) and all four vars are omitted — correct.
+    - CLAUDE_CODE_SUBAGENT_MODEL stays UNSET exactly as today; the comment explaining why stays.
+    - require_model_for_bifrost: KEEP the refusal (auth/bifrost/toggle have nothing to re-apply when no model is selected). Rewrite only its message/comments so they no longer reference CLAUDE_FALLBACK or the silent-pin rationale — the reason is now "nothing selected to re-apply", not "would silently pin to the fallback".
+
+    STATUS COMMAND: remove all fallback-specific reporting (the "Claude Code pinned to '$cm'" line, the claude_for() call, the persisted/prior warnings, the on-disk-vs-cm drift warnings comparing against the fallback-chosen cmodel). status must still, on the bifrost route, report: route, model, auth, bifrost url, the Claude Code endpoint + the ANTHROPIC_MODEL actually on disk read back verbatim, the context-window situation (keep the existing [1m]-marker read-back logic and the "upgraded script, re-run `use`" guidance — that is about the marker, not fallback), and the codex/pi/opencode endpoint + selected-context line. When the selected model is non-Claude, state plainly that Claude Code will not run it (it errors) rather than reporting a substitute. Factual, no drama.
+
+    DOC COMMENT: update the man-page-style header block (~lines 1-127) and the CONTEXT WINDOW / SUBAGENT-ALIAS sections to remove every description of fallback/pinning behavior and CLAUDE_FALLBACK. Describe the new rule: selection written verbatim; Claude Code errors on a non-Claude id; tier-default vars resolve-or-omit. No stale prose describing removed machinery.
+
+    FINAL SWEEP: grep the whole file for CLAUDE_FALLBACK, claude_for, BIFROST_CLAUDE_MODEL, claude_model, persisted_cmodel, prior_is_fallback, cmodel — remove/rewrite each, leave nothing dangling.
+
+    WORKTREE: work in a git worktree at .tmp/wt-mp-fallback branched from origin/main; branch fix/model-provider-remove-fallback-impl; push the branch; do NOT create a PR (leader opens it). The leader already has a local branch fix/model-provider-remove-fallback off main but has written nothing to it — ignore it; your worktree branch is where the work lands.

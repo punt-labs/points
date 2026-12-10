@@ -1,0 +1,78 @@
+results:
+    - mission: m-2026-10-19-003
+      round: 1
+      created_at: "2026-10-19T11:18:21Z"
+      author: gstack-implementer
+      verdict: pass
+      confidence: 0.94
+      files_changed:
+        - path: .tmp/mission034/static-harness/compose.py
+          added: 33
+          removed: 0
+        - path: .tmp/mission034/static-harness/diagnostic_addendum.py
+          added: 92
+          removed: 0
+        - path: .tmp/mission034/static-harness/fixtures.py
+          added: 851
+          removed: 0
+        - path: .tmp/mission034/static-harness/regressions_round2.py
+          added: 859
+          removed: 0
+        - path: .tmp/mission034/static-harness/run.py
+          added: 330
+          removed: 0
+        - path: .tmp/mission034/static-harness/safety.py
+          added: 401
+          removed: 0
+        - path: .tmp/mission034/static-harness/static-manifest.json
+          added: 125
+          removed: 0
+      evidence:
+        - name: Seven static harness files exclusively created under the fresh write set
+          status: pass
+        - name: Independent literal expected inventory totals 141 fixture IDs
+          status: pass
+        - name: Reviewer findings are mapped to corrected external-final, donors, optional checked consumers, retained partitions, and verifier logic
+          status: pass
+        - name: No execution, syntax validation, tracked edits, or production tools
+          status: pass
+      open_questions:
+        - Static syntax/runtime correctness and exact family semantics require independent review before execution.
+      prose: |
+        Full validated worker artifact: .tmp/mission034-round1.md. Leader-recorded file hashes are available in the synthetic worktree trace. Failed synthetic-round1 evidence was not modified.
+    - mission: m-2026-10-19-003
+      round: 2
+      created_at: "2026-10-19T11:36:06Z"
+      author: gstack-implementer
+      verdict: fail
+      confidence: 1
+      files_changed: []
+      evidence:
+        - name: External reviewed-source approval and fail-closed hash gate added
+          status: pass
+        - name: m033 round-3 constraints reconciled and failed root preserved
+          status: pass
+        - name: safety, run, diagnostic, retained partitions, sequencing, donors, optional consumers, and verifier remain incomplete/reduced
+          status: fail
+        - name: Execution remains impossible due to null approvals and retained-source mismatch
+          status: pass
+      open_questions:
+        - Can the exact accepted source assembly and all concrete 141 fixture semantics be completed within final round, or must scope pivot to smaller independently reviewed increments?
+      prose: |
+        Full worker artifact: .tmp/mission034-round2.md. No execution or tracked mutation occurred.
+    - mission: m-2026-10-19-003
+      round: 3
+      created_at: "2026-10-19T11:45:13Z"
+      author: gstack-implementer
+      verdict: escalate
+      confidence: 0.99
+      files_changed: []
+      evidence:
+        - name: No mutation or execution in final scope-escalation round
+          status: pass
+        - name: Eight exact successor increments requested
+          status: pass
+      open_questions:
+        - Dispatch increment 1 with fresh exact assembly/bootstrap write set.
+      prose: |
+        Worker could not locate the reviewer artifact in its worktree, but the leader had already persisted it in the primary checkout. No evidence root was accessed or changed.

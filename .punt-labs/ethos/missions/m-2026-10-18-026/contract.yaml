@@ -1,0 +1,31 @@
+mission_id: m-2026-10-18-026
+status: closed
+type: design
+created_at: "2026-10-18T20:04:39Z"
+updated_at: "2026-10-18T20:30:11Z"
+closed_at: "2026-10-18T20:30:11Z"
+leader: claude
+worker: gstack-architect
+evaluator:
+    handle: gstack-reviewer
+    pinned_at: "2026-10-18T20:04:39Z"
+    hash: 88ecc72be07579df04d8892d37d70adffa65c0f4bb4cb8925f5d72612d4176fb
+inputs:
+    ticket: points-yy5.1.4.1
+write_set:
+    - docs/spec/points.target.spec.tex
+    - docs/TESTPLAN.md
+    - DESIGN.md
+    - docs/adr/0001-routing-not-model-setting.md
+    - docs/adr/0004-multi-source-per-harness-routing.md
+success_criteria:
+    - Specify persistent TxnInit or combined state and scenario initializers that make authoritative lifecycle operations sequentially animatable without copying weaker operations
+    - Specify normal confirmation, cleanup, report success/failure, and finish transitions with required post-commit progress and expected terminal deadlocks
+    - Correct exact authoritative semantics for revalidation metadata, native declaration absence/leaf repair, registration-preserving RouteEffect, and warning/owned-backup result closure
+    - Define four finite scenario machines/projections with exact bounds, valuations, operation sets, goals, exhaustive state/transition/coverage/deadlock evidence, and negative reachability checks
+    - Define executable mutants for removed revalidation, publication without sync, commit before backup readiness, and unlink replacement, each expected to yield retained counterexample trace; no product Go
+budget:
+    rounds: 2
+    reflection_after_each: true
+current_round: 2
+context: 'Read-only successor design mission on the existing uncommitted five-file formal diff. Consume accepted design m-2026-10-18-023, all m-2026-10-18-025 results/reflections, especially validated round-3 pivot artifact .tmp/mission025-review-round3.md, and current working files. Design exact authoritative corrections F1-F6 and tractable stateful ProB checker projections that reuse—not weaken or paraphrase—the authoritative transaction operations. Scenarios: absent/non-conflict hard-link path; existing/conflict durable backup+rename path; replacement cleanup; all 8 three-delta crash take/skip choices; combined four-identity control. Pin Z state/init/operations, normal progress and expected terminal deadlocks, revalidation metadata, selected declaration repair, retained registration, closed warning/backup outputs, scenario bounds/valuations, commands/goals, witness and negative reachability predicates, and four mutation harnesses. No edits/Git/Ethos/PR/Beads mutation. Allocated mission envelope supplied post-dispatch.'

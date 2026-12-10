@@ -1,0 +1,33 @@
+results:
+    - mission: m-2026-10-20-018
+      round: 1
+      created_at: "2026-10-20T13:43:33Z"
+      author: gstack-implementer
+      verdict: pass
+      confidence: 1
+      files_changed:
+        - path: .tmp/opencode/routing-trio-ab-20261020/control.tex
+          added: 130
+          removed: 0
+        - path: .tmp/opencode/routing-trio-ab-20261020/treatment.tex
+          added: 133
+          removed: 0
+        - path: .tmp/opencode/routing-trio-ab-20261020/experiment.md
+          added: 61
+          removed: 0
+      evidence:
+        - name: control byte-identical to accepted passing baseline
+          status: pass
+        - name: treatment adds exactly routing trio singleton carriers/properties
+          status: pass
+        - name: real fuzz parses both arms
+          status: pass
+        - name: control initializes and routing-trio treatment reproduces setup failure
+          status: pass
+      prose: |
+        Control passes non-vacuously. Treatment adds only singleton ModelId, Provider,
+        and Source and reproduces setup_constants_fails before initialization.
+        JSONPointer is not required. The routing trio or an interaction among its
+        members and retained context is sufficient; an individual carrier is not yet
+        identified. Evidence is under .tmp/opencode/routing-trio-ab-20261020. Full
+        worker artifact: .tmp/routing-trio-ab-worker.md.

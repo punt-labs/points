@@ -1,0 +1,3590 @@
+results:
+    - mission: m-2026-10-18-031
+      round: 1
+      created_at: "2026-10-18T22:37:13Z"
+      author: gstack-architect
+      verdict: pass
+      confidence: 0.98
+      files_changed: []
+      evidence:
+        - name: Validated mission/session envelope and bounded superseding addendum
+          status: pass
+        - name: Deterministic integration 96/97 composition, metadata, N/A and exclusive reporting code supplied
+          status: pass
+        - name: Absolute-deadline process-group supervisor with immutable timing/termination evidence supplied
+          status: pass
+        - name: Incomplete-safe three-pair recombination writer supplied
+          status: pass
+        - name: No execution, edit, canonical fix, or product authorization
+          status: pass
+      prose: |
+        --- ethos-result ---
+        mission: m-2026-10-18-031
+        round: 1
+        author: gstack-architect
+        --- end-ethos-result ---
+
+        ## Recommended design
+
+        Retain the m030 round-2 design and replace exactly its three incomplete executable mechanisms:
+
+        1. **Integration:** add deterministic full-machine composition for cases 96/97, including byte-preservation proofs, expected values, 84-field/31-operation metadata, explicit not-applicable handling, and an exclusive `integration.json` writer.
+        2. **Execution:** replace `run.sh` with an absolute-deadline process-group supervisor. Fuzz, initialization, classification time, and invariant checking share one immutable suite deadline.
+        3. **Recombination:** replace the comparison fragment with an incomplete-safe writer that records all three pairs even when specimens, classifications, or valuations are missing.
+
+        This is a **superseding addendum**, not a replacement of the accepted design. The code below is proposed implementation text; I have not saved or executed it.
+
+        **Authorization:** no execution, canonical edits, model changes, or product work are authorized by this worker result. Only after an independently persisted evaluator `stop` may the leader authorize the bounded diagnostic experiment in a fresh exclusive scratch root.
+
+        ## 1. Authority and retained mechanisms
+
+        I read:
+
+        - `.punt-labs/ethos/missions/m-2026-10-18-031/contract.yaml`
+        - The complete `.tmp/mission030-design-round2.md`
+        - The complete `.tmp/result-030-round2.yaml`
+        - `.tmp/mission030-review-round2.md`
+        - `.tmp/reflection-030-round2.yaml`
+        - The governing specification, format-6 manifests, generator functions, architecture documents, and relevant test-plan gates.
+
+        The m030 worker result’s `verdict: pass` does not supersede the evaluator’s escalation.
+
+        The following mechanisms remain unchanged and are incorporated by reference to `.tmp/mission030-design-round2.md`:
+
+        | Retained mechanism | Governing section |
+        |---|---|
+        | Immutable inputs, provenance, source/generated verification | §2 |
+        | Operation-free extraction boundary, raw/single/atoms assignments, declaration projection | §§3.1–3.2, 3.4–3.5 |
+        | Exact schema modes and their distinction from constituent modes | §3.3 |
+        | Baseline order, field/predicate inventories, schema-to-flattened bridge | §§4.1–4.4 |
+        | Failure signatures, narrow normalization, cache identity, deterministic reduction | §§4.5–4.7 |
+        | 64-suite allocation, no borrowing, 60-minute mission limit, minute-40 diagnosis cutoff | §4.8 |
+        | Exclusive fresh attempts and preservation of partial evidence | §5.1 |
+        | Tool/version/options requirements | §5.2 |
+        | Smoke-then-constants calibration; no invented export grammar | §6.1 |
+        | Concrete-state and extensional valuation requirements | §§6.2–6.3 |
+        | Ordered classifications and their precedence | §6.4 |
+        | Fresh confirmations; six separately composed cases 90–95; full paired acceptance | §§7.1–7.3 |
+        | No canonical remedy inferred from operation-free success; subsequent full formal gates | §7.4 |
+        | Rejected model weakening and non-vacuity invariants | §8 |
+
+        This addendum supersedes only:
+
+        - §5.3’s executable runner and its unsupplied supervisor;
+        - §7.2’s comparison-code fragment;
+        - §7.4’s prose-only integration composition/reporting protocol.
+
+        The authoritative model currently has **six pending slots, 60 transaction fields, and 24 monitor fields**. The older three-slot description in `DESIGN.md` is not a composition input. `docs/adr/0007-formal-spec-as-design-source.md`, `internal/doc.go`, and `docs/TESTPLAN.md` retain their existing authority. No specification change is proposed.
+
+        ## 2. Paths and interoperability
+
+        Use this new root only after acceptance and separate execution authorization:
+
+        ```text
+        .tmp/mission031/round1/
+          compose.py
+          diagnostic_addendum.py
+          run.py
+          frozen-inputs.json
+          clock.json
+          admissions/
+            <case-id>.json
+          preflight/
+            attempt-001/
+          cases/
+            <case-id>/
+              specimen.tex
+              specimen.json
+              expected.b
+              attempts/
+                init-001/
+                invariant-001/
+              classification.json
+              valuation.json
+          decisions/
+          export-format.json
+          confirmations.json
+          recombination.json
+          integration-plan.json
+          integration.json
+        ```
+
+        Do not create or reuse `.tmp/mission030/round2`.
+
+        ### Retained composer
+
+        Materialize m030 §3.5’s `compose.py` with only these administrative substitutions:
+
+        - `ROOT = Path(".tmp/mission031/round1/cases")`
+        - Metadata mission becomes `m-2026-10-18-031`.
+        - Metadata round becomes `1`.
+
+        All extraction, validation, modes, ordering, assignment bytes, expected-value generation, and exclusive publication behavior remain unchanged.
+
+        The addendum uses that composer’s **existing `--preview` mode** in memory. It does not execute the generator’s writing tail.
+
+        ### Evidence interfaces
+
+        These are concrete serialization requirements for the retained classifier, not new classification semantics.
+
+        Each phase `classification.json` contains:
+
+        ```text
+        classification
+        specimen_sha256
+        topology:
+          promotion_count
+          operation_count
+          operation_names          # ordered loaded-operation diagnostics
+          variable_count
+          persistent_fields        # complete observed inventory
+        ```
+
+        `topology` may be `null` when the failure occurred before complete topology evidence existed. A successful phase cannot have null topology.
+
+        The case-level `classification.json` contains:
+
+        ```text
+        classification
+        specimen_sha256
+        inputs_unchanged            # true only after the retained final freeze check
+        comparison_signature       # null when unavailable/inapplicable
+        ```
+
+        The retained classifier produces these fields from calibrated evidence. It must not infer them from source text. Its pass predicates continue to require all m030 §6 conditions.
+
+        The existing consolidated `valuation.json` contract remains unchanged.
+
+        `frozen-inputs.json` uses:
+
+        ```json
+        {
+          "sha256": {
+            "repository-relative-or-absolute-input-path": "lowercase-sha256"
+          }
+        }
+        ```
+
+        Its inventory includes all retained m030 inputs, this mission’s contract/result/review artifacts when available before execution, the three materialized scripts, and resolved tool executables. Export calibration and its parser identity are recorded and checked as required by retained §6.1; they are not retroactively fabricated before calibration.
+
+        ## 3. Integration and incomplete-safe reporting code
+
+        Proposed path: `.tmp/mission031/round1/diagnostic_addendum.py`.
+
+        This module supplies:
+
+        - Non-writing reuse of the accepted composer.
+        - Full-control and single-`Init` integration construction.
+        - Metadata-driven topology comparison.
+        - Missing-artifact-safe case inspection.
+        - The complete three-pair recombination writer.
+        - Integration planning, N/A decisions, composition, and final reporting.
+
+        ```python
+        from contextlib import redirect_stdout
+        from pathlib import Path
+        import hashlib
+        import io
+        import json
+        import os
+        import re
+        import runpy
+        import stat
+        import sys
+
+        ROOT = Path(".tmp/mission031/round1")
+        CASES = ROOT / "cases"
+        COMPOSER = ROOT / "compose.py"
+
+        PAIRS = [
+            ("raw", "90-full-raw", "93-full-raw-repeat"),
+            ("single", "91-full-single", "94-full-single-repeat"),
+            ("atoms", "92-full-atoms", "95-full-atoms-repeat"),
+        ]
+        IDS = ("96-integration-control", "97-integration-evidenced")
+        VALUE_KEYS = (
+            "persistent_fields", "canonical_constants",
+            "init_valuation_set", "invariant_initial_valuation_set",
+        )
+
+
+        def sha(data):
+            return hashlib.sha256(data).hexdigest()
+
+
+        def encoded(value):
+            return (json.dumps(value, indent=2, sort_keys=True) + "\n").encode()
+
+
+        def xwrite(path, data):
+            # Caller supplies an already admitted private parent.
+            with path.open("xb") as stream:
+                stream.write(data)
+
+
+        def xjson(path, value):
+            xwrite(path, encoded(value))
+
+
+        class Evidence:
+            def __init__(self):
+                self.missing = []
+                self.invalid = []
+                self.hashes = {}
+
+            def bad(self, path, reason):
+                self.invalid.append({"path": str(path), "reason": reason})
+
+            def read(self, path, as_json=False, optional=False):
+                # lstat first: a dangling symlink is not an absent artifact.
+                try:
+                    info = path.lstat()
+                except FileNotFoundError:
+                    if not optional:
+                        self.missing.append(str(path))
+                    return None
+                except OSError as exc:
+                    self.bad(path, "lstat_errno_" + str(exc.errno))
+                    return None
+
+                if not stat.S_ISREG(info.st_mode):
+                    self.bad(path, "not_regular_file")
+                    return None
+
+                try:
+                    data = path.read_bytes()
+                except FileNotFoundError:
+                    self.missing.append(str(path))
+                    return None
+                except OSError as exc:
+                    self.bad(path, "read_errno_" + str(exc.errno))
+                    return None
+
+                self.hashes[str(path)] = sha(data)
+                if not as_json:
+                    return data
+
+                try:
+                    value = json.loads(data)
+                except (ValueError, UnicodeError):
+                    self.bad(path, "invalid_json")
+                    return None
+                if not isinstance(value, dict):
+                    self.bad(path, "expected_json_object")
+                    return None
+                return value
+
+            def fields(self, path, value, names):
+                if value is None:
+                    return False
+                absent = [name for name in names if name not in value]
+                if absent:
+                    self.bad(path, "missing_keys:" + ",".join(absent))
+                    return False
+                return True
+
+            def public(self):
+                return {
+                    "missing_artifacts": sorted(set(self.missing)),
+                    "invalid_artifacts": sorted(
+                        self.invalid, key=lambda x: (x["path"], x["reason"])
+                    ),
+                    "evidence_sha256": dict(sorted(self.hashes.items())),
+                }
+
+            def clean(self):
+                return not self.missing and not self.invalid
+
+
+        def freeze_check():
+            e = Evidence()
+            path = ROOT / "frozen-inputs.json"
+            value = e.read(path, True)
+            if value is not None:
+                table = value.get("sha256")
+                if not isinstance(table, dict) or not table:
+                    e.bad(path, "invalid_sha256_inventory")
+                else:
+                    for name, expected in sorted(table.items()):
+                        if not isinstance(name, str) or not isinstance(expected, str):
+                            e.bad(path, "invalid_sha256_entry")
+                            continue
+                        data = e.read(Path(name))
+                        if data is not None and sha(data) != expected:
+                            e.bad(Path(name), "input_drift")
+            return e
+
+
+        def require_frozen():
+            e = freeze_check()
+            if not e.clean():
+                raise RuntimeError("INPUT_DRIFT_OR_MISSING_FROZEN_INPUT")
+
+
+        def preview(case, style):
+            """Run only the accepted composer's non-writing preview path."""
+            require_frozen()
+            saved = sys.argv
+            buffer = io.BytesIO()
+            sink = io.TextIOWrapper(buffer, encoding="utf-8")
+            try:
+                sys.argv = [
+                    str(COMPOSER), case, "all", "full", style, "--preview"
+                ]
+                with redirect_stdout(sink):
+                    namespace = runpy.run_path(str(COMPOSER))
+                sink.flush()
+                assert json.loads(buffer.getvalue()) == namespace["metadata"]
+            finally:
+                sys.argv = saved
+                sink.close()
+            return namespace
+
+
+        def ordinary_payload(case, style):
+            n = preview(case, style)
+            return (
+                n["specimen"],
+                n["metadata"],
+                n["expected_b"].encode(),
+            )
+
+
+        def split_init(data, schema):
+            init = schema(data, "Init")
+            assert data.count(init) == 1
+            start = data.index(init)
+            return data[:start], init, data[start + len(init):]
+
+
+        def integration_payload(case, style, plan):
+            assert case in IDS
+            assert style == "raw" if case == IDS[0] else style in ("atoms", "single")
+
+            n = preview(case, style)
+            schema = n["schema"]
+            control = n["control"]
+            manifest = n["manifest"]
+            wrappers = manifest["exported_wrappers"]
+            fields = manifest["txn_fields"] + manifest["monitor_fields"]
+
+            assert len(manifest["txn_fields"]) == 60
+            assert len(manifest["monitor_fields"]) == 24
+            assert len(fields) == len(set(fields)) == 84
+            assert len(wrappers) == len(set(wrappers)) == 31
+
+            before, old_init, after = split_init(control, schema)
+            new_init = n["init"]
+            if case == IDS[0]:
+                assert new_init == old_init
+                specimen = control
+                replacement_count = 0
+            else:
+                assert new_init != old_init
+                specimen = before + new_init + after
+                replacement_count = 1
+
+            new_before, observed_init, new_after = split_init(specimen, schema)
+            assert new_before == before
+            assert new_after == after
+            assert observed_init == new_init
+            assert specimen == before + new_init + after
+            if case == IDS[0]:
+                assert specimen == control
+
+            # Reuse the frozen generator's existing topology validators.
+            n["g"]["validate_projection_checks"](specimen)
+            n["g"]["validate_scenario_topology"](specimen, n["blocks"])
+            wrapper_payload = b"".join(
+                schema(specimen, name) + b"\n" for name in wrappers
+            )
+            n["g"]["validate_wrappers"](wrapper_payload)
+
+            protected = [
+                "TxnVars", "CheckMonitor", "State",
+                "ScenarioAFilesystemSemantics", "TxnSafety",
+                "MonitorSafety", "Invariant",
+            ]
+            protected_hashes = {}
+            for name in protected:
+                assert schema(specimen, name) == schema(control, name)
+                protected_hashes[name] = sha(schema(specimen, name))
+            for name in wrappers:
+                assert schema(specimen, name) == schema(control, name)
+
+            assert n["g"]["declared_fields"](specimen, "TxnVars") == (
+                manifest["txn_fields"]
+            )
+            assert n["g"]["declared_fields"](specimen, "CheckMonitor") == (
+                manifest["monitor_fields"]
+            )
+            assert n["declarations"](specimen, "Init") == b" State'\n"
+
+            metadata = dict(n["metadata"])
+            metadata.update({
+                "kind": "full-machine-integration",
+                "specimen_sha256": sha(specimen),
+                "schema_names": [
+                    x.decode() for x in
+                    re.findall(rb"\\begin\{schema\}\{([^}]+)\}", specimen)
+                ],
+                "expected_operation_count": 31,
+                "expected_operation_names": wrappers,
+                "expected_promotion_count": 0,
+                "expected_variable_count": 84,
+                "full_control_sha256": sha(control),
+                "expected_b_sha256": sha(n["expected_b"].encode()),
+                "replacement_count": replacement_count,
+                "protected_schema_sha256": protected_hashes,
+                "wrapper_sha256": {
+                    name: sha(schema(specimen, name)) for name in wrappers
+                },
+                "outside_init": {
+                    "prefix_length": len(before),
+                    "suffix_length": len(after),
+                    "prefix_sha256": sha(before),
+                    "suffix_sha256": sha(after),
+                    "prefix_equal": new_before == before,
+                    "suffix_equal": new_after == after,
+                    "old_start": len(before),
+                    "old_end": len(before) + len(old_init),
+                    "new_start": len(before),
+                    "new_end": len(before) + len(new_init),
+                    "old_init_sha256": sha(old_init),
+                    "new_init_sha256": sha(new_init),
+                },
+                "recombination_sha256": plan["recombination_sha256"],
+                "evidence_form": plan["reference_form"],
+                "evidence_pair": plan["reference_pair"],
+            })
+            assert metadata["persistent_fields"] == fields
+            assert set(metadata["expected_values_z"]) == set(fields)
+            return specimen, metadata, n["expected_b"].encode()
+
+
+        def topology_comparison(observed, metadata):
+            expected_ops = metadata.get("expected_operation_names", [])
+            expected_fields = metadata["persistent_fields"]
+            expected_count = metadata["expected_operation_count"]
+            answer = {
+                "expected_operation_count": expected_count,
+                "expected_operation_names": expected_ops,
+                "expected_variable_count": len(expected_fields),
+                "expected_promotion_count": 0,
+                "observed": observed,
+                "matches": False,
+            }
+            if not isinstance(observed, dict):
+                return answer
+            names = observed.get("persistent_fields")
+            answer["matches"] = (
+                observed.get("promotion_count") == 0
+                and observed.get("operation_count") == expected_count
+                and observed.get("operation_names") == expected_ops
+                and observed.get("variable_count") == len(expected_fields)
+                and isinstance(names, list)
+                and all(isinstance(x, str) for x in names)
+                and len(names) == len(set(names)) == len(expected_fields)
+                and sorted(names) == sorted(expected_fields)
+            )
+            return answer
+
+
+        def valid_valuation(value, metadata, specimen_hash):
+            if not isinstance(value, dict):
+                return False
+            fields = metadata["persistent_fields"]
+            states = value.get("init_valuation_set")
+            return (
+                value.get("complete") is True
+                and value.get("specimen_sha256") == specimen_hash
+                and value.get("persistent_fields") == fields
+                and isinstance(value.get("canonical_constants"), dict)
+                and bool(value["canonical_constants"])
+                and isinstance(states, list) and bool(states)
+                and all(
+                    isinstance(state, dict) and set(state) == set(fields)
+                    for state in states
+                )
+                and states == value.get("invariant_initial_valuation_set")
+            )
+
+
+        def same_values(left, right):
+            return (
+                isinstance(left, dict) and isinstance(right, dict)
+                and all(k in left and k in right and left[k] == right[k]
+                        for k in VALUE_KEYS)
+            )
+
+
+        def inspect_case(case, payload_builder):
+            e = Evidence()
+            directory = CASES / case
+            record = {
+                "case": case,
+                "classification": None,
+                "comparison_signature": None,
+                "status": "incomplete",
+                "accepted": False,
+                "byte_checks": None,
+                "topology_checks": {},
+                "valuation_valid": False,
+            }
+            paths = {
+                "specimen": directory / "specimen.tex",
+                "metadata": directory / "specimen.json",
+                "expected": directory / "expected.b",
+                "classification": directory / "classification.json",
+            }
+            data = e.read(paths["specimen"])
+            metadata = e.read(paths["metadata"], True)
+            expected_b = e.read(paths["expected"])
+            classification = e.read(paths["classification"], True)
+            value = None
+
+            class_ok = e.fields(paths["classification"], classification, (
+                "classification", "specimen_sha256", "inputs_unchanged",
+                "comparison_signature",
+            ))
+            if class_ok:
+                record["classification"] = classification["classification"]
+                record["comparison_signature"] = classification["comparison_signature"]
+
+            # Inspect every mandatory path before attempting semantic comparisons.
+            if None not in (data, metadata, expected_b) and class_ok:
+                try:
+                    wanted_data, wanted_meta, wanted_b = payload_builder()
+                except FileNotFoundError as exc:
+                    e.missing.append(str(exc.filename))
+                except (OSError, ValueError, AssertionError, RuntimeError) as exc:
+                    e.bad(directory, "composition_context:" + type(exc).__name__)
+                else:
+                    h = sha(data)
+                    record["specimen_sha256"] = h
+                    byte_checks = {
+                        "exact_expected_specimen": data == wanted_data,
+                        "exact_expected_metadata": metadata == wanted_meta,
+                        "exact_expected_b": expected_b == wanted_b,
+                        "metadata_hash_valid": metadata.get("specimen_sha256") == h,
+                        "classification_hash_valid":
+                            classification["specimen_sha256"] == h,
+                    }
+                    record["byte_checks"] = byte_checks
+                    if not all(byte_checks.values()):
+                        e.bad(directory, "byte_or_metadata_mismatch")
+
+                    # A classified init failure need not have an invariant attempt.
+                    init_path = directory / "attempts/init-001/classification.json"
+                    init_class = e.read(init_path, True)
+                    need_invariant = (
+                        isinstance(init_class, dict)
+                        and init_class.get("classification") == "INIT_PASS"
+                    )
+                    phases = [("init", init_class)]
+                    if need_invariant:
+                        inv_path = directory / "attempts/invariant-001/classification.json"
+                        phases.append(("invariant", e.read(inv_path, True)))
+
+                    for phase, phase_class in phases:
+                        if phase_class is not None:
+                            record["topology_checks"][phase] = topology_comparison(
+                                phase_class.get("topology"), wanted_meta
+                            )
+
+                    if classification["classification"] == "INVARIANT_PASS":
+                        vp = directory / "valuation.json"
+                        value = e.read(vp, True)
+                        record["valuation_valid"] = valid_valuation(value, wanted_meta, h)
+                        if value is not None and not record["valuation_valid"]:
+                            e.bad(vp, "invalid_or_incomplete_valuation")
+
+                        phase_pass = {
+                            "init": "INIT_PASS",
+                            "invariant": "INVARIANT_PASS",
+                        }
+                        observed_phases = dict(phases)
+                        for phase, expected_class in phase_pass.items():
+                            pc = observed_phases.get(phase)
+                            cp = directory / f"attempts/{phase}-001/classification.json"
+                            if pc is None:
+                                # Ensure a missing invariant classification is named even
+                                # if a malformed init result suppressed the earlier read.
+                                if phase == "invariant" and not need_invariant:
+                                    e.read(cp, True)
+                            elif (
+                                pc.get("classification") != expected_class
+                                or pc.get("specimen_sha256") != h
+                                or not topology_comparison(
+                                    pc.get("topology"), wanted_meta
+                                )["matches"]
+                            ):
+                                e.bad(cp, "pass_or_topology_mismatch")
+
+                            done_path = directory / f"attempts/{phase}-001/completed.json"
+                            done = e.read(done_path, True)
+                            if done is not None and (
+                                done.get("cause") != "normal_exit"
+                                or not done.get("processes")
+                                or any(
+                                    p.get("cause") != "normal_exit"
+                                    or p.get("returncode") != 0
+                                    or p.get("wait_status_known") is not True
+                                    or p.get("live_group_members") != []
+                                    for p in done.get("processes", [])
+                                )
+                            ):
+                                e.bad(done_path, "unclean_process_completion")
+
+                        if classification["inputs_unchanged"] is not True:
+                            e.bad(paths["classification"], "freeze_not_confirmed")
+
+            frozen = freeze_check()
+            e.missing.extend(frozen.missing)
+            e.invalid.extend(frozen.invalid)
+            e.hashes.update(frozen.hashes)
+
+            if e.missing:
+                record["status"] = "incomplete"
+            elif e.invalid:
+                record["status"] = "invalid_evidence"
+            else:
+                record["status"] = "complete"
+                record["accepted"] = (
+                    record["classification"] == "INVARIANT_PASS"
+                    and record["valuation_valid"]
+                )
+            record.update(e.public())
+            return record, value, data
+
+
+        def recombination():
+            records = []
+            for style, left, right in PAIRS:
+                a, av, ab = inspect_case(
+                    left, lambda: ordinary_payload(left, style)
+                )
+                b, bv, bb = inspect_case(
+                    right, lambda: ordinary_payload(right, style)
+                )
+                missing = sorted(set(
+                    a["missing_artifacts"] + b["missing_artifacts"]
+                ))
+                invalid = a["invalid_artifacts"] + b["invalid_artifacts"]
+                bytes_equal = ab == bb if ab is not None and bb is not None else None
+                values_equal = same_values(av, bv) if av is not None and bv is not None else None
+                accepted = (
+                    a["accepted"] and b["accepted"]
+                    and bytes_equal is True and values_equal is True
+                )
+                if missing:
+                    status = "incomplete"
+                elif invalid:
+                    status = "invalid_evidence"
+                elif accepted:
+                    status = "accepted"
+                elif a["classification"] != b["classification"]:
+                    status = "nonreproducible"
+                else:
+                    status = "not_accepted"
+
+                records.append({
+                    "form": style, "left": left, "right": right,
+                    "status": status, "accepted": bool(accepted),
+                    "missing_artifacts": missing,
+                    "invalid_artifacts": invalid,
+                    "same_specimen_bytes": bytes_equal,
+                    "same_specimen_sha256": (
+                        a.get("specimen_sha256") == b.get("specimen_sha256")
+                        if a.get("specimen_sha256") and b.get("specimen_sha256")
+                        else None
+                    ),
+                    "valuation_comparison": (
+                        "equal" if values_equal is True else
+                        "different" if values_equal is False else "not_available"
+                    ),
+                    "same_failure_signature": (
+                        a["comparison_signature"] is not None
+                        and a["comparison_signature"] == b["comparison_signature"]
+                    ),
+                    "members": [a, b],
+                })
+            assert len(records) == 3
+            return {"format_version": 1, "pairs": records}
+
+
+        def checked_recombination():
+            require_frozen()
+            saved = json.loads((ROOT / "recombination.json").read_bytes())
+            actual = recombination()
+            assert saved == actual, "recombination evidence changed"
+            return saved
+
+
+        def integration_plan():
+            summary = checked_recombination()
+            accepted = {
+                p["form"]: p for p in summary["pairs"] if p["accepted"] is True
+            }
+            replacement = next(
+                (form for form in ("atoms", "single") if form in accepted), None
+            )
+            reference = replacement or ("raw" if "raw" in accepted else None)
+            pair = accepted.get(reference)
+            return {
+                "format_version": 1,
+                "recombination_sha256": sha(
+                    (ROOT / "recombination.json").read_bytes()
+                ),
+                "accepted_forms": [
+                    form for form in ("raw", "single", "atoms") if form in accepted
+                ],
+                "reference_form": reference,
+                "reference_pair": [pair["left"], pair["right"]] if pair else [],
+                "replacement_form": replacement,
+                "cases": {
+                    IDS[0]: {
+                        "disposition": "applicable" if reference else "not_run",
+                        "reason": None if reference else "no_accepted_recombination",
+                        "style": "raw",
+                    },
+                    IDS[1]: {
+                        "disposition": (
+                            "applicable" if replacement else
+                            "not_applicable" if reference == "raw" else "not_run"
+                        ),
+                        "reason": (
+                            None if replacement else
+                            "only_raw_evidenced_no_distinct_replacement"
+                            if reference == "raw" else "no_accepted_recombination"
+                        ),
+                        "style": replacement,
+                    },
+                },
+            }
+
+
+        def checked_plan():
+            saved = json.loads((ROOT / "integration-plan.json").read_bytes())
+            actual = integration_plan()
+            assert saved == actual, "integration plan/evidence changed"
+            return saved
+
+
+        def compose_integration(case):
+            plan = checked_plan()
+            entry = plan["cases"][case]
+            assert entry["disposition"] == "applicable"
+            payload = integration_payload(case, entry["style"], plan)
+
+            # A replacement must reproduce the evidenced initializer, not just its label.
+            if case == IDS[1]:
+                n = preview(case, entry["style"])
+                for donor in plan["reference_pair"]:
+                    donor_bytes = (CASES / donor / "specimen.tex").read_bytes()
+                    assert n["schema"](donor_bytes, "Init") == n["init"]
+
+            directory = CASES / case
+            directory.mkdir(mode=0o700, exist_ok=False)
+            for name, data in zip(
+                ("specimen.tex", "specimen.json", "expected.b"),
+                (payload[0], encoded(payload[1]), payload[2]),
+            ):
+                xwrite(directory / name, data)
+
+
+        def integration_report():
+            e = Evidence()
+            plan_path = ROOT / "integration-plan.json"
+            saved = e.read(plan_path, True)
+            plan = None
+            if saved is not None:
+                try:
+                    plan = checked_plan()
+                except FileNotFoundError as exc:
+                    e.missing.append(str(exc.filename))
+                except (OSError, ValueError, AssertionError, RuntimeError) as exc:
+                    e.bad(plan_path, "plan_context:" + type(exc).__name__)
+
+            results = []
+            values = {}
+            if plan is None:
+                for case in IDS:
+                    results.append({
+                        "case": case, "status": "incomplete", "accepted": False,
+                        "reason": "integration_prerequisite_not_established",
+                        **e.public(),
+                        "byte_checks": None, "topology_checks": {},
+                        "reference_values_equal": None,
+                    })
+            else:
+                donors = []
+                for donor in plan["reference_pair"]:
+                    record, value, _ = inspect_case(
+                        donor,
+                        lambda donor=donor: ordinary_payload(
+                            donor, plan["reference_form"]
+                        ),
+                    )
+                    donors.append((record, value))
+
+                for case in IDS:
+                    entry = plan["cases"][case]
+                    if entry["disposition"] != "applicable":
+                        results.append({
+                            "case": case,
+                            "status": entry["disposition"],
+                            "reason": entry["reason"],
+                            "accepted": False,
+                            "missing_artifacts": [],
+                            "invalid_artifacts": [],
+                            "byte_checks": None,
+                            "topology_checks": {},
+                            "reference_values_equal": None,
+                        })
+                        continue
+
+                    record, value, _ = inspect_case(
+                        case,
+                        lambda case=case, entry=entry: integration_payload(
+                            case, entry["style"], plan
+                        ),
+                    )
+                    reference_equal = (
+                        bool(donors)
+                        and all(r["accepted"] and same_values(value, v)
+                                for r, v in donors)
+                    )
+                    record["reference_values_equal"] = (
+                        reference_equal if value is not None else None
+                    )
+                    record["accepted"] = (
+                        record["accepted"] and reference_equal
+                    )
+                    values[case] = value
+                    results.append(record)
+
+            by_case = {r["case"]: r for r in results}
+            control_ok = by_case[IDS[0]]["accepted"]
+            candidate_ok = by_case[IDS[1]]["accepted"]
+            candidate_status = by_case[IDS[1]]["status"]
+
+            if plan is None:
+                outcome = "integration_not_established"
+            elif candidate_status == "not_applicable":
+                outcome = (
+                    "unchanged_control_integrated_no_replacement"
+                    if control_ok else "integration_not_established_no_replacement"
+                )
+            elif candidate_ok and control_ok:
+                outcome = "both_pass_no_failure_elimination_claim"
+            elif candidate_ok:
+                outcome = "replacement_integrated_control_not_accepted"
+            elif candidate_status in ("incomplete", "invalid_evidence", "not_run"):
+                outcome = "integration_not_established"
+            else:
+                outcome = "unresolved_full_machine_context_dependency"
+
+            return {
+                "format_version": 1,
+                "plan": plan,
+                "plan_evidence": e.public(),
+                "cases": results,
+                "control_vs_replacement_initial_values_equal": (
+                    same_values(values[IDS[0]], values[IDS[1]])
+                    if control_ok and candidate_ok else None
+                ),
+                "outcome": outcome,
+                "unchanged_control_integrated": control_ok,
+                "replacement_integrated": candidate_ok,
+                "canonical_change_authorized": False,
+                "product_work_authorized": False,
+            }
+
+
+        def main():
+            os.umask(0o077)
+            command = sys.argv[1]
+            if command == "recombination":
+                xjson(ROOT / "recombination.json", recombination())
+            elif command == "integration-plan":
+                xjson(ROOT / "integration-plan.json", integration_plan())
+            elif command == "compose-integration":
+                assert len(sys.argv) == 3 and sys.argv[2] in IDS
+                compose_integration(sys.argv[2])
+            elif command == "integration-report":
+                xjson(ROOT / "integration.json", integration_report())
+            else:
+                raise SystemExit("unsupported command")
+
+
+        if __name__ == "__main__":
+            main()
+        ```
+
+        ### Integration semantics
+
+        The deterministic replacement preference is **accepted `atoms`, then accepted `single`**. This uses only forms whose complete fresh recombination pairs passed. It does not select a passing fragment or single-run observation.
+
+        Case 96 is applicable whenever any full recombination form is accepted. It is always an exact copy of `.tmp/mission026/txn-absent.tex`, regardless of which form supplied the successful operation-free witness.
+
+        Case 97:
+
+        - Is applicable only when a distinct normalized form has an accepted pair.
+        - Replaces exactly the single complete `Init` schema.
+        - Is **not applicable** when only `raw` is evidenced.
+        - Is **not run**, rather than N/A, when no full recombination form is accepted.
+        - Receives no specimen directory, execution admission, or fabricated pass when N/A.
+
+        The integration metadata retains the full ordered wrapper array from the manifest. It does not replace that array with a count.
+
+        For both integration phases, the retained classifier uses:
+
+        ```text
+        expected operations = metadata.expected_operation_names
+        expected count      = 31
+        expected promotions = 0
+        expected fields     = the exact manifest 60 + 24 inventory
+        ```
+
+        For ordinary specimens, the expected operation array remains empty and the count remains zero.
+
+        A wrong loaded inventory remains `TRANSLATION_FAILURE` under m030 precedence. Missing topology evidence never becomes a match. The complete initial valuations must also equal the successful operation-free reference pair, using each export’s independently resolved canonical constants.
+
+        `replacement_integrated: true` establishes only the bounded full-context result recorded here. In particular, a failing or unresolved control is still reported as such; it is not silently converted into a demonstrated failure-elimination comparison.
+
+        ### Incomplete recombination behavior
+
+        All three pair records are constructed before `recombination.json` is exclusively published.
+
+        Missing:
+
+        - specimen,
+        - metadata,
+        - `expected.b`,
+        - case classification,
+        - required phase classification/completion,
+        - or a valuation required by a claimed pass
+
+        produces `status: incomplete`, exact repository-relative missing paths, and `accepted: false`. Processing continues to the next pair.
+
+        Malformed, unreadable, nonregular, or contradictory evidence is recorded separately as invalid evidence. Failed cases do not require nonexistent successful valuations.
+
+        “Always writes” means **missing or invalid input artifacts do not abort the three-pair traversal**. An output collision, filesystem failure, process death, or inability to create the summary must still fail visibly; the protocol does not claim to overcome those conditions or overwrite an earlier summary.
+
+        ## 4. Absolute-deadline process-group runner
+
+        Proposed path: `.tmp/mission031/round1/run.py`.
+
+        ### Deadline rules
+
+        Use Linux `CLOCK_BOOTTIME`, with the boot ID persisted alongside it. It is monotonic and includes suspend time.
+
+        - Mission deadline: start plus **3,600 seconds**.
+        - Diagnosis admission cutoff: start plus **2,400 seconds**.
+        - Suite deadline: `min(mission_deadline, admission_time + 195 seconds)`.
+        - Every subprocess’s TERM deadline:
+          `min(launch_time + 190 seconds, suite_deadline − 5 seconds)`.
+        - KILL deadline: at most five seconds after TERM, never later than the suite deadline.
+        - Refuse launch when at most five seconds remain.
+        - Initialization and invariant invocations read the **same admission record**. Classification pauses consume time; they do not reset the deadline.
+
+        The 195-second suite ceiling is an outer limit, not a new solver preference. Both ProB invocations retain `-global_time_out 180000`; the later invocation may have substantially less remaining external time.
+
+        Each tool subprocess gets its own session/process group through `start_new_session=True`. The supervisor remains outside that group and signals the entire group. It never relies on killing only the direct child.
+
+        ```python
+        from pathlib import Path
+        import errno
+        import json
+        import os
+        import re
+        import signal
+        import stat
+        import subprocess
+        import sys
+        import time
+
+        from diagnostic_addendum import ROOT, require_frozen, xjson, xwrite
+
+        NS = 1_000_000_000
+        GRACE = 5 * NS
+        SUITE = 195 * NS
+        PROCESS_SOFT = 190 * NS
+        LIMITS = {
+            "baseline": 7,
+            "field": 20,
+            "predicate": 20,
+            "confirmations": 9,
+            "recombination": 6,
+            "integration": 2,
+        }
+        EXTERNAL = []
+
+
+        def now():
+            return time.clock_gettime_ns(time.CLOCK_BOOTTIME)
+
+
+        def boot_id():
+            return Path("/proc/sys/kernel/random/boot_id").read_text().strip()
+
+
+        def stamp():
+            return {"boottime_ns": now(), "realtime_ns": time.time_ns()}
+
+
+        def on_signal(number, frame):
+            EXTERNAL.append({"signal": number, **stamp()})
+
+
+        for number in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+            signal.signal(number, on_signal)
+
+
+        def read_json(path):
+            assert stat.S_ISREG(path.lstat().st_mode)
+            return json.loads(path.read_bytes())
+
+
+        def clock():
+            value = read_json(ROOT / "clock.json")
+            assert value["clock"] == "CLOCK_BOOTTIME"
+            assert value["boot_id"] == boot_id(), "clock from another boot"
+            return value
+
+
+        def start_clock():
+            t = stamp()
+            xjson(ROOT / "clock.json", {
+                "clock": "CLOCK_BOOTTIME",
+                "boot_id": boot_id(),
+                **t,
+                "mission_deadline_ns": t["boottime_ns"] + 3600 * NS,
+                "diagnosis_stop_ns": t["boottime_ns"] + 2400 * NS,
+            })
+
+
+        def private_parent(path):
+            try:
+                path.mkdir(mode=0o700)
+            except FileExistsError:
+                info = path.lstat()
+                assert stat.S_ISDIR(info.st_mode)
+                assert info.st_uid == os.getuid()
+                assert info.st_mode & 0o077 == 0
+
+
+        def admit(case, bucket):
+            # This experiment has one sequential leader. Parallel admission is forbidden.
+            assert re.fullmatch(r"[a-z0-9][a-z0-9-]*", case)
+            assert bucket in LIMITS
+            require_frozen()
+            c = clock()
+            t = now()
+            assert not EXTERNAL
+            assert t + GRACE < c["mission_deadline_ns"]
+            if bucket in ("field", "predicate"):
+                assert t < c["diagnosis_stop_ns"]
+
+            directory = ROOT / "admissions"
+            private_parent(directory)
+            admitted = [read_json(p) for p in sorted(directory.glob("*.json"))]
+            assert len(admitted) < sum(LIMITS.values())
+            assert sum(x["bucket"] == bucket for x in admitted) < LIMITS[bucket]
+
+            xjson(directory / (case + ".json"), {
+                "case": case, "bucket": bucket,
+                "clock": "CLOCK_BOOTTIME", "boot_id": c["boot_id"],
+                "admitted_ns": t,
+                "mission_deadline_ns": c["mission_deadline_ns"],
+                "suite_deadline_ns": min(c["mission_deadline_ns"], t + SUITE),
+            })
+
+
+        def live_group(pgid):
+            """Linux observation; None means membership could not be established."""
+            live = []
+            try:
+                entries = list(Path("/proc").iterdir())
+            except OSError:
+                return None
+            for entry in entries:
+                if not entry.name.isdigit():
+                    continue
+                try:
+                    text = (entry / "stat").read_text()
+                except (FileNotFoundError, ProcessLookupError):
+                    continue
+                except OSError:
+                    return None
+                # comm may contain spaces or parentheses; fields follow its final ')'.
+                tail = text[text.rfind(")") + 2:].split()
+                if len(tail) < 3:
+                    return None
+                if int(tail[2]) == pgid and tail[0] not in ("Z", "X"):
+                    live.append(int(entry.name))
+            return sorted(live)
+
+
+        def signal_group(pgid, number, events):
+            event = {"signal": number, "pgid": pgid, **stamp()}
+            try:
+                os.killpg(pgid, number)
+                event["result"] = "sent"
+            except ProcessLookupError:
+                event["result"] = "already_absent"
+            except OSError as exc:
+                event["result"] = "errno_" + str(exc.errno)
+            events.append(event)
+
+
+        def supervise(attempt, name, argv, deadline):
+            """
+            One tool process and its process group.
+            All evidence files are exclusively created.
+            """
+            require_frozen()
+            started = {
+                "name": name, "argv": argv, "deadline_ns": deadline,
+                "clock": "CLOCK_BOOTTIME", "boot_id": boot_id(), **stamp(),
+            }
+            xjson(attempt / (name + ".started.json"), started)
+
+            result = {
+                "name": name, "argv": argv, "deadline_ns": deadline,
+                "pid": None, "pgid": None, "returncode": None,
+                "wait_status_known": False, "exit_status": None,
+                "signal": None, "cause": None, "signals_sent": [],
+                "live_group_members": None,
+            }
+
+            # Recomputed here for EVERY subprocess, including ProB after fuzz.
+            remaining = deadline - now()
+            if EXTERNAL or remaining <= GRACE:
+                result["cause"] = (
+                    "external_interruption" if EXTERNAL else "deadline_before_launch"
+                )
+                result["external_signals"] = list(EXTERNAL)
+                result["finished"] = stamp()
+                xjson(attempt / (name + ".completed.json"), result)
+                return result
+
+            process = None
+            cause = None
+            kill_at = None
+            kill_sent = False
+            try:
+                # No pipe buffering and no shell interpolation.
+                with (attempt / (name + ".out")).open("xb") as output:
+                    launch_ns = now()
+                    if EXTERNAL or deadline - launch_ns <= GRACE:
+                        cause = (
+                            "external_interruption" if EXTERNAL
+                            else "deadline_before_launch"
+                        )
+                    else:
+                        soft = min(launch_ns + PROCESS_SOFT, deadline - GRACE)
+                        try:
+                            process = subprocess.Popen(
+                                argv,
+                                stdin=subprocess.DEVNULL,
+                                stdout=output,
+                                stderr=subprocess.STDOUT,
+                                start_new_session=True,
+                                close_fds=True,
+                            )
+                        except OSError as exc:
+                            cause = "launch_failure"
+                            result["launch_errno"] = exc.errno
+                        else:
+                            result.update({
+                                "pid": process.pid, "pgid": process.pid,
+                                "launch_ns": launch_ns,
+                                "remaining_at_launch_ns": deadline - launch_ns,
+                                "term_deadline_ns": soft,
+                            })
+                            xjson(attempt / (name + ".launch.json"), {
+                                **result, "launched": stamp(),
+                            })
+
+                            while True:
+                                t = now()
+                                rc = process.poll()
+                                members = (
+                                    live_group(process.pid)
+                                    if rc is not None or cause is not None else None
+                                )
+
+                                if cause is None:
+                                    # Use the first recorded external interruption if it
+                                    # preceded the deadline; otherwise timeout owns cause.
+                                    external_time = (
+                                        EXTERNAL[0]["boottime_ns"] if EXTERNAL else None
+                                    )
+                                    if external_time is not None and external_time < soft:
+                                        cause = "external_interruption"
+                                    elif t >= soft:
+                                        cause = "timeout"
+                                    elif rc is not None:
+                                        if members == []:
+                                            cause = (
+                                                "normal_exit" if rc >= 0
+                                                else "unexpected_signal"
+                                            )
+                                            break
+                                        cause = "descendants_or_membership_unresolved"
+
+                                    if cause is not None:
+                                        signal_group(
+                                            process.pid, signal.SIGTERM,
+                                            result["signals_sent"],
+                                        )
+                                        kill_at = min(deadline, now() + GRACE)
+
+                                if cause is not None:
+                                    if rc is not None and members == []:
+                                        break
+                                    if now() >= kill_at and not kill_sent:
+                                        signal_group(
+                                            process.pid, signal.SIGKILL,
+                                            result["signals_sent"],
+                                        )
+                                        kill_sent = True
+                                    if now() >= deadline:
+                                        break
+
+                                next_event = soft if cause is None else kill_at
+                                delay = min(0.02, max(0, next_event - now()) / NS)
+                                if delay:
+                                    time.sleep(delay)
+
+            except BaseException as exc:
+                # A supervisor failure must not leave an authorized semantic result.
+                cause = "supervisor_failure"
+                result["supervisor_exception"] = type(exc).__name__
+            finally:
+                if process is not None:
+                    rc = process.poll()
+                    members = live_group(process.pid)
+                    if rc is None or members != []:
+                        signal_group(
+                            process.pid, signal.SIGKILL, result["signals_sent"]
+                        )
+                        # Do not introduce an unbounded wait after the hard deadline.
+                        rc = process.poll()
+                        members = live_group(process.pid)
+                    result["returncode"] = rc
+                    result["wait_status_known"] = rc is not None
+                    result["live_group_members"] = members
+                    if rc is not None:
+                        result["exit_status"] = rc if rc >= 0 else None
+                        result["signal"] = -rc if rc < 0 else None
+                        xwrite(
+                            attempt / (name + ".rc"),
+                            (str(rc if rc >= 0 else 128 - rc) + "\n").encode(),
+                        )
+                    if cause == "normal_exit" and (rc is None or members != []):
+                        cause = "descendants_or_membership_unresolved"
+
+                result["cause"] = cause or "supervisor_failure"
+                result["external_signals"] = list(EXTERNAL)
+                result["finished"] = stamp()
+                xjson(attempt / (name + ".completed.json"), result)
+
+            return result
+
+
+        def clean_success(result):
+            return (
+                result["cause"] == "normal_exit"
+                and result["returncode"] == 0
+                and result["wait_status_known"] is True
+                and result["live_group_members"] == []
+            )
+
+
+        def phase(case, which):
+            assert which in ("init", "invariant")
+            require_frozen()
+            c = clock()
+            admission = read_json(ROOT / "admissions" / (case + ".json"))
+            assert admission["boot_id"] == c["boot_id"]
+            deadline = admission["suite_deadline_ns"]
+            assert deadline <= admission["admitted_ns"] + SUITE
+            assert deadline <= c["mission_deadline_ns"]
+
+            directory = ROOT / "cases" / case
+            specimen = str(directory / "specimen.tex")
+            expected = (directory / "expected.b").read_text()
+            if which == "invariant":
+                initial = read_json(
+                    directory / "attempts/init-001/classification.json"
+                )
+                assert initial["classification"] == "INIT_PASS"
+
+            private_parent(directory / "attempts")
+            attempt = directory / "attempts" / (which + "-001")
+            attempt.mkdir(mode=0o700, exist_ok=False)
+            xjson(attempt / "started.json", {
+                "phase": which, "case": case,
+                "admission": admission, **stamp(),
+            })
+
+            common = [
+                "-p", "TIME_OUT", "10000",
+                "-p", "MAX_INITIALISATIONS", "100000",
+                "-p", "MAX_OPERATIONS", "100000",
+                "-global_time_out", "180000",
+            ]
+            processes = []
+            if which == "init":
+                fuzz = supervise(
+                    attempt, "fuzz", ["fuzz", "-t", specimen], deadline
+                )
+                processes.append(fuzz)
+                if clean_success(fuzz):
+                    processes.append(supervise(
+                        attempt, "init",
+                        ["probcli", specimen, "-init"] + common + [
+                            "-strict", "-eval", expected.rstrip("\n"),
+                            "-sptxt", str(attempt / "init.sptxt"),
+                            "-his", str(attempt / "init.trace"),
+                            "-his_option", "trace_file",
+                            "-l", str(attempt / "init.log"),
+                        ],
+                        deadline,
+                    ))
+            else:
+                processes.append(supervise(
+                    attempt, "invariant",
+                    ["probcli", specimen,
+                     "-model_check", "-mc_mode", "breadth-first", "-nodead"]
+                    + common + [
+                        "-c", "-strict",
+                        "-sptxt", str(attempt / "invariant.sptxt"),
+                        "-l", str(attempt / "invariant.log"),
+                    ],
+                    deadline,
+                ))
+
+            last = processes[-1]
+            cause = (
+                "normal_exit" if all(p["cause"] == "normal_exit" for p in processes)
+                else next(p["cause"] for p in processes if p["cause"] != "normal_exit")
+            )
+            completed = {
+                "phase": which, "case": case, "deadline_ns": deadline,
+                "cause": cause, "processes": processes, **stamp(),
+            }
+            xjson(attempt / "completed.json", completed)
+            if EXTERNAL:
+                xjson(attempt / "interrupted.json", {
+                    "external_signals": EXTERNAL, "cause": cause,
+                })
+            return 0 if all(clean_success(p) for p in processes) else 1
+
+
+        def preflight():
+            require_frozen()
+            c = clock()
+            parent = ROOT / "preflight"
+            private_parent(parent)
+            attempt = parent / "attempt-001"
+            attempt.mkdir(mode=0o700, exist_ok=False)
+            deadline = min(c["mission_deadline_ns"], now() + SUITE)
+            xjson(attempt / "started.json", {
+                "phase": "preflight", "deadline_ns": deadline, **stamp(),
+            })
+            results = []
+            for name, option in (("tools.version", "-version"), ("tools.help", "-help")):
+                result = supervise(
+                    attempt, name, ["probcli", option], deadline
+                )
+                results.append(result)
+                if not clean_success(result):
+                    break
+            xjson(attempt / "completed.json", {
+                "phase": "preflight", "deadline_ns": deadline,
+                "processes": results,
+                "cause": (
+                    "normal_exit" if all(clean_success(r) for r in results)
+                    else results[-1]["cause"]
+                ),
+                **stamp(),
+            })
+            return 0 if len(results) == 2 and all(
+                clean_success(r) for r in results
+            ) else 1
+
+
+        def main():
+            os.umask(0o077)
+            command = sys.argv[1]
+            if command == "start-clock":
+                start_clock()
+                return 0
+            if command == "admit":
+                admit(sys.argv[2], sys.argv[3])
+                return 0
+            if command == "preflight":
+                return preflight()
+            if command == "phase":
+                return phase(sys.argv[2], sys.argv[3])
+            raise SystemExit("unsupported command")
+
+
+        if __name__ == "__main__":
+            raise SystemExit(main())
+        ```
+
+        ### Supervisor evidence and classification
+
+        For each subprocess, immutable evidence includes:
+
+        - Full argument vector.
+        - Boot-relative and realtime launch references.
+        - Suite deadline and actual remaining time at launch.
+        - PID and process-group ID.
+        - TERM deadline and signals sent, with timestamps/results.
+        - Raw return code, decoded exit status/signal, and whether wait status is known.
+        - Observed remaining live group members.
+        - Termination cause.
+
+        The phase `completed.json` aggregates those records. It means supervision ended, **not** semantic success.
+
+        The retained ordered classifier maps supervision facts as follows:
+
+        | Supervision fact | Classification |
+        |---|---|
+        | Recorded external interruption; unexpected signal; supervisor failure; unresolved descendants | `ATTEMPT_INTERRUPTED` |
+        | `timeout` or `deadline_before_launch`, including deadline-caused SIGKILL | `RESOURCE_UNRESOLVED`, reason timeout |
+        | Tool launch failure | `TOOL_PREFLIGHT_FAILURE` |
+        | Normal nonzero fuzz exit | `FUZZ_FAILURE` |
+        | Normal ProB completion | Continue through retained m030 semantic/export precedence |
+        | Started attempt without reliable completion evidence | `ATTEMPT_INTERRUPTED`, completion unknown |
+
+        A subprocess returning exit code 124 is not itself proof that this supervisor timed out. Recorded termination cause governs; engine timeouts remain detectable through retained classifier rules.
+
+        The runner makes no unbounded `wait()` after KILL. If the OS cannot terminate or reap a process by the deadline, the evidence says so and the mission stops admitting work. It does not claim impossible hard-real-time scheduling guarantees.
+
+        **Supported process assumption:** fuzz and ProB do not daemonize or deliberately escape their process groups. Process groups are supervision, not hostile-code containment. The leader must not approve tools that violate that assumption.
+
+        ## 5. Exact future invocation protocol
+
+        The following commands are instructions for the leader **after acceptance**, not commands executed during this mission.
+
+        The leader first exclusively creates the new root, materializes and reviews the three scripts, records frozen inputs, and starts the mission clock **before preflight**:
+
+        ```sh
+        python3 -B .tmp/mission031/round1/run.py start-clock
+        python3 -B .tmp/mission031/round1/run.py preflight
+        ```
+
+        Admission occurs **before composition**, consumes the retained bucket slot, and never grants a retry:
+
+        ```sh
+        python3 -B .tmp/mission031/round1/run.py admit 90-full-raw recombination
+        python3 -B .tmp/mission031/round1/compose.py 90-full-raw all full raw
+        python3 -B .tmp/mission031/round1/run.py phase 90-full-raw init
+        ```
+
+        After the retained calibrated classifier exclusively records `INIT_PASS`:
+
+        ```sh
+        python3 -B .tmp/mission031/round1/run.py phase 90-full-raw invariant
+        ```
+
+        The same immutable admission deadline applies to both phase commands. Repeat for the other retained cases, using the same case IDs, ordering, styles, buckets, and fresh-composition rules from m030.
+
+        After cases 90–95 have finished or execution has stopped:
+
+        ```sh
+        python3 -B .tmp/mission031/round1/diagnostic_addendum.py recombination
+        python3 -B .tmp/mission031/round1/diagnostic_addendum.py integration-plan
+        ```
+
+        Read `integration-plan.json`. For each **applicable** integration case, in 96-then-97 order:
+
+        ```sh
+        python3 -B .tmp/mission031/round1/run.py admit 96-integration-control integration
+        python3 -B .tmp/mission031/round1/diagnostic_addendum.py compose-integration 96-integration-control
+        python3 -B .tmp/mission031/round1/run.py phase 96-integration-control init
+        ```
+
+        Run its invariant phase only after recorded `INIT_PASS`.
+
+        For an applicable case 97:
+
+        ```sh
+        python3 -B .tmp/mission031/round1/run.py admit 97-integration-evidenced integration
+        python3 -B .tmp/mission031/round1/diagnostic_addendum.py compose-integration 97-integration-evidenced
+        python3 -B .tmp/mission031/round1/run.py phase 97-integration-evidenced init
+        ```
+
+        Again, run invariant checking only after recorded `INIT_PASS`.
+
+        Finally, including after stopped execution or N/A:
+
+        ```sh
+        python3 -B .tmp/mission031/round1/diagnostic_addendum.py integration-report
+        ```
+
+        If the mission clock or a bucket prevents admission, do not force admission or extend the deadline. The final reporters record the resulting missing artifacts. Reporting retained evidence does not authorize another tool execution.
+
+        ## 6. Reasoning, alternatives, and invariants
+
+        ### Why this design
+
+        - **Reuse of `--preview`** preserves the reviewed extraction and assignment machinery while adding only the missing full-machine transformation.
+        - **Prefix/Init/suffix reconstruction** proves the transformation boundary directly, rather than relying on a diff summary or an expected replacement count alone.
+        - **Metadata-driven topology** distinguishes operation-free cases from the exact 31-wrapper integration context without weakening either.
+        - **One admission deadline** prevents fuzz, initialization, invariant checking, or leader classification pauses from renewing the suite’s time allowance.
+        - **Input-tolerant, output-exclusive reporting** preserves incomplete evidence without manufacturing successful comparisons.
+
+        ### Rejected alternatives
+
+        - Editing the frozen control or generator in place.
+        - Generating integration cases through the operation-free composer’s normal output path.
+        - Choosing an initializer from a passing fragment or an unconfirmed single execution.
+        - Calling an unchanged raw initializer a distinct replacement.
+        - Resetting `timeout 190s` before each subprocess.
+        - Killing only the direct ProB process.
+        - Treating missing files, incomplete exports, or a summary-writer exception as model failure.
+        - Reusing an existing summary or attempt directory.
+        - Claiming these integration results satisfy temporal, wrapper-coverage, terminal-witness, or M1/M2 acceptance.
+
+        ### Additional invariants
+
+        1. Case 96 bytes equal the frozen full control.
+        2. Case 97 differs only in the single complete `Init` region.
+        3. Both integration cases retain exact full safety schemas, `Invariant`, field declarations, and ordered wrappers.
+        4. A successful integration valuation agrees with its complete operation-free reference pair.
+        5. One case admission has one immutable deadline and consumes one existing bucket slot.
+        6. No timeout, interruption, unknown wait status, or surviving process-group member permits semantic acceptance.
+        7. Every recombination summary contains exactly three pair records.
+        8. N/A is neither pass nor failure and consumes no execution suite.
+        9. No result in this addendum authorizes a canonical change.
+
+        ## 7. Bounded implementation and acceptance plan
+
+        All implementation remains confined to the proposed fresh scratch root. No edit to `docs/TESTPLAN.md`, the authoritative specification, the frozen generator, manifests, or product code is part of this correction.
+
+        | Artifact | Required acceptance evidence |
+        |---|---|
+        | `.tmp/mission031/round1/compose.py` | Only the three administrative substitutions; retained m030 composition mechanisms unchanged |
+        | `.tmp/mission031/round1/diagnostic_addendum.py` | Deterministic 96 exact copy; 97 single-region replacement; complete metadata; N/A handling; both exclusive summary writers |
+        | `.tmp/mission031/round1/run.py` | Shared immutable deadline; process-group termination; launch/wait/termination evidence; unchanged ProB options and suite buckets |
+        | `.tmp/mission031/round1/recombination.json` | Exactly three pairs, including incomplete and failed forms; no missing artifact converted to acceptance |
+        | `.tmp/mission031/round1/integration.json` | Exactly two case outcomes, preserved byte/topology/value comparisons, truthful N/A/not-run distinction |
+
+        Before production diagnosis, the leader should test the **new mechanisms with synthetic artifacts and dummy subprocesses**, without consuming or claiming ProB model evidence:
+
+        - **Composition:** verify 96 exact bytes; verify 97 prefix/suffix identity and changed `Init`; alter one wrapper, field, RHS, or outside byte and require rejection.
+        - **N/A:** raw-only accepted → 96 applicable, 97 N/A; no accepted pair → both not run; accepted atoms and single → atoms selected.
+        - **Recombination:** remove each required artifact in turn, including an entire case directory and a pass valuation; require three records, exact missing paths, and false acceptance. Test malformed JSON and dangling symlinks separately.
+        - **Immutability:** precreate every output type, including a dangling symlink; require refusal without truncation.
+        - **Deadlines:** make fuzz consume most of the suite; confirm ProB receives only remaining time. Delay classification; confirm invariant execution does not reset the deadline.
+        - **Process groups:** dummy child and grandchild ignore TERM; require group KILL and retained termination evidence. Test external INT/TERM/HUP, launch failure, ordinary nonzero exit, and direct-child exit with surviving descendants.
+        - **Evidence precedence:** demonstrate that timeout-caused SIGKILL remains timeout, while an unexplained signal is interruption.
+        - **Integration reporting:** exercise control pass/fail/incomplete against replacement pass/fail/incomplete and raw-only N/A; no combination may authorize canonical or product changes.
+
+        These synthetic tests establish the new scripts’ mechanics only. The retained smoke/constants export calibration and all subsequent m030 acceptance gates still have to run separately.
+
+        ## 8. Result status
+
+        | Criterion | Worker status | Evidence |
+        |---|---|---|
+        | Integration composition, metadata, N/A, exclusive report | Provided for review | §3 code and §5 invocation protocol |
+        | Absolute-deadline process-group runner and evidence | Provided for review | §4 code and classification mapping |
+        | Incomplete-safe complete three-pair writer | Provided for review | `recombination()` and `Evidence` in §3 |
+        | Accepted m030 mechanisms retained | Provided for review | §1 incorporation table and bounded supersession |
+        | Execution or model success | **Unresolved—not attempted** | No commands or proposed scripts executed |
+        | File/Git/Beads/Ethos mutation | **None performed** | Read-only tool use only |
+
+        The leader persists this artifact; `gstack-reviewer` evaluates it independently. Export calibration, initialization, recombination, and full-machine integration remain unproved.
+    - mission: m-2026-10-18-031
+      round: 2
+      created_at: "2026-10-18T22:50:12Z"
+      author: gstack-architect
+      verdict: pass
+      confidence: 0.99
+      files_changed: []
+      evidence:
+        - name: Validated complete corrected addendum and mission envelope
+          status: pass
+        - name: Bounded post-KILL observation, poison/ledger, and external-signal precedence implemented in design
+          status: pass
+        - name: Absolute frozen tool identities and prelaunch/cache/launch provenance implemented in design
+          status: pass
+        - name: Type-safe per-case completion inspection and incomplete-safe recombination retained
+          status: pass
+        - name: No execution, edit, canonical fix, or product authorization
+          status: pass
+      prose: |
+        --- ethos-result ---
+        mission: m-2026-10-18-031
+        round: 2
+        author: gstack-architect
+        --- end-ethos-result ---
+
+        ## Recommended design
+
+        Retain the accepted m030 mechanisms and m031 integration construction. Supersede the four defective mechanisms identified by the round-1 reviewer:
+
+        1. Reserve **two seconds for TERM grace and three seconds for post-KILL polling/reaping**, inside the existing absolute deadline.
+        2. Persist an **exclusive, irreversible mission-stop artifact** for unsafe or failed supervision. All command entry points refuse a stopped root.
+        3. Inspect required phase classifications **and completions independently of the case outcome**, with strict JSON validation and per-case exception containment.
+        4. Execute only **approved absolute executable paths**, revalidate their identities immediately before launch, bind them into launch/cache evidence, preflight both tools, and make recorded external signals defeat normal success.
+
+        This is a complete **source-level executable addendum**: the unchanged source is identified precisely, and every replacement mechanism is supplied below. It is not authorization to materialize or execute it.
+
+        **Status:** independent review pending. No files, Git state, Beads state, or Ethos state were changed. No scripts, subprocess tests, fuzz, or ProB were executed.
+
+        ## 1. Authority, scope, and retained mechanisms
+
+        Consumed:
+
+        - `.punt-labs/ethos/missions/m-2026-10-18-031/contract.yaml`
+        - The complete persisted round-1 result and reflection:
+          - `.punt-labs/ethos/missions/m-2026-10-18-031/results.yaml`
+          - `.punt-labs/ethos/missions/m-2026-10-18-031/reflections.yaml`
+        - The complete `.tmp/mission031-review-round1.md`
+        - `.tmp/mission031-design.md`
+        - The relevant executable composition, cache, budget, calibration, and classification sections of `.tmp/mission030-design-round2.md`
+        - `.tmp/mission030-review-round2.md`
+
+        I started with `docs/spec/points.target.spec.tex` and reconciled the applicable architecture, ADR, test-plan, generator, and scaffold boundaries. The model retains six pending slots; the three-slot prose in `DESIGN.md` is not a composition input. This correction proposes no model or product change.
+
+        The following remain unchanged:
+
+        - Extraction boundaries, exact schema modes, declaration projection, and initializer forms.
+        - Deterministic reduction, failure signatures, calibration, and classification semantics.
+        - The 64-suite allocation and its non-borrowable buckets.
+        - The 60-minute mission limit and minute-40 diagnosis admission cutoff.
+        - Fresh confirmations and separately composed cases 90–95.
+        - Case 96’s exact full-control copy.
+        - Case 97’s single complete `Init` replacement and outside-byte equality.
+        - Exact 84-field/31-wrapper integration topology and valuation comparison.
+        - Atoms-before-single replacement preference and raw-only N/A handling.
+        - Exclusive publication and preservation of partial evidence.
+        - No canonical or product authorization inferred from diagnostic success.
+
+        ### Source assembly
+
+        After an independently persisted evaluator `stop` and separate execution authorization, use a **fresh, exclusively created** root:
+
+        ```text
+        .tmp/mission031/round2/
+        ```
+
+        Do not create or reuse the round-1 root.
+
+        The source assembly is exact:
+
+        | Path | Source |
+        |---|---|
+        | `.tmp/mission031/round2/compose.py` | Retained m030 §3.5 composer, with mission `m-2026-10-18-031`, round `2`, root `.tmp/mission031/round2/cases`, and the entry guard below |
+        | `.tmp/mission031/round2/safety.py` | Complete new module in §3 |
+        | `.tmp/mission031/round2/diagnostic_addendum.py` | m031 round-1 §3 module, root changed to round2, with the §4 replacement block immediately before its final `if __name__ == "__main__": main()` |
+        | `.tmp/mission031/round2/run.py` | Complete replacement in §5 |
+
+        The replacement block intentionally rebinds the old inspection functions in the same module namespace. Consequently, the retained recombination and integration functions call the corrected implementations. There is no execution of an old runner or dynamic extraction from Markdown.
+
+        Prepend this guard to the retained composer, before reading inputs or creating directories:
+
+        ```python
+        import safety as _mission_safety
+        _mission_safety.guard()
+        ```
+
+        All four materialized scripts, approvals, retained inputs, and the accepted round-2 artifact/review must be included in the frozen inventory.
+
+        ## 2. Corrected contracts
+
+        ### Deadline and supervision contract
+
+        For absolute suite deadline `D` and launch time `L`:
+
+        ```text
+        TERM deadline = min(L + 190 seconds, D − 5 seconds)
+        KILL deadline = min(actual TERM time + 2 seconds, D − 3 seconds)
+        observation deadline = D
+        ```
+
+        After KILL, repeatedly poll the direct child and inspect live process-group membership until both are resolved or `D` is reached. No new five-second allowance is introduced in finalization.
+
+        The final record contains:
+
+        - Last observation timestamp.
+        - Number of observations.
+        - Whether the direct child was reaped.
+        - Known or unknown return status.
+        - Final live membership, including `null` for unknown membership.
+        - Scheduled and actual termination evidence.
+
+        An unsafe final observation or any supervision failure permanently stops the root.
+
+        A durable prelaunch supervision receipt, followed only by a safe-closure receipt, also prevents a later invocation from overlooking a supervisor crash or a failure to publish the stop artifact. Neither receipt is deleted.
+
+        ### External-signal precedence
+
+        Two facts are kept separately:
+
+        - `trigger_cause` / `trigger_ns`: the earliest initiating event, using the first recorded external timestamp versus the timeout timestamp. A tie belongs to timeout.
+        - `cause`: external interruption if any external event was recorded before the completion latch; otherwise supervisor failure or the initiating cause.
+
+        Thus:
+
+        - Timeout-driven KILL without an external signal remains timeout.
+        - An external signal recorded after timeout retains timeout as the initiating event but produces an interrupted attempt under retained m030 precedence.
+        - An external signal after the last successful poll but before completion overrides normal success.
+        - `clean_success` requires an empty external-signal array.
+        - Aggregate completion prefers external interruption and returns nonzero.
+
+        Completion uses an explicit signal-masked latch. Signals already handled or pending at that latch are included. Process-level publication restores the mask, allowing later signals to be captured by phase completion. The terminal phase latch remains masked through CLI exit: no further work is admitted after that logical completion point.
+
+        ### Poison contract
+
+        Any entry at:
+
+        ```text
+        .tmp/mission031/round2/mission-stop.json
+        ```
+
+        including a malformed file, directory, or dangling symlink, causes refusal. There is no reset, removal, retry, or override command.
+
+        All CLI entry points—including reporting commands—refuse a poisoned root. This is the requested stop condition, not a missing-input condition. The retained “always writes three pairs” guarantee applies once a reporting command is admitted: missing or malformed case evidence cannot abort its traversal. An explicit mission-stop refusal, output collision, filesystem failure, or process death remains a visible failure.
+
+        ### Tool contract
+
+        Approved installation candidates are:
+
+        ```text
+        /home/jfreeman/Applications/ProB/probcli
+        /home/jfreeman/Applications/ProB/lib/fuzz
+        ```
+
+        The approval contains their **resolved absolute paths, SHA-256 hashes, and regular-file identities**. No hash is invented in this artifact.
+
+        The exact approved paths are used as `argv[0]`. Both identities are revalidated immediately before every launch, including when ProB may invoke its bundled fuzz parser.
+
+        Preflight retains the two ProB information calls and adds an exact-fuzz type check of the already-frozen authoritative source. This adds no specimen ProB invocation and does not enlarge any suite bucket.
+
+        ## 3. Complete `.tmp/mission031/round2/safety.py`
+
+        ```python
+        from pathlib import Path
+        import hashlib
+        import json
+        import math
+        import os
+        import re
+        import stat
+        import sys
+        import time
+        import uuid
+
+        ROOT = Path(".tmp/mission031/round2")
+        STOP = ROOT / "mission-stop.json"
+        LEDGER = ROOT / "supervisions"
+        APPROVAL = ROOT / "approved-tools.json"
+        FROZEN = ROOT / "frozen-inputs.json"
+
+        CANDIDATES = {
+            "probcli": Path("/home/jfreeman/Applications/ProB/probcli"),
+            "fuzz": Path("/home/jfreeman/Applications/ProB/lib/fuzz"),
+        }
+        STAT_KEYS = (
+            "dev", "ino", "mode", "uid", "gid", "size", "mtime_ns", "ctime_ns",
+        )
+        HASH_RE = re.compile(r"[0-9a-f]{64}")
+
+
+        class Stopped(RuntimeError):
+            pass
+
+
+        def need(condition, reason):
+            if not condition:
+                raise ValueError(reason)
+
+
+        def now():
+            return time.clock_gettime_ns(time.CLOCK_BOOTTIME)
+
+
+        def stamp():
+            return {"boottime_ns": now(), "realtime_ns": time.time_ns()}
+
+
+        def sha(data):
+            return hashlib.sha256(data).hexdigest()
+
+
+        def encoded(value):
+            return (
+                json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n"
+            ).encode()
+
+
+        def json_tree(value):
+            if value is None or type(value) in (str, bool, int):
+                return True
+            if type(value) is float:
+                return math.isfinite(value)
+            if type(value) is list:
+                return all(json_tree(x) for x in value)
+            if type(value) is dict:
+                return all(type(k) is str and json_tree(v) for k, v in value.items())
+            return False
+
+
+        def strict_json(data):
+            def object_pairs(pairs):
+                result = {}
+                for key, value in pairs:
+                    need(key not in result, "duplicate_json_key")
+                    result[key] = value
+                return result
+
+            def bad_constant(_):
+                raise ValueError("nonfinite_json_number")
+
+            value = json.loads(
+                data, object_pairs_hook=object_pairs, parse_constant=bad_constant
+            )
+            need(json_tree(value), "invalid_json_tree")
+            return value
+
+
+        def identity(info):
+            return {
+                "dev": info.st_dev,
+                "ino": info.st_ino,
+                "mode": info.st_mode,
+                "uid": info.st_uid,
+                "gid": info.st_gid,
+                "size": info.st_size,
+                "mtime_ns": info.st_mtime_ns,
+                "ctime_ns": info.st_ctime_ns,
+            }
+
+
+        def present(path):
+            try:
+                path.lstat()
+                return True
+            except FileNotFoundError:
+                return False
+
+
+        def read_file(path):
+            """No final symlink, no special file, and no changing read snapshot."""
+            path = Path(path)
+            fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+            try:
+                before = os.fstat(fd)
+                need(stat.S_ISREG(before.st_mode), "not_regular_file")
+                chunks = []
+                while True:
+                    chunk = os.read(fd, 1024 * 1024)
+                    if not chunk:
+                        break
+                    chunks.append(chunk)
+                after = os.fstat(fd)
+                named = path.lstat()
+                need(identity(before) == identity(after), "file_changed_during_read")
+                need(identity(after) == identity(named), "path_changed_during_read")
+                data = b"".join(chunks)
+                need(len(data) == after.st_size, "short_file_snapshot")
+                return data, identity(after)
+            finally:
+                os.close(fd)
+
+
+        def read_json(path):
+            return strict_json(read_file(path)[0])
+
+
+        def sync_directory(path):
+            fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY)
+            try:
+                os.fsync(fd)
+            finally:
+                os.close(fd)
+
+
+        def xwrite(path, data):
+            with Path(path).open("xb") as stream:
+                stream.write(data)
+                stream.flush()
+                os.fsync(stream.fileno())
+            sync_directory(Path(path).parent)
+
+
+        def xjson(path, value):
+            xwrite(path, encoded(value))
+
+
+        def private_parent(path):
+            try:
+                path.mkdir(mode=0o700)
+            except FileExistsError:
+                info = path.lstat()
+                need(stat.S_ISDIR(info.st_mode), "parent_not_directory")
+                need(info.st_uid == os.getuid(), "parent_wrong_owner")
+                need(info.st_mode & 0o077 == 0, "parent_not_private")
+
+
+        def poison(reason, evidence):
+            """Existence alone is authoritative; never replace or remove the marker."""
+            value = {
+                "format_version": 1,
+                "mission": "m-2026-10-18-031",
+                "reason": reason,
+                "evidence": evidence,
+                **stamp(),
+            }
+            try:
+                xjson(STOP, value)
+            except FileExistsError:
+                pass
+
+
+        def guard():
+            if present(STOP):
+                raise Stopped("MISSION_STOP_PRESENT")
+
+            if not present(LEDGER):
+                return
+
+            try:
+                info = LEDGER.lstat()
+                need(stat.S_ISDIR(info.st_mode), "invalid_supervision_ledger")
+                for started in sorted(LEDGER.glob("*.started.json")):
+                    safe = started.with_name(
+                        started.name.replace(".started.json", ".safe.json")
+                    )
+                    need(present(safe), "unclosed_supervision")
+                    start_bytes = read_file(started)[0]
+                    receipt = read_json(safe)
+                    need(type(receipt) is dict, "invalid_safe_receipt")
+                    need(receipt.get("safe") is True, "unsafe_receipt")
+                    need(
+                        receipt.get("started_sha256") == sha(start_bytes),
+                        "safe_receipt_start_mismatch",
+                    )
+                    complete = receipt.get("completed")
+                    digest = receipt.get("completed_sha256")
+                    need(type(complete) is str, "invalid_receipt_path")
+                    need(type(digest) is str and HASH_RE.fullmatch(digest),
+                         "invalid_receipt_hash")
+                    need(sha(read_file(Path(complete))[0]) == digest,
+                         "safe_receipt_completion_mismatch")
+            except Exception as exc:
+                # A surviving start receipt also protects against failure to persist STOP.
+                poison("unclosed_or_invalid_supervision", {
+                    "exception": type(exc).__name__,
+                })
+                raise Stopped("UNRESOLVED_SUPERVISION") from exc
+
+
+        def begin_supervision(attempt, name):
+            private_parent(LEDGER)
+            token = uuid.uuid4().hex
+            started = LEDGER / (token + ".started.json")
+            xjson(started, {
+                "attempt": str(attempt), "name": name, **stamp(),
+            })
+            return started
+
+
+        def close_supervision(started, completed):
+            xjson(
+                started.with_name(
+                    started.name.replace(".started.json", ".safe.json")
+                ),
+                {
+                    "safe": True,
+                    "started_sha256": sha(read_file(started)[0]),
+                    "completed": str(completed),
+                    "completed_sha256": sha(read_file(completed)[0]),
+                    **stamp(),
+                },
+            )
+
+
+        def validate_tool(value):
+            need(type(value) is dict, "tool_not_object")
+            need(set(value) == {"path", "sha256", "stat"}, "tool_keys")
+            path = value["path"]
+            need(type(path) is str and Path(path).is_absolute(), "tool_not_absolute")
+            need(str(Path(path)) == path and ".." not in Path(path).parts,
+                 "tool_path_not_normalized")
+            need(type(value["sha256"]) is str and
+                 HASH_RE.fullmatch(value["sha256"]), "tool_hash")
+            info = value["stat"]
+            need(type(info) is dict and set(info) == set(STAT_KEYS), "tool_stat")
+            need(all(type(info[k]) is int for k in STAT_KEYS), "tool_stat_types")
+            need(stat.S_ISREG(info["mode"]), "tool_not_regular")
+            need(info["mode"] & 0o111 != 0, "tool_not_executable")
+            return True
+
+
+        def tool_snapshot(path):
+            path = Path(path)
+            need(path.is_absolute(), "tool_path_not_absolute")
+            resolved = path.resolve(strict=True)
+            data, info = read_file(resolved)
+            need(os.access(resolved, os.X_OK), "tool_not_executable")
+            value = {"path": str(resolved), "sha256": sha(data), "stat": info}
+            validate_tool(value)
+            return value
+
+
+        def inventory():
+            return {
+                name: tool_snapshot(path) for name, path in CANDIDATES.items()
+            }
+
+
+        def validate_freeze(value):
+            need(type(value) is dict, "freeze_not_object")
+            need(type(value.get("format_version")) is int and
+                 value["format_version"] == 2, "freeze_version")
+            table = value.get("sha256")
+            tools = value.get("tools")
+            need(type(table) is dict and bool(table), "freeze_inventory")
+            need(type(tools) is dict and set(tools) == set(CANDIDATES), "freeze_tools")
+            for path, digest in table.items():
+                need(type(path) is str and bool(path), "freeze_path")
+                need(type(digest) is str and HASH_RE.fullmatch(digest), "freeze_hash")
+            for name, tool in tools.items():
+                validate_tool(tool)
+                need(
+                    tool["path"] == str(CANDIDATES[name].resolve(strict=True)),
+                    "unapproved_executable_path",
+                )
+                need(table.get(tool["path"]) == tool["sha256"],
+                     "tool_missing_from_hash_inventory")
+            return value
+
+
+        def frozen():
+            return validate_freeze(read_json(FROZEN))
+
+
+        def check_frozen():
+            value = frozen()
+            for path, digest in value["sha256"].items():
+                need(sha(read_file(Path(path))[0]) == digest, "INPUT_DRIFT")
+            for tool in value["tools"].values():
+                need(tool_snapshot(tool["path"]) == tool, "TOOL_IDENTITY_DRIFT")
+            return value
+
+
+        def checked_tools():
+            """Call immediately before Popen; no PATH lookup is performed."""
+            value = frozen()
+            actual = {
+                name: tool_snapshot(tool["path"])
+                for name, tool in value["tools"].items()
+            }
+            need(actual == value["tools"], "TOOL_IDENTITY_DRIFT")
+            return actual
+
+
+        def freeze(input_paths):
+            guard()
+            need(type(input_paths) is list and
+                 all(type(p) is str for p in input_paths), "input_path_list")
+            approval = read_json(APPROVAL)
+            need(type(approval) is dict and approval.get("approved") is True,
+                 "tools_not_approved")
+            tools = inventory()
+            need(approval.get("tools") == tools, "approval_identity_mismatch")
+
+            mandatory = [
+                str(ROOT / name) for name in (
+                    "compose.py", "diagnostic_addendum.py", "safety.py", "run.py",
+                )
+            ] + [str(APPROVAL), "docs/spec/points.target.spec.tex"]
+
+            names = sorted(set(input_paths + mandatory))
+            need(str(FROZEN) not in names, "recursive_freeze_inventory")
+            hashes = {p: sha(read_file(Path(p))[0]) for p in names}
+            hashes.update({v["path"]: v["sha256"] for v in tools.values()})
+            value = {"format_version": 2, "sha256": hashes, "tools": tools}
+            validate_freeze(value)
+            xjson(FROZEN, value)
+
+
+        def cache_binding(retained_key, argv_vectors):
+            """
+            Preserve the entire m030 key. Bind its tool/command terms to the exact
+            executable identities and absolute command vectors used by this runner.
+            """
+            guard()
+            value = check_frozen()
+            need(json_tree(retained_key), "invalid_retained_cache_key")
+            need(type(argv_vectors) is list, "invalid_command_vectors")
+            approved = {v["path"] for v in value["tools"].values()}
+            for argv in argv_vectors:
+                need(type(argv) is list and bool(argv) and
+                     all(type(x) is str for x in argv), "invalid_argv")
+                need(argv[0] in approved, "unapproved_cache_executable")
+            result = {
+                "retained_key": retained_key,
+                "tools": value["tools"],
+                "argv_vectors": argv_vectors,
+                "frozen_inputs_sha256": sha(read_file(FROZEN)[0]),
+            }
+            return {"identity": result, "sha256": sha(encoded(result))}
+
+
+        def main():
+            os.umask(0o077)
+            guard()
+            need(len(sys.argv) >= 2, "missing_command")
+            if sys.argv[1:] == ["inventory"]:
+                print(encoded({"approved": False, "tools": inventory()}).decode(),
+                      end="")
+                return 0
+            if len(sys.argv) == 3 and sys.argv[1] == "freeze":
+                freeze(read_json(Path(sys.argv[2])))
+                return 0
+            raise ValueError("unsupported_command")
+
+
+        if __name__ == "__main__":
+            try:
+                raise SystemExit(main())
+            except Exception as exc:
+                print(type(exc).__name__ + ": refusal", file=sys.stderr)
+                raise SystemExit(2)
+        ```
+
+        `inventory` is a future read-only identity inspection, not automatic approval. The leader must independently approve its exact values in `approved-tools.json` before freezing. `input_paths` must retain the complete m030/m031 input inventory; the mandatory list above supplements rather than replaces it.
+
+        The existing m030 cache driver must use `cache_binding()` for its identity and preserve its other key terms. Fresh confirmations and cases 93–95 continue to bypass cache reuse.
+
+        ## 4. Complete diagnostic replacement block
+
+        Insert this block in the retained m031 diagnostic module immediately before its final main guard. Change its original `ROOT` to `.tmp/mission031/round2`.
+
+        Unchanged integration construction, recombination pair construction, planning, and reporting functions remain in that module.
+
+        ```python
+        import safety as rt
+
+        ROOT = rt.ROOT
+        CASES = ROOT / "cases"
+        COMPOSER = ROOT / "compose.py"
+
+        CLASSIFICATIONS = {
+            "INPUT_DRIFT", "ATTEMPT_ADMISSION_FAILURE", "ATTEMPT_INTERRUPTED",
+            "RESOURCE_UNRESOLVED", "TOOL_PREFLIGHT_FAILURE", "FUZZ_FAILURE",
+            "TRANSLATION_FAILURE", "CONSTANT_DETERMINATION_FAILURE",
+            "CONSTANT_SETUP_INCONSISTENT", "CONSTANT_SETUP_NO_WITNESS",
+            "INIT_BOUNDARY_FAILURE", "EXPORT_FORMAT_FAILURE", "EXPORT_INCOMPLETE",
+            "NO_INITIAL_STATE", "VALUATION_MISMATCH", "INVARIANT_FAILURE",
+            "ENGINE_FAILURE", "INIT_PASS", "INVARIANT_PASS",
+        }
+        CAUSES = {
+            "normal_exit", "unexpected_signal", "external_interruption", "timeout",
+            "deadline_before_launch", "launch_failure", "supervisor_failure",
+            "descendants_or_membership_unresolved",
+        }
+
+
+        def nonnegative(value):
+            return type(value) is int and value >= 0
+
+
+        def positive(value):
+            return type(value) is int and value > 0
+
+
+        def digest(value):
+            return type(value) is str and rt.HASH_RE.fullmatch(value) is not None
+
+
+        def string_list(value):
+            return type(value) is list and all(type(x) is str for x in value)
+
+
+        def unique_strings(value):
+            return string_list(value) and len(value) == len(set(value))
+
+
+        def schema(value, spec, where="$"):
+            """Validate every consumed node before indexing or iterating it."""
+            if type(spec) is dict:
+                rt.need(type(value) is dict, where + ":object")
+                for key, child in spec.items():
+                    rt.need(key in value, where + ":missing:" + key)
+                    schema(value[key], child, where + "." + key)
+            elif type(spec) is list:
+                rt.need(type(value) is list, where + ":array")
+                for index, child in enumerate(value):
+                    schema(child, spec[0], where + "[" + str(index) + "]")
+            elif type(spec) is tuple:
+                for alternative in spec:
+                    try:
+                        schema(value, alternative, where)
+                        return
+                    except (ValueError, TypeError):
+                        pass
+                raise ValueError(where + ":union")
+            elif isinstance(spec, type):
+                rt.need(type(value) is spec, where + ":" + spec.__name__)
+            else:
+                rt.need(bool(spec(value)), where + ":predicate")
+
+
+        STAMP = {"boottime_ns": nonnegative, "realtime_ns": nonnegative}
+        EXTERNAL_EVENT = {
+            "signal": lambda x: type(x) is int and x in (1, 2, 15),
+            "origin": str,
+            **STAMP,
+        }
+        SENT_EVENT = {
+            "signal": lambda x: type(x) is int and x in (9, 15),
+            "pgid": positive,
+            "result": str,
+            **STAMP,
+        }
+        TOPOLOGY = {
+            "promotion_count": nonnegative,
+            "operation_count": nonnegative,
+            "operation_names": unique_strings,
+            "variable_count": nonnegative,
+            "persistent_fields": unique_strings,
+        }
+        PHASE_CLASS = {
+            "classification": lambda x: type(x) is str and x in CLASSIFICATIONS,
+            "specimen_sha256": digest,
+            "topology": (type(None), TOPOLOGY),
+        }
+        CASE_CLASS = {
+            "classification": lambda x: type(x) is str and x in CLASSIFICATIONS,
+            "specimen_sha256": digest,
+            "inputs_unchanged": bool,
+            # Its semantic normalization remains governed by m030 §4.5.
+            "comparison_signature": (type(None), dict),
+        }
+        PROCESS = {
+            "name": str,
+            "tool": lambda x: type(x) is str and x in ("fuzz", "probcli"),
+            "argv": string_list,
+            "executable": rt.validate_tool,
+            "frozen_inputs_sha256": digest,
+            "deadline_ns": positive,
+            "launched": bool,
+            "pid": (type(None), positive),
+            "pgid": (type(None), positive),
+            "launch_ns": (type(None), nonnegative),
+            "remaining_at_launch_ns": (type(None), positive),
+            "term_deadline_ns": (type(None), nonnegative),
+            "kill_deadline_ns": (type(None), nonnegative),
+            "returncode": (type(None), int),
+            "wait_status_known": bool,
+            "child_reaped": bool,
+            "exit_status": (type(None), nonnegative),
+            "signal": (type(None), positive),
+            "live_group_members": (type(None), [positive]),
+            "final_observation": (type(None), STAMP),
+            "observations": nonnegative,
+            "signals_sent": [SENT_EVENT],
+            "external_signals": [EXTERNAL_EVENT],
+            "supervisor_errors": [str],
+            "trigger_cause": lambda x: type(x) is str and x in CAUSES,
+            "trigger_ns": nonnegative,
+            "cause": lambda x: type(x) is str and x in CAUSES,
+            "stdout_sha256": (type(None), digest),
+            "finished": STAMP,
+        }
+        COMPLETION = {
+            "phase": str,
+            "case": str,
+            "deadline_ns": positive,
+            "cause": lambda x: type(x) is str and x in CAUSES,
+            "processes": [PROCESS],
+            "external_signals": [EXTERNAL_EVENT],
+            "clean_success": bool,
+            "finished": STAMP,
+            "tools": {
+                "fuzz": rt.validate_tool,
+                "probcli": rt.validate_tool,
+            },
+            "frozen_inputs_sha256": digest,
+        }
+
+
+        class Evidence:
+            def __init__(self):
+                self.missing = []
+                self.invalid = []
+                self.hashes = {}
+
+            def bad(self, path, reason):
+                self.invalid.append({"path": str(path), "reason": reason})
+
+            def read(self, path, as_json=False, optional=False):
+                try:
+                    # lstat distinguishes a dangling symlink from absence.
+                    if not rt.present(path):
+                        if not optional:
+                            self.missing.append(str(path))
+                        return None
+                    data = rt.read_file(path)[0]
+                    self.hashes[str(path)] = rt.sha(data)
+                    if not as_json:
+                        return data
+                    value = rt.strict_json(data)
+                    rt.need(type(value) is dict, "expected_json_object")
+                    return value
+                except FileNotFoundError:
+                    if not optional:
+                        self.missing.append(str(path))
+                except Exception as exc:
+                    self.bad(path, "read_or_json:" + type(exc).__name__)
+                return None
+
+            def validate(self, path, value, spec):
+                if value is None:
+                    return False
+                try:
+                    rt.need(rt.json_tree(value), "invalid_json_tree")
+                    schema(value, spec)
+                    return True
+                except Exception as exc:
+                    reason = str(exc) if isinstance(exc, ValueError) else type(exc).__name__
+                    self.bad(path, "schema:" + reason)
+                    return False
+
+            def public(self):
+                return {
+                    "missing_artifacts": sorted(set(self.missing)),
+                    "invalid_artifacts": sorted(
+                        self.invalid, key=lambda x: (x["path"], x["reason"])
+                    ),
+                    "evidence_sha256": dict(sorted(self.hashes.items())),
+                }
+
+            def clean(self):
+                return not self.missing and not self.invalid
+
+
+        def freeze_check():
+            e = Evidence()
+            value = e.read(rt.FROZEN, True)
+            if value is None:
+                return e
+            try:
+                rt.validate_freeze(value)
+            except Exception as exc:
+                e.bad(rt.FROZEN, "freeze_schema:" + type(exc).__name__)
+                return e
+
+            for name, expected in sorted(value["sha256"].items()):
+                data = e.read(Path(name))
+                if data is not None and rt.sha(data) != expected:
+                    e.bad(Path(name), "input_drift")
+            for tool in value["tools"].values():
+                try:
+                    if rt.tool_snapshot(tool["path"]) != tool:
+                        e.bad(Path(tool["path"]), "executable_identity_drift")
+                except Exception as exc:
+                    e.bad(Path(tool["path"]), "executable:" + type(exc).__name__)
+            return e
+
+
+        def require_frozen():
+            rt.guard()
+            e = freeze_check()
+            if not e.clean():
+                raise RuntimeError("INPUT_DRIFT_OR_MISSING_FROZEN_INPUT")
+
+
+        def topology_comparison(observed, metadata):
+            fields = metadata["persistent_fields"]
+            operations = metadata.get("expected_operation_names", [])
+            count = metadata["expected_operation_count"]
+            answer = {
+                "expected_operation_count": count,
+                "expected_operation_names": operations,
+                "expected_variable_count": len(fields),
+                "expected_promotion_count": 0,
+                "observed": observed,
+                "matches": False,
+            }
+            try:
+                schema(observed, TOPOLOGY)
+            except Exception:
+                return answer
+            answer["matches"] = (
+                observed["promotion_count"] == 0
+                and observed["operation_count"] == count
+                and observed["operation_names"] == operations
+                and observed["variable_count"] == len(fields)
+                and sorted(observed["persistent_fields"]) == sorted(fields)
+            )
+            return answer
+
+
+        def valid_valuation(value, metadata, specimen_hash):
+            try:
+                schema(value, {
+                    "complete": bool,
+                    "specimen_sha256": digest,
+                    "persistent_fields": unique_strings,
+                    "canonical_constants": dict,
+                    "init_valuation_set": [dict],
+                    "invariant_initial_valuation_set": [dict],
+                })
+                rt.need(rt.json_tree(value), "valuation_json_tree")
+                fields = metadata["persistent_fields"]
+                states = value["init_valuation_set"]
+                other = value["invariant_initial_valuation_set"]
+                return (
+                    value["complete"] is True
+                    and value["specimen_sha256"] == specimen_hash
+                    and value["persistent_fields"] == fields
+                    and bool(value["canonical_constants"])
+                    and bool(states) and bool(other)
+                    and all(set(state) == set(fields) for state in states + other)
+                    and rt.encoded(states) == rt.encoded(other)
+                )
+            except Exception:
+                return False
+
+
+        def same_values(left, right):
+            if type(left) is not dict or type(right) is not dict:
+                return False
+            try:
+                return all(
+                    key in left and key in right
+                    and rt.encoded(left[key]) == rt.encoded(right[key])
+                    for key in VALUE_KEYS
+                )
+            except Exception:
+                return False
+
+
+        def process_clean(p):
+            return (
+                p["cause"] == "normal_exit"
+                and p["returncode"] == 0
+                and p["launched"] is True
+                and p["wait_status_known"] is True
+                and p["child_reaped"] is True
+                and p["live_group_members"] == []
+                and p["external_signals"] == []
+                and p["supervisor_errors"] == []
+            )
+
+
+        def check_completion(e, path, done, case, phase, tools, frozen_hash):
+            if not e.validate(path, done, COMPLETION):
+                return False
+            try:
+                rt.need(done["phase"] == phase and done["case"] == case,
+                        "completion_case_or_phase")
+                processes = done["processes"]
+                names = [p["name"] for p in processes]
+                allowed = (
+                    (["fuzz"], ["fuzz", "init"]) if phase == "init"
+                    else (["invariant"],)
+                )
+                rt.need(names in allowed, "completion_process_inventory")
+                rt.need(done["tools"] == tools, "completion_tools")
+                rt.need(done["frozen_inputs_sha256"] == frozen_hash,
+                        "completion_freeze")
+
+                for p in processes:
+                    rt.need(bool(p["argv"]), "empty_argv")
+                    rt.need(p["executable"] == tools[p["tool"]], "process_tool")
+                    rt.need(p["argv"][0] == p["executable"]["path"], "process_argv0")
+                    rt.need(p["frozen_inputs_sha256"] == frozen_hash, "process_freeze")
+                    rt.need(p["deadline_ns"] == done["deadline_ns"], "process_deadline")
+
+                    if p["external_signals"]:
+                        rt.need(p["cause"] == "external_interruption",
+                                "process_external_precedence")
+                    if p["launched"]:
+                        rt.need(p["pid"] is not None and p["pgid"] == p["pid"],
+                                "process_identity")
+                        rt.need(p["launch_ns"] is not None and
+                                p["term_deadline_ns"] is not None,
+                                "process_launch_times")
+                        rt.need(p["final_observation"] is not None and
+                                p["observations"] > 0, "missing_final_observation")
+                        rt.need(p["wait_status_known"] == (p["returncode"] is not None),
+                                "wait_status_consistency")
+                        rt.need(p["child_reaped"] == p["wait_status_known"],
+                                "reap_consistency")
+                    else:
+                        rt.need(
+                            p["pid"] is None and p["pgid"] is None
+                            and p["returncode"] is None
+                            and p["wait_status_known"] is False
+                            and p["child_reaped"] is False,
+                            "unlaunched_process_state",
+                        )
+
+                    if p["returncode"] is not None:
+                        rc = p["returncode"]
+                        rt.need(p["exit_status"] == (rc if rc >= 0 else None),
+                                "exit_status_consistency")
+                        rt.need(p["signal"] == (-rc if rc < 0 else None),
+                                "exit_signal_consistency")
+
+                    for event in p["external_signals"]:
+                        rt.need(event in done["external_signals"],
+                                "aggregate_missing_external_event")
+
+                if done["external_signals"]:
+                    expected_cause = "external_interruption"
+                else:
+                    expected_cause = next(
+                        (p["cause"] for p in processes
+                         if p["cause"] != "normal_exit"),
+                        "normal_exit",
+                    )
+                rt.need(done["cause"] == expected_cause, "aggregate_cause")
+                expected_names = ["fuzz", "init"] if phase == "init" else ["invariant"]
+                expected_clean = (
+                    names == expected_names
+                    and not done["external_signals"]
+                    and all(process_clean(p) for p in processes)
+                )
+                rt.need(done["clean_success"] is expected_clean,
+                        "aggregate_success_consistency")
+                return True
+            except Exception as exc:
+                e.bad(path, "completion_semantics:" + type(exc).__name__)
+                return False
+
+
+        def inspect_case(case, payload_builder):
+            e = Evidence()
+            directory = CASES / case
+            record = {
+                "case": case,
+                "classification": None,
+                "comparison_signature": None,
+                "status": "incomplete",
+                "accepted": False,
+                "byte_checks": None,
+                "topology_checks": {},
+                "valuation_valid": False,
+            }
+            value = None
+            data = None
+
+            try:
+                sp = directory / "specimen.tex"
+                mp = directory / "specimen.json"
+                ep = directory / "expected.b"
+                cp = directory / "classification.json"
+
+                data = e.read(sp)
+                metadata = e.read(mp, True)
+                expected_b = e.read(ep)
+                classification = e.read(cp, True)
+
+                # Mandatory reads precede composition and do not depend on a pass.
+                ip = directory / "attempts/init-001/classification.json"
+                idp = directory / "attempts/init-001/completed.json"
+                init_class = e.read(ip, True)
+                init_done = e.read(idp, True)
+
+                claimed = (
+                    classification.get("classification")
+                    if type(classification) is dict else None
+                )
+                init_claim = (
+                    init_class.get("classification")
+                    if type(init_class) is dict else None
+                )
+                invdir = directory / "attempts/invariant-001"
+                need_invariant = (
+                    init_claim == "INIT_PASS"
+                    or claimed == "INVARIANT_PASS"
+                    or rt.present(invdir)
+                )
+
+                phases = {
+                    "init": (ip, init_class, idp, init_done),
+                }
+                if need_invariant:
+                    vp = invdir / "classification.json"
+                    vdp = invdir / "completed.json"
+                    phases["invariant"] = (
+                        vp, e.read(vp, True), vdp, e.read(vdp, True),
+                    )
+
+                valuation_path = directory / "valuation.json"
+                if claimed == "INVARIANT_PASS":
+                    value = e.read(valuation_path, True)
+
+                class_ok = e.validate(cp, classification, CASE_CLASS)
+                if class_ok:
+                    record["classification"] = classification["classification"]
+                    record["comparison_signature"] = classification["comparison_signature"]
+
+                phase_class_ok = {}
+                for phase, (pcp, pc, _, _) in phases.items():
+                    phase_class_ok[phase] = e.validate(pcp, pc, PHASE_CLASS)
+
+                # Freeze errors are evidence errors, not exceptions escaping this case.
+                frozen = freeze_check()
+                e.missing.extend(frozen.missing)
+                e.invalid.extend(frozen.invalid)
+                e.hashes.update(frozen.hashes)
+
+                tool_table = None
+                frozen_hash = None
+                try:
+                    inventory_value = rt.frozen()
+                    tool_table = inventory_value["tools"]
+                    frozen_hash = rt.sha(rt.read_file(rt.FROZEN)[0])
+                except Exception as exc:
+                    e.bad(rt.FROZEN, "freeze_context:" + type(exc).__name__)
+
+                phase_done_ok = {}
+                for phase, (_, _, dp, done) in phases.items():
+                    if tool_table is None:
+                        phase_done_ok[phase] = e.validate(dp, done, COMPLETION)
+                    else:
+                        phase_done_ok[phase] = check_completion(
+                            e, dp, done, case, phase, tool_table, frozen_hash
+                        )
+
+                wanted = None
+                try:
+                    wanted = payload_builder()
+                except FileNotFoundError as exc:
+                    e.missing.append(str(exc.filename or directory))
+                except Exception as exc:
+                    e.bad(directory, "composition_context:" + type(exc).__name__)
+
+                if wanted is not None:
+                    wanted_data, wanted_meta, wanted_b = wanted
+                    rt.need(type(wanted_data) is bytes and type(wanted_meta) is dict
+                            and type(wanted_b) is bytes, "invalid_composer_payload")
+
+                    h = rt.sha(data) if data is not None else None
+                    if h is not None:
+                        record["specimen_sha256"] = h
+
+                    checks = {
+                        "exact_expected_specimen": data == wanted_data,
+                        # Serialized equality distinguishes true from 1 and 1 from 1.0.
+                        "exact_expected_metadata":
+                            metadata is not None
+                            and rt.encoded(metadata) == rt.encoded(wanted_meta),
+                        "exact_expected_b": expected_b == wanted_b,
+                        "metadata_hash_valid":
+                            type(metadata) is dict
+                            and metadata.get("specimen_sha256") == h
+                            and h is not None,
+                        "classification_hash_valid":
+                            class_ok and classification["specimen_sha256"] == h
+                            and h is not None,
+                    }
+                    record["byte_checks"] = checks
+                    if data is not None and metadata is not None and expected_b is not None:
+                        if not all(checks.values()):
+                            e.bad(directory, "byte_or_metadata_mismatch")
+
+                    for phase, (pcp, pc, dp, done) in phases.items():
+                        if phase_class_ok[phase]:
+                            comparison = topology_comparison(pc["topology"], wanted_meta)
+                            record["topology_checks"][phase] = comparison
+                            if h is not None and pc["specimen_sha256"] != h:
+                                e.bad(pcp, "phase_specimen_hash")
+
+                            expected_pass = (
+                                "INIT_PASS" if phase == "init" else "INVARIANT_PASS"
+                            )
+                            if pc["classification"] == expected_pass:
+                                if not comparison["matches"]:
+                                    e.bad(pcp, "pass_topology_mismatch")
+                                if not phase_done_ok[phase] or done["clean_success"] is not True:
+                                    e.bad(dp, "pass_without_clean_completion")
+
+                    if claimed == "INVARIANT_PASS":
+                        for phase, required in (
+                            ("init", "INIT_PASS"), ("invariant", "INVARIANT_PASS")
+                        ):
+                            pc = phases[phase][1]
+                            if not phase_class_ok[phase] or pc["classification"] != required:
+                                e.bad(phases[phase][0], "case_pass_without_phase_pass")
+
+                        if class_ok and classification["inputs_unchanged"] is not True:
+                            e.bad(cp, "freeze_not_confirmed")
+
+                        record["valuation_valid"] = valid_valuation(value, wanted_meta, h)
+                        if value is not None and not record["valuation_valid"]:
+                            e.bad(valuation_path, "invalid_or_incomplete_valuation")
+
+            except Exception as exc:
+                # Last containment boundary: this case cannot abort the other five.
+                e.bad(directory, "case_inspection:" + type(exc).__name__)
+                value = None
+
+            if e.missing:
+                record["status"] = "incomplete"
+            elif e.invalid:
+                record["status"] = "invalid_evidence"
+            else:
+                record["status"] = "complete"
+                record["accepted"] = (
+                    record["classification"] == "INVARIANT_PASS"
+                    and record["valuation_valid"] is True
+                    and record["byte_checks"] is not None
+                    and all(record["byte_checks"].values())
+                )
+
+            record.update(e.public())
+            return record, value, data
+
+
+        # Preserve the accepted command behavior behind a universal entry guard.
+        _retained_main = main
+
+
+        def main():
+            rt.guard()
+            return _retained_main()
+        ```
+
+        ### Inspection guarantees
+
+        - Init classification and aggregate completion are inspected for every case, including failed and incomplete cases.
+        - Invariant evidence is required when init claims `INIT_PASS`, the case claims `INVARIANT_PASS`, or an invariant attempt exists.
+        - These reads occur before payload reconstruction, so malformed metadata or missing composition context cannot suppress phase-artifact accounting.
+        - Wrong-type `processes`, scalar process entries, malformed nested events, boolean return codes, malformed topology, duplicate JSON keys, and nonfinite numbers become invalid evidence.
+        - A complete failed attempt may correctly be `complete` / `not_accepted`. Missing required completion cannot.
+        - Exceptions are contained per case, preserving traversal of all three pairs.
+        - JSON structure validation does not invent an export grammar. The retained calibrated classifier remains responsible for canonical-value and semantic proof obligations.
+
+        ## 5. Complete `.tmp/mission031/round2/run.py`
+
+        ```python
+        from pathlib import Path
+        import os
+        import re
+        import signal
+        import subprocess
+        import sys
+        import time
+
+        import safety as rt
+
+        ROOT = rt.ROOT
+        NS = 1_000_000_000
+        TERM_GRACE = 2 * NS
+        POST_KILL = 3 * NS
+        RESERVE = TERM_GRACE + POST_KILL
+        SUITE = 195 * NS
+        PROCESS_SOFT = 190 * NS
+
+        LIMITS = {
+            "baseline": 7,
+            "field": 20,
+            "predicate": 20,
+            "confirmations": 9,
+            "recombination": 6,
+            "integration": 2,
+        }
+        MANAGED_SIGNALS = {signal.SIGINT, signal.SIGTERM, signal.SIGHUP}
+        EXTERNAL = []
+
+
+        def on_signal(number, frame):
+            EXTERNAL.append({
+                "signal": int(number), "origin": "handler", **rt.stamp(),
+            })
+
+
+        for number in MANAGED_SIGNALS:
+            signal.signal(number, on_signal)
+
+
+        def completion_latch():
+            """
+            Caller owns the returned mask. Pending signals at the latch are recorded.
+            No tool launch or admission may occur inside a terminal latch.
+            """
+            old = signal.pthread_sigmask(signal.SIG_BLOCK, MANAGED_SIGNALS)
+            pending = signal.sigpending() & MANAGED_SIGNALS
+            for number in sorted(pending):
+                event = signal.sigtimedwait({number}, 0)
+                if event is not None:
+                    EXTERNAL.append({
+                        "signal": int(event.si_signo),
+                        "origin": "pending_at_completion",
+                        **rt.stamp(),
+                    })
+            finished = rt.stamp()
+            events = sorted(
+                (dict(x) for x in EXTERNAL),
+                key=lambda x: (x["boottime_ns"], x["signal"]),
+            )
+            return old, finished, events
+
+
+        def boot_id():
+            return Path("/proc/sys/kernel/random/boot_id").read_text().strip()
+
+
+        def clock():
+            value = rt.read_json(ROOT / "clock.json")
+            rt.need(type(value) is dict, "clock_object")
+            rt.need(value.get("clock") == "CLOCK_BOOTTIME", "clock_kind")
+            rt.need(value.get("boot_id") == boot_id(), "clock_from_another_boot")
+            for key in ("boottime_ns", "mission_deadline_ns", "diagnosis_stop_ns"):
+                rt.need(type(value.get(key)) is int, "clock_integer")
+            rt.need(value["mission_deadline_ns"] == value["boottime_ns"] + 3600 * NS,
+                    "mission_clock_limit")
+            rt.need(value["diagnosis_stop_ns"] == value["boottime_ns"] + 2400 * NS,
+                    "diagnosis_clock_limit")
+            return value
+
+
+        def start_clock():
+            rt.guard()
+            rt.check_frozen()
+            rt.need(not EXTERNAL, "external_interruption")
+            t = rt.stamp()
+            rt.xjson(ROOT / "clock.json", {
+                "clock": "CLOCK_BOOTTIME",
+                "boot_id": boot_id(),
+                **t,
+                "mission_deadline_ns": t["boottime_ns"] + 3600 * NS,
+                "diagnosis_stop_ns": t["boottime_ns"] + 2400 * NS,
+            })
+            return 1 if EXTERNAL else 0
+
+
+        def clean_success(result):
+            return (
+                result["cause"] == "normal_exit"
+                and result["launched"] is True
+                and result["returncode"] == 0
+                and result["wait_status_known"] is True
+                and result["child_reaped"] is True
+                and result["live_group_members"] == []
+                and result["external_signals"] == []
+                and result["supervisor_errors"] == []
+            )
+
+
+        def require_preflight():
+            done = rt.read_json(ROOT / "preflight/attempt-001/completed.json")
+            rt.need(type(done) is dict, "preflight_completion")
+            rt.need(done.get("phase") == "preflight", "preflight_phase")
+            rt.need(done.get("clean_success") is True, "preflight_not_clean")
+            rt.need(done.get("external_signals") == [], "preflight_interrupted")
+            processes = done.get("processes")
+            rt.need(type(processes) is list and
+                    all(type(p) is dict for p in processes), "preflight_processes")
+            rt.need([p.get("name") for p in processes] ==
+                    ["tools.version", "tools.help", "tools.fuzz"],
+                    "preflight_inventory")
+            rt.need(all(clean_success(p) for p in processes), "preflight_process_failure")
+            rt.need(done.get("tools") == rt.frozen()["tools"], "preflight_tool_drift")
+            rt.need(done.get("frozen_inputs_sha256") ==
+                    rt.sha(rt.read_file(rt.FROZEN)[0]), "preflight_freeze_drift")
+
+
+        def admit(case, bucket):
+            rt.guard()
+            rt.need(re.fullmatch(r"[a-z0-9][a-z0-9-]*", case) is not None, "case_id")
+            rt.need(bucket in LIMITS, "bucket")
+            rt.check_frozen()
+            require_preflight()
+            c = clock()
+            t = rt.now()
+            rt.need(not EXTERNAL, "external_interruption")
+            rt.need(t + RESERVE < c["mission_deadline_ns"], "mission_exhausted")
+            if bucket in ("field", "predicate"):
+                rt.need(t < c["diagnosis_stop_ns"], "diagnosis_cutoff")
+
+            directory = ROOT / "admissions"
+            rt.private_parent(directory)
+            admitted = [rt.read_json(p) for p in sorted(directory.glob("*.json"))]
+            rt.need(all(type(x) is dict for x in admitted), "admission_inventory")
+            rt.need(len(admitted) < sum(LIMITS.values()), "suite_budget")
+            rt.need(sum(x.get("bucket") == bucket for x in admitted) < LIMITS[bucket],
+                    "bucket_budget")
+            rt.xjson(directory / (case + ".json"), {
+                "case": case, "bucket": bucket,
+                "clock": "CLOCK_BOOTTIME", "boot_id": c["boot_id"],
+                "admitted_ns": t,
+                "mission_deadline_ns": c["mission_deadline_ns"],
+                "suite_deadline_ns": min(c["mission_deadline_ns"], t + SUITE),
+            })
+            return 1 if EXTERNAL else 0
+
+
+        def live_group(pgid):
+            """None is unknown, never evidence of emptiness."""
+            live = []
+            try:
+                entries = list(Path("/proc").iterdir())
+                for entry in entries:
+                    if not entry.name.isdigit():
+                        continue
+                    try:
+                        text = (entry / "stat").read_text()
+                    except (FileNotFoundError, ProcessLookupError):
+                        continue
+                    close = text.rfind(")")
+                    if close < 0:
+                        return None
+                    tail = text[close + 2:].split()
+                    if len(tail) < 3:
+                        return None
+                    group = int(tail[2])
+                    if group == pgid and tail[0] not in ("Z", "X"):
+                        live.append(int(entry.name))
+            except (OSError, ValueError):
+                return None
+            return sorted(live)
+
+
+        def send_group(process, number, result):
+            event = {
+                "signal": int(number), "pgid": process.pid, **rt.stamp(),
+            }
+            try:
+                os.killpg(process.pid, number)
+                event["result"] = "sent"
+            except ProcessLookupError:
+                event["result"] = "already_absent"
+            except OSError as exc:
+                event["result"] = "errno_" + str(exc.errno)
+                result["supervisor_errors"].append("group_signal_failure")
+            result["signals_sent"].append(event)
+
+
+        def observe(process, result):
+            try:
+                rc = process.poll()       # WNOHANG; reaps the direct child if available.
+                members = live_group(process.pid)
+            except Exception as exc:
+                rc, members = None, None
+                result["supervisor_errors"].append("observe:" + type(exc).__name__)
+            result["observations"] += 1
+            result["final_observation"] = rt.stamp()
+            result["returncode"] = rc
+            result["wait_status_known"] = rc is not None
+            result["child_reaped"] = rc is not None
+            result["live_group_members"] = members
+            result["exit_status"] = rc if rc is not None and rc >= 0 else None
+            result["signal"] = -rc if rc is not None and rc < 0 else None
+            if members is None:
+                result["supervisor_errors"].append("membership_unknown")
+            return rc, members
+
+
+        def initiating_event(result, cause, when):
+            if result["trigger_cause"] is None:
+                result["trigger_cause"] = cause
+                result["trigger_ns"] = when
+
+
+        def finalize_cause(result, events):
+            first = events[0]["boottime_ns"] if events else None
+            trigger = result["trigger_cause"]
+            trigger_ns = result["trigger_ns"]
+
+            if first is not None and (
+                trigger in (None, "normal_exit")
+                or trigger_ns is None
+                or first < trigger_ns
+            ):
+                result["trigger_cause"] = "external_interruption"
+                result["trigger_ns"] = first
+
+            if result["trigger_cause"] is None:
+                result["trigger_cause"] = "supervisor_failure"
+                result["trigger_ns"] = rt.now()
+
+            if events:
+                return "external_interruption"
+            if result["supervisor_errors"]:
+                return "supervisor_failure"
+            return result["trigger_cause"]
+
+
+        def supervise(attempt, name, tool, arguments, deadline):
+            rt.guard()
+            inventory = rt.check_frozen()
+            executable = inventory["tools"][tool]
+            argv = [executable["path"]] + list(arguments)
+            rt.need(all(type(x) is str for x in argv), "argv_type")
+            frozen_hash = rt.sha(rt.read_file(rt.FROZEN)[0])
+
+            result = {
+                "name": name, "tool": tool, "argv": argv,
+                "executable": executable,
+                "frozen_inputs_sha256": frozen_hash,
+                "deadline_ns": deadline,
+                "launched": False, "pid": None, "pgid": None,
+                "launch_ns": None, "remaining_at_launch_ns": None,
+                "term_deadline_ns": None, "kill_deadline_ns": None,
+                "returncode": None, "wait_status_known": False,
+                "child_reaped": False, "exit_status": None, "signal": None,
+                "live_group_members": [],
+                "final_observation": None, "observations": 0,
+                "signals_sent": [], "external_signals": [],
+                "supervisor_errors": [],
+                "trigger_cause": None, "trigger_ns": None, "cause": None,
+                "stdout_sha256": None,
+            }
+
+            rt.xjson(attempt / (name + ".started.json"), {
+                "name": name, "tool": tool, "argv": argv,
+                "executable": executable,
+                "frozen_inputs_sha256": frozen_hash,
+                "deadline_ns": deadline, "boot_id": boot_id(), **rt.stamp(),
+            })
+
+            process = None
+            receipt = None
+            killed = False
+            output_path = attempt / (name + ".out")
+
+            try:
+                with output_path.open("xb") as output:
+                    t = rt.now()
+                    if EXTERNAL:
+                        initiating_event(
+                            result, "external_interruption",
+                            min(x["boottime_ns"] for x in EXTERNAL),
+                        )
+                    elif deadline - t <= RESERVE:
+                        initiating_event(result, "deadline_before_launch", deadline - RESERVE)
+                    else:
+                        receipt = rt.begin_supervision(attempt, name)
+
+                        # Both exact binaries are checked after all prelaunch disk writes.
+                        identities = rt.checked_tools()
+                        rt.need(identities[tool] == executable, "TOOL_IDENTITY_DRIFT")
+                        launch_ns = rt.now()
+
+                        if EXTERNAL:
+                            initiating_event(
+                                result, "external_interruption",
+                                min(x["boottime_ns"] for x in EXTERNAL),
+                            )
+                        elif deadline - launch_ns <= RESERVE:
+                            initiating_event(
+                                result, "deadline_before_launch", deadline - RESERVE
+                            )
+                        else:
+                            soft = min(launch_ns + PROCESS_SOFT, deadline - RESERVE)
+                            try:
+                                process = subprocess.Popen(
+                                    argv,
+                                    executable=executable["path"],
+                                    stdin=subprocess.DEVNULL,
+                                    stdout=output,
+                                    stderr=subprocess.STDOUT,
+                                    start_new_session=True,
+                                    close_fds=True,
+                                )
+                            except OSError:
+                                initiating_event(result, "launch_failure", rt.now())
+                            else:
+                                result.update({
+                                    "launched": True,
+                                    "pid": process.pid, "pgid": process.pid,
+                                    "launch_ns": launch_ns,
+                                    "remaining_at_launch_ns": deadline - launch_ns,
+                                    "term_deadline_ns": soft,
+                                    "live_group_members": None,
+                                })
+                                rt.xjson(attempt / (name + ".launch.json"), {
+                                    "name": name, "argv": argv,
+                                    "executable": executable,
+                                    "revalidated_tools": identities,
+                                    "frozen_inputs_sha256": frozen_hash,
+                                    "pid": process.pid, "pgid": process.pid,
+                                    "launch_ns": launch_ns,
+                                    "remaining_at_launch_ns": deadline - launch_ns,
+                                    "term_deadline_ns": soft,
+                                    "latest_kill_ns": deadline - POST_KILL,
+                                    "observation_deadline_ns": deadline,
+                                    "boot_id": boot_id(),
+                                })
+
+                                terminating = False
+                                while True:
+                                    t = rt.now()
+                                    first_external = (
+                                        min(x["boottime_ns"] for x in EXTERNAL)
+                                        if EXTERNAL else None
+                                    )
+
+                                    if not terminating:
+                                        if first_external is not None and first_external < soft:
+                                            initiating_event(
+                                                result, "external_interruption", first_external
+                                            )
+                                            terminating = True
+                                        elif t >= soft:
+                                            initiating_event(result, "timeout", soft)
+                                            terminating = True
+                                        else:
+                                            rc = process.poll()
+                                            if rc is not None:
+                                                rc, members = observe(process, result)
+                                                if members == []:
+                                                    initiating_event(
+                                                        result,
+                                                        "normal_exit" if rc >= 0
+                                                        else "unexpected_signal",
+                                                        result["final_observation"]["boottime_ns"],
+                                                    )
+                                                    break
+                                                initiating_event(
+                                                    result,
+                                                    "descendants_or_membership_unresolved",
+                                                    rt.now(),
+                                                )
+                                                result["supervisor_errors"].append(
+                                                    "descendants_or_membership_unresolved"
+                                                )
+                                                terminating = True
+
+                                        if terminating:
+                                            send_group(process, signal.SIGTERM, result)
+                                            result["kill_deadline_ns"] = min(
+                                                rt.now() + TERM_GRACE,
+                                                deadline - POST_KILL,
+                                            )
+
+                                    if terminating:
+                                        rc, members = observe(process, result)
+                                        if rc is not None and members == []:
+                                            break
+                                        t = rt.now()
+                                        if not killed and t >= result["kill_deadline_ns"]:
+                                            send_group(process, signal.SIGKILL, result)
+                                            killed = True
+                                        if t >= deadline:
+                                            break
+                                        next_event = (
+                                            deadline if killed
+                                            else result["kill_deadline_ns"]
+                                        )
+                                    else:
+                                        next_event = soft
+
+                                    delay = min(
+                                        0.02, max(0, min(next_event, deadline) - rt.now()) / NS
+                                    )
+                                    if delay:
+                                        time.sleep(delay)
+
+            except BaseException as exc:
+                result["supervisor_errors"].append(type(exc).__name__)
+                initiating_event(result, "supervisor_failure", rt.now())
+
+            finally:
+                if process is not None:
+                    # Includes the exception path. Never extend the absolute deadline.
+                    rc, members = observe(process, result)
+                    if rc is None or members != []:
+                        if not killed:
+                            send_group(process, signal.SIGKILL, result)
+                            killed = True
+                        recovery_end = min(deadline, rt.now() + POST_KILL)
+                        while rt.now() < recovery_end:
+                            rc, members = observe(process, result)
+                            if rc is not None and members == []:
+                                break
+                            time.sleep(min(0.02, max(0, recovery_end - rt.now()) / NS))
+                        # One final nonblocking observation, not a new waiting allowance.
+                        observe(process, result)
+
+                unsafe = (
+                    bool(result["supervisor_errors"])
+                    or (
+                        result["launched"]
+                        and (
+                            not result["wait_status_known"]
+                            or result["live_group_members"] != []
+                        )
+                    )
+                )
+                if unsafe:
+                    rt.poison("unsafe_supervision", {
+                        "attempt": str(attempt), "name": name,
+                        "pid": result["pid"], "pgid": result["pgid"],
+                        "wait_status_known": result["wait_status_known"],
+                        "child_reaped": result["child_reaped"],
+                        "live_group_members": result["live_group_members"],
+                        "final_observation": result["final_observation"],
+                        "supervisor_errors": result["supervisor_errors"],
+                    })
+
+                try:
+                    if rt.present(output_path):
+                        result["stdout_sha256"] = rt.sha(rt.read_file(output_path)[0])
+
+                    old_mask, finished, events = completion_latch()
+                    try:
+                        result["external_signals"] = events
+                        result["cause"] = finalize_cause(result, events)
+                        result["finished"] = finished
+                        completed = attempt / (name + ".completed.json")
+                        rt.xjson(completed, result)
+
+                        if result["returncode"] is not None:
+                            rc = result["returncode"]
+                            rt.xwrite(
+                                attempt / (name + ".rc"),
+                                (str(rc if rc >= 0 else 128 - rc) + "\n").encode(),
+                            )
+
+                        if receipt is not None and not unsafe:
+                            rt.close_supervision(receipt, completed)
+                    finally:
+                        signal.pthread_sigmask(signal.SIG_SETMASK, old_mask)
+                except BaseException as exc:
+                    rt.poison("supervision_publication_failure", {
+                        "attempt": str(attempt), "name": name,
+                        "exception": type(exc).__name__,
+                    })
+                    raise
+
+            return result
+
+
+        def aggregate(attempt, case, phase_name, deadline, processes, expected_names):
+            """
+            Terminal CLI tail. The signal mask intentionally remains blocked until exit.
+            The completion latch is the logical end of this phase.
+            """
+            _, finished, events = completion_latch()
+            cause = (
+                "external_interruption" if events else
+                next(
+                    (p["cause"] for p in processes if p["cause"] != "normal_exit"),
+                    "normal_exit",
+                )
+            )
+            success = (
+                not events
+                and [p["name"] for p in processes] == expected_names
+                and all(clean_success(p) for p in processes)
+            )
+            done = {
+                "phase": phase_name, "case": case, "deadline_ns": deadline,
+                "cause": cause, "processes": processes,
+                "external_signals": events,
+                "clean_success": bool(success),
+                "finished": finished,
+                "tools": rt.frozen()["tools"],
+                "frozen_inputs_sha256": rt.sha(rt.read_file(rt.FROZEN)[0]),
+            }
+            try:
+                rt.xjson(attempt / "completed.json", done)
+                if events:
+                    rt.xjson(attempt / "interrupted.json", {
+                        "cause": "external_interruption",
+                        "external_signals": events,
+                        "finished": finished,
+                    })
+            except BaseException as exc:
+                rt.poison("phase_publication_failure", {
+                    "attempt": str(attempt), "exception": type(exc).__name__,
+                })
+                raise
+            return 0 if success else 1
+
+
+        def phase(case, which):
+            rt.guard()
+            rt.need(which in ("init", "invariant"), "phase")
+            rt.need(re.fullmatch(r"[a-z0-9][a-z0-9-]*", case) is not None, "case_id")
+            rt.check_frozen()
+            require_preflight()
+            c = clock()
+            admission = rt.read_json(ROOT / "admissions" / (case + ".json"))
+            rt.need(type(admission) is dict and admission.get("case") == case,
+                    "admission_case")
+            rt.need(admission.get("boot_id") == c["boot_id"], "admission_boot")
+            deadline = admission["suite_deadline_ns"]
+            rt.need(type(deadline) is int and
+                    type(admission.get("admitted_ns")) is int, "admission_times")
+            rt.need(deadline == min(
+                c["mission_deadline_ns"], admission["admitted_ns"] + SUITE
+            ), "admission_deadline")
+
+            directory = ROOT / "cases" / case
+            specimen = str(directory / "specimen.tex")
+            expected = rt.read_file(directory / "expected.b")[0].decode()
+            if which == "invariant":
+                initial = rt.read_json(
+                    directory / "attempts/init-001/classification.json"
+                )
+                rt.need(type(initial) is dict and
+                        initial.get("classification") == "INIT_PASS", "init_not_passed")
+                init_done = rt.read_json(directory / "attempts/init-001/completed.json")
+                rt.need(type(init_done) is dict and
+                        init_done.get("clean_success") is True and
+                        init_done.get("external_signals") == [], "init_not_clean")
+
+            rt.private_parent(directory / "attempts")
+            attempt = directory / "attempts" / (which + "-001")
+            attempt.mkdir(mode=0o700, exist_ok=False)
+            rt.xjson(attempt / "started.json", {
+                "phase": which, "case": case, "admission": admission, **rt.stamp(),
+            })
+
+            common = [
+                "-p", "TIME_OUT", "10000",
+                "-p", "MAX_INITIALISATIONS", "100000",
+                "-p", "MAX_OPERATIONS", "100000",
+                "-global_time_out", "180000",
+            ]
+            processes = []
+
+            if which == "init":
+                first = supervise(attempt, "fuzz", "fuzz", ["-t", specimen], deadline)
+                processes.append(first)
+                if clean_success(first) and not EXTERNAL:
+                    processes.append(supervise(
+                        attempt, "init", "probcli",
+                        [specimen, "-init"] + common + [
+                            "-strict", "-eval", expected.rstrip("\n"),
+                            "-sptxt", str(attempt / "init.sptxt"),
+                            "-his", str(attempt / "init.trace"),
+                            "-his_option", "trace_file",
+                            "-l", str(attempt / "init.log"),
+                        ],
+                        deadline,
+                    ))
+                expected_names = ["fuzz", "init"]
+            else:
+                processes.append(supervise(
+                    attempt, "invariant", "probcli",
+                    [specimen, "-model_check", "-mc_mode", "breadth-first", "-nodead"]
+                    + common + [
+                        "-c", "-strict",
+                        "-sptxt", str(attempt / "invariant.sptxt"),
+                        "-l", str(attempt / "invariant.log"),
+                    ],
+                    deadline,
+                ))
+                expected_names = ["invariant"]
+
+            return aggregate(attempt, case, which, deadline, processes, expected_names)
+
+
+        def preflight():
+            rt.guard()
+            rt.check_frozen()
+            c = clock()
+            rt.need(not EXTERNAL, "external_interruption")
+            parent = ROOT / "preflight"
+            rt.private_parent(parent)
+            attempt = parent / "attempt-001"
+            attempt.mkdir(mode=0o700, exist_ok=False)
+            deadline = min(c["mission_deadline_ns"], rt.now() + SUITE)
+            rt.xjson(attempt / "started.json", {
+                "phase": "preflight", "deadline_ns": deadline, **rt.stamp(),
+            })
+
+            jobs = [
+                ("tools.version", "probcli", ["-version"]),
+                ("tools.help", "probcli", ["-help"]),
+                ("tools.fuzz", "fuzz", ["-t", "docs/spec/points.target.spec.tex"]),
+            ]
+            results = []
+            for name, tool, arguments in jobs:
+                result = supervise(attempt, name, tool, arguments, deadline)
+                results.append(result)
+                if not clean_success(result) or EXTERNAL:
+                    break
+
+            return aggregate(
+                attempt, "preflight", "preflight", deadline, results,
+                [job[0] for job in jobs],
+            )
+
+
+        def main():
+            os.umask(0o077)
+            rt.guard()
+            rt.need(len(sys.argv) >= 2, "missing_command")
+            command = sys.argv[1]
+            if command == "start-clock" and len(sys.argv) == 2:
+                return start_clock()
+            if command == "admit" and len(sys.argv) == 4:
+                return admit(sys.argv[2], sys.argv[3])
+            if command == "preflight" and len(sys.argv) == 2:
+                return preflight()
+            if command == "phase" and len(sys.argv) == 4:
+                return phase(sys.argv[2], sys.argv[3])
+            raise ValueError("unsupported_command")
+
+
+        if __name__ == "__main__":
+            try:
+                raise SystemExit(main())
+            except Exception as exc:
+                print(type(exc).__name__ + ": refusal", file=sys.stderr)
+                raise SystemExit(2)
+        ```
+
+        ### Runner interpretation
+
+        `completed.json` means supervision completed, not that the model passed.
+
+        Retained classification precedence applies:
+
+        | Evidence | Interpretation |
+        |---|---|
+        | Any recorded external signal | `ATTEMPT_INTERRUPTED` |
+        | Supervisor error, unknown/nonempty final membership, unknown launched-child status | `ATTEMPT_INTERRUPTED`; persistent mission stop |
+        | Timeout with resolved child/group and no external event | `RESOURCE_UNRESOLVED` |
+        | Launch failure | `TOOL_PREFLIGHT_FAILURE` |
+        | Normal nonzero fuzz completion | `FUZZ_FAILURE` |
+        | Clean normal ProB completion | Continue through retained calibrated semantic/export classification |
+        | Start receipt without safe closure | Refuse subsequent work; unresolved supervision |
+
+        A non-launched process has no child to reap. Its null wait status is not confused with an unknown wait status for a launched child.
+
+        The preflight result proves invocation completion only. The leader must still verify the retained ProB version/revision and required option support before proceeding:
+
+        ```text
+        1.15.1-final
+        d86821c2f59eef7a899ee35d6e3d30bafa2fa347
+        ```
+
+        No alternate syntax, export format, solver preference, carrier scope, or retry is authorized.
+
+        ## 6. Future invocation protocol
+
+        These are future instructions, **not commands executed in this round**.
+
+        After independent acceptance and separate authorization:
+
+        1. Exclusively create the round-2 root and materialize the four reviewed scripts.
+        2. Inspect the exact executable identities with `safety.py inventory`.
+        3. Independently approve those exact identities in:
+           `.tmp/mission031/round2/approved-tools.json`.
+        4. Prepare the complete retained input-path array and freeze it using `safety.py freeze`.
+        5. Start the mission clock before preflight.
+        6. Run preflight; verify tool version, revision, syntax, and exact-fuzz success.
+        7. Follow the retained case order, admission-before-composition rule, calibration gates, buckets, and fresh-confirmation rules.
+
+        For example:
+
+        ```sh
+        python3 -B .tmp/mission031/round2/run.py start-clock
+        python3 -B .tmp/mission031/round2/run.py preflight
+
+        python3 -B .tmp/mission031/round2/run.py admit 90-full-raw recombination
+        python3 -B .tmp/mission031/round2/compose.py 90-full-raw all full raw
+        python3 -B .tmp/mission031/round2/run.py phase 90-full-raw init
+        ```
+
+        Only after the retained classifier records `INIT_PASS`:
+
+        ```sh
+        python3 -B .tmp/mission031/round2/run.py phase 90-full-raw invariant
+        ```
+
+        Reporting and integration commands retain their round-1 names, now under round2. Case admission still consumes a slot before composition. A refusal, interruption, incomplete phase, or classifier pause never renews the deadline or refunds the slot.
+
+        Do not clear a poison artifact or use another scratch root to evade the mission’s limits. A poisoned or otherwise unresolved experiment returns to the leader for disposition.
+
+        ## 7. Reasoning and rejected alternatives
+
+        ### Reasoning
+
+        - Reserving the post-KILL interval makes reaping and final membership observation part of the original budget rather than an immediate, unreliable afterthought.
+        - The persistent stop marker prevents a new Python invocation from forgetting a supervision failure.
+        - Immutable start/safe receipts cover supervisor death and stop-publication failure without deleting or repairing evidence.
+        - Mandatory phase reads independent of success prevent a failed classification from concealing missing completion evidence.
+        - Strict JSON types prevent malformed arrays and scalar members from escaping as `AttributeError` or `TypeError`.
+        - Absolute executable paths plus hashes and regular-file identity bind the approved tool to the actual launch and cache provenance.
+        - Separating initiating event from final classification preserves deterministic timestamp ordering without allowing a later external interruption to coexist with semantic success.
+
+        ### Rejected alternatives
+
+        - KILL at the hard deadline followed by one immediate poll.
+        - An unbounded `wait()` or a fresh grace interval after deadline.
+        - Process-local poison state.
+        - Deleting a stop marker automatically after a later empty-membership observation.
+        - Treating a missing failed-phase completion as complete evidence.
+        - Catching only JSON syntax errors while trusting nested node types.
+        - Resolving `fuzz` or `probcli` through PATH at launch.
+        - Recording an executable hash but executing a different pathname.
+        - Treating exit zero as success despite a recorded external signal.
+        - Replacing calibrated semantic validation with this structural inspector.
+
+        ## 8. Invariants, failure modes, and acceptance criteria
+
+        ### Required invariants
+
+        1. Every admitted case retains one immutable absolute suite deadline.
+        2. Scheduled KILL is strictly before that deadline, reserving three seconds for observation.
+        3. No launched-child unknown status, unknown/nonempty final membership, or supervision failure permits another command in the same root.
+        4. No entry point clears or bypasses poison.
+        5. Every launched `argv[0]` equals an approved absolute executable path.
+        6. Launch evidence and cache identity contain the same approved path/hash/identity.
+        7. Any recorded pre-completion external signal defeats process and phase clean success.
+        8. Missing or malformed case evidence cannot abort traversal of the remaining recombination cases.
+        9. A claimed pass requires complete, clean init and invariant evidence, exact topology, frozen inputs, and complete retained valuation evidence.
+        10. The accepted integration byte/topology/N/A mechanisms remain unchanged.
+
+        ### Explicit limitations
+
+        - Linux process groups are supervision, not hostile-process containment. Approved tools must not daemonize or escape their groups.
+        - `/proc` inspection can fail. Unknown membership causes a stop; it is never treated as empty.
+        - Kernel scheduling, uninterruptible sleep, and filesystem stalls prevent a hard-real-time guarantee. The code does not extend the deadline or claim successful cleanup when the OS cannot provide it.
+        - Executable revalidation closes the reviewed PATH/provenance defect. It assumes the approved installation is not concurrently modified between immediate revalidation and execution.
+        - Output collision or publication failure remains failure, never overwrite or recovery-in-place.
+        - A read-only review cannot establish runtime correctness. The proposed code has not been syntax-checked or executed.
+
+        ### Bounded acceptance plan
+
+        | Repository-relative path | Required acceptance evidence |
+        |---|---|
+        | `.tmp/mission031/round2/safety.py` | Poison refusal for every command; immutable start/safe receipts; exact absolute tool identities; drift rejection; exclusive freeze/stop publication |
+        | `.tmp/mission031/round2/run.py` | TERM/KILL/observation timing within one deadline; child reaped and final observation recorded; no postdeadline waiting allowance |
+        | `.tmp/mission031/round2/diagnostic_addendum.py` | Three pair records despite absent or malformed case evidence; required completion checked for failures as well as passes |
+        | `.tmp/mission031/round2/compose.py` | Only administrative substitutions and entry guard; retained extraction and composition unchanged |
+        | `.tmp/mission031/round2/recombination.json` | Exact missing paths, invalid-artifact records, truthful complete/incomplete distinction, no fabricated acceptance |
+        | `.tmp/mission031/round2/integration.json` | Retained two-case outcomes, byte/topology/value comparisons, and raw-only N/A semantics |
+
+        After independent acceptance, synthetic validation must include:
+
+        - TERM-ignoring child and grandchild: KILL before deadline, repeated post-KILL observations, reaped direct child, empty group.
+        - Unknown `/proc` membership, surviving members, polling exception, and publication exception: persistent poison and fresh-invocation refusal.
+        - Supervisor death after prelaunch receipt: next entry detects an unclosed supervision and refuses.
+        - Missing init completion for a failed case; missing invariant completion after `INIT_PASS`; case-level pass with malformed init evidence.
+        - `processes` as string, integer, null, object, and arrays containing scalars; malformed nested signals/topology; boolean return codes; duplicate JSON keys.
+        - All six cases malformed differently: recombination still constructs exactly three pair records.
+        - PATH changed between commands: absolute approved binaries remain selected.
+        - Approved executable replaced, modified, or changed to a symlink: prelaunch identity rejection; no launch.
+        - Both exact tools preflighted; failed or partial preflight cannot admit cases.
+        - INT/TERM/HUP after final child poll but before process latch, between process and phase latches, and during timeout cleanup: external interruption, empty-signal success requirement, and nonzero phase result.
+        - Timeout before external event versus external event before timeout: deterministic initiating timestamp; any recorded external event still defeats semantic acceptance.
+        - Existing output and dangling-symlink collisions: no truncation.
+        - Retained 96/97 composition and N/A regression cases.
+
+        **Disposition:** complete corrected executable addendum supplied for independent review. Execution, canonical edits, and product work remain unauthorized.

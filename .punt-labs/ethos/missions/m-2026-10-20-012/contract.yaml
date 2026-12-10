@@ -1,0 +1,31 @@
+mission_id: m-2026-10-20-012
+status: closed
+type: implement
+created_at: "2026-10-20T12:52:11Z"
+updated_at: "2026-10-20T12:58:07Z"
+closed_at: "2026-10-20T12:58:07Z"
+leader: claude
+worker: gstack-implementer
+evaluator:
+    handle: gstack-reviewer
+    pinned_at: "2026-10-20T12:52:11Z"
+    hash: 88ecc72be07579df04d8892d37d70adffa65c0f4bb4cb8925f5d72612d4176fb
+inputs:
+    ticket: points-yy5.1.4.1.9
+write_set:
+    - .tmp/opencode/byteprefix-reflexivity-ab-20261020/control.tex
+    - .tmp/opencode/byteprefix-reflexivity-ab-20261020/treatment.tex
+    - .tmp/opencode/byteprefix-reflexivity-ab-20261020/experiment.md
+success_criteria:
+    - Both arms share exact accepted cumulative image baseline and identical bytePrefix definition/typing
+    - Treatment differs only by exact authoritative byte-prefix reflexivity predicate
+    - Specimens remain operation-free and fixed
+    - Notes forbid conclusions beyond this finite cumulative baseline
+budget:
+    rounds: 1
+    reflection_after_each: true
+current_round: 1
+round_decisions:
+    version: 1
+    entries: []
+context: 'Construct only a disposable fixed A/B pair. Start from accepted `.tmp/opencode/fileimage-extensionality-ab-20261020/treatment.tex` cumulative baseline. Add to both arms the exact authoritative concrete bytePrefix definition and relation typing from the corrected constants specimen/source, with only required existing ByteString carrier. Add only the exact authoritative reflexivity predicate to treatment: forall b : ByteString @ b mapsto b in bytePrefix. No scripts, targets, generator/spec/docs/product edits, generalized reducer, or command execution. Notes define narrow outcomes. Leader runs tools. No Git/Beads/Ethos/PR mutation.'

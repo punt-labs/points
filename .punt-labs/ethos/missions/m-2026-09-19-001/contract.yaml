@@ -1,0 +1,69 @@
+mission_id: m-2026-09-19-001
+status: closed
+type: implement
+created_at: "2026-09-19T15:48:54Z"
+updated_at: "2026-09-19T16:42:57Z"
+closed_at: "2026-09-19T16:42:57Z"
+leader: claude
+worker: adb
+evaluator:
+    handle: mdm
+    pinned_at: "2026-09-19T15:48:54Z"
+    hash: 876e93b8b15022cae4fba011ef23545bac7909399181977101dc950423bc7d16
+inputs:
+    ticket: punt-3nw
+    files:
+        - .bin/model-provider.sh
+        - .bin/test-pass-sync.sh
+        - .bin/CLAUDE.md
+write_set:
+    - .bin/model-provider.sh
+    - .bin/test-model-provider.sh
+    - .tmp/wt-mp2
+success_criteria:
+    - 'DEFECT A (punt-3nw, P1 — live regression, fix first). opencode_apply()''s entry() emits limit.context for ONE_M_MODELS but never limit.output; opencode''s schema requires BOTH keys, so every 1M model fails config validation and opencode refuses to start. Required: whenever a limit block is emitted it carries both context and output. Source output from the Bifrost catalog''s per-model max_output_tokens (GET /v1/models already returns max_output_tokens, max_input_tokens and context_length per id — all nine affected models report 128000). Do NOT hardcode a per-model table.'
+    - DEFECT A fallback (operator-ruled — implement as stated, do not substitute a constant). When the output value is unknown (catalog unreachable, `use --force`, model absent from catalog), OMIT the entire limit block for that model rather than inventing a number. An absent limit validates fine in opencode; a half-written one does not. Losing the 1M declaration in the offline case is strictly better than emitting a config opencode cannot load. The existing stale-mark cleanup must clear BOTH context and output, not just context.
+    - 'DEFECT B (punt-1ot, P2). catalog() (line ~248) ends in `2>/dev/null || true`, collapsing every failure into empty output; all three call sites (list :740, use validation :755, and the not-in-catalog path :761) then print one generic message. Required contract: catalog() prints model ids to stdout and returns 0 on success; on failure it writes ONE specific diagnostic to stderr and returns non-zero. Call sites surface that diagnostic instead of adding a generic wrapper message (`use` must still point at --force). Must not break `set -e` semantics at the call sites.'
+    - 'DEFECT B — these five failure modes must be individually distinguishable: (1) missing or empty pass entry — name the exact entry `bifrost/vk-<host>` and the remedy; (2) HTTP non-2xx — report the status code AND the response body, because Bifrost returns an actionable JSON error (a real 401 body is {"type":"virtual_key_required"}); (3) connection/transport failure — surface curl''s own message; (4) unparseable or unexpected-shape JSON — say so with a bounded snippet; (5) missing curl/python3/pass binary — name the missing binary.'
+    - 'SECURITY: the virtual key value must never be printed, logged, or written to disk by any new code path. No `curl -v`, no echoing the Authorization header, no dumping the request. Treat a response body as untrusted text when printing it (bound its length).'
+    - 'Portability: the script runs on macOS hosts (bash 3.2, BSD sed) as well as Linux — see the existing BSD-sed comments at get() and strip_ctx_marker(). No bash 4+ associative arrays, no GNU-only flags.'
+    - 'Tests: add .bin/test-model-provider.sh following the .bin/test-pass-sync.sh convention (self-contained, non-mutating, PASS/FAIL per case, non-zero exit on any failure). Cover, at minimum: each of the five catalog() failure modes produces its own distinct diagnostic and a non-zero exit; and a regression assertion that no generated opencode model entry ever has a limit block containing only one of context/output. Do not mutate the real ~/.config, ~/.pi, ~/.codex, or the real pass store.'
+    - 'Verification evidence required in the mission result, as pasted actual output: (a) a `use` run showing the generated opencode config, plus `opencode models` loading it without a validation error; (b) pi and codex configs still load after the same `use` (this change must not break the other two harnesses); (c) the offline/unknown-output path producing a config with no limit block rather than a half-written one; (d) each of the five catalog() diagnostics; (e) test-model-provider.sh output; (f) make check green.'
+    - make check exits 0 before every commit (shellcheck -x -P SCRIPTDIR over .bin/). Zero suppressions — no shellcheck disable directives added without operator approval.
+    - Commit incrementally — one commit per logical step (file group, single concern, or single PR-equivalent slice). Each commit must pass `make check`. Do not accumulate more than 30 minutes of uncommitted changes.
+    - Work in git worktree .tmp/wt-mp2 off origin/main, branch fix/model-provider-catalog-and-opencode-limits. Push the branch; do NOT create the PR and do NOT edit CHANGELOG.md — the leader authors the changelog entry and opens the PR.
+budget:
+    rounds: 2
+    reflection_after_each: true
+current_round: 2
+context: |
+    Two independent defects in .bin/model-provider.sh, found while
+    diagnosing a report from the operator on pembroke (2026-09-19). Fix
+    Defect A first — it is a live P1 regression that breaks opencode on
+    any host that runs `model-provider use`.
+
+    Backstory that matters for Defect B: the operator's original symptom
+    was `model-provider.sh list` printing "error: could not fetch catalog
+    from http://192.168.20.102:8080", which points at the network. The
+    network was fine. The real cause was that pembroke's pass store had
+    no bifrost/vk-pembroke entry, so the request went out with an empty
+    bearer and Bifrost returned a precise HTTP 401
+    {"type":"virtual_key_required"}. The script discarded that and
+    printed a message implicating the one component that was healthy.
+    Root-causing a one-line problem took six manual probes. That is the
+    cost this fix exists to remove — the diagnostic the gateway already
+    gives us must reach the user.
+
+    The pembroke VK has since been stored, so the catalog is reachable
+    from this host; to exercise the missing-entry path use a fake
+    hostname or a temporary PASSWORD_STORE_DIR, not by deleting the real
+    entry.
+
+    Do not touch the dirty files already in the working tree
+    (.claude/agents/*.md regeneration churn, the deleted
+    .github/workflows/biff-notify.yml) — they are unrelated in-flight
+    state belonging to another session. Working in the .tmp/wt-mp2
+    worktree keeps you clear of them.
+
+    Beads: punt-3nw (Defect A, P1), punt-1ot (Defect B, P2). Read both
+    with `bd show <id>` — each carries its own acceptance criteria.

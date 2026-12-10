@@ -1,0 +1,33 @@
+results:
+    - mission: m-2026-10-20-019
+      round: 1
+      created_at: "2026-10-20T13:52:30Z"
+      author: gstack-implementer
+      verdict: pass
+      confidence: 1
+      files_changed:
+        - path: .tmp/opencode/modelid-provider-ab-20261020/control.tex
+          added: 130
+          removed: 0
+        - path: .tmp/opencode/modelid-provider-ab-20261020/treatment.tex
+          added: 132
+          removed: 0
+        - path: .tmp/opencode/modelid-provider-ab-20261020/experiment.md
+          added: 59
+          removed: 0
+      evidence:
+        - name: control byte-identical to accepted passing baseline
+          status: pass
+        - name: treatment adds exactly ModelId/Provider pair
+          status: pass
+        - name: real fuzz parses both arms
+          status: pass
+        - name: control initializes and pair treatment reproduces setup failure
+          status: pass
+      prose: |
+        Control passes non-vacuously. Treatment adds only singleton ModelId and
+        Provider and reproduces setup_constants_fails before initialization. Source is
+        not required. The pair or one member is sufficient under retained context;
+        next test ModelId alone, then Provider alone if needed. Evidence is under
+        .tmp/opencode/modelid-provider-ab-20261020. Full worker artifact:
+        .tmp/modelid-provider-ab-worker.md.

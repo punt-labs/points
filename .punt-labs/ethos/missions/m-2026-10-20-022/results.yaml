@@ -1,0 +1,33 @@
+results:
+    - mission: m-2026-10-20-022
+      round: 1
+      created_at: "2026-10-20T14:15:00Z"
+      author: gstack-implementer
+      verdict: pass
+      confidence: 1
+      files_changed:
+        - path: .tmp/opencode/singleton-cardinality-ab-20261020/control.tex
+          added: 33
+          removed: 0
+        - path: .tmp/opencode/singleton-cardinality-ab-20261020/treatment.tex
+          added: 33
+          removed: 0
+        - path: .tmp/opencode/singleton-cardinality-ab-20261020/experiment.md
+          added: 29
+          removed: 0
+      evidence:
+        - name: control byte-identical to accepted failing Provider singleton
+          status: pass
+        - name: treatment differs only by redundant cardinality conjunct
+          status: pass
+        - name: real fuzz parses both arms
+          status: pass
+        - name: control fails and cardinality treatment initializes non-vacuously
+          status: pass
+      prose: |
+        Control reproduces setup_constants_fails. Treatment adds only # Provider = 1,
+        which is entailed by Provider={providerA}, and completes SETUP_CONSTANTS and
+        INITIALISATION with STATES 3 and diagnosticReady=yes. This confirms explicit
+        cardinality as a ProB 1.15.1 execution/finalization hint, not a semantic
+        repair. Evidence is under .tmp/opencode/singleton-cardinality-ab-20261020.
+        Full worker artifact: .tmp/singleton-cardinality-ab-worker.md.

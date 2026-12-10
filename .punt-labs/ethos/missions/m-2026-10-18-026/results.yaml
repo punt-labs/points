@@ -1,0 +1,4381 @@
+results:
+    - mission: m-2026-10-18-026
+      round: 1
+      created_at: "2026-10-18T20:12:30Z"
+      author: gstack-architect
+      verdict: pass
+      confidence: 0.98
+      files_changed: []
+      evidence:
+        - name: Validated actual child session ses_eaf621e81ffeqw0scYlj0F8S10, mission 026, round 1, and gstack-architect envelope
+          status: pass
+        - name: Persistent TxnVars/TxnInit/TxnSafety split and ordinary completion controller specified
+          status: pass
+        - name: Authoritative F1-F6 corrections, five finite scenarios, exact bounds/commands/goals, and evidence protocol specified
+          status: pass
+        - name: Four executable mutants with intended counterexample traces specified
+          status: pass
+        - name: No product Go, operator decision, or worker mutation
+          status: pass
+      prose: |
+        --- ethos-result ---
+        mission: m-2026-10-18-026
+        round: 1
+        author: gstack-architect
+        --- end-ethos-result ---
+
+        # Recommended design
+
+        Correct F1–F6 in `docs/spec/points.target.spec.tex`, then verify a **persistent, finite transaction machine** through four scenario projections and a combined four-identity control. Generate those projections from the authoritative definitions; do not maintain independently transcribed operations.
+
+        The transaction must have an ordinary completion path:
+
+        **initialize accepted write → stage → durable required backup → revalidate → publish config → attempt confirmation → attempt applicable cleanup → attempt cleanup sync → release → report → finish**
+
+        Publication remains the commit point. Cancellation after publication does not skip confirmation or cleanup. Failed attempts advance the controller and retain evidence; they do not become endlessly enabled self-loops.
+
+        Separate **state types**, **operation relations**, and **checked safety predicates**. In particular, operations must not include the post-state invariant whose establishment the checker is supposed to test. Otherwise the required mutants can be silently disabled instead of producing counterexamples.
+
+        This is a formal-only correction and verification design. It does not change the accepted product contract, authorize product Go, or close the parent formal predecessor.
+
+        ```yaml
+        ticket: points-yy5.1.4.1
+        parent_formal_predecessor: points-yy5.1.4
+        result_type: authoritative_corrections_and_stateful_checker_design
+        corrects: [F1, F2, F3, F4, F5, F6]
+        files_changed: []
+        git_mutations: []
+        beads_mutations: []
+        ethos_mutations: []
+        delegations: []
+        open_operator_decisions: []
+        product_go_authorized: false
+        independent_evaluation: pending
+        ```
+
+        ## 1. Authority, evidence, and reconciliation
+
+        ### Inputs consumed
+
+        The governing contract is:
+
+        `.punt-labs/ethos/missions/m-2026-10-18-026/contract.yaml`
+
+        I began with the authoritative target and reconciled:
+
+        - Accepted mission-023 design in `.tmp/mission023-design.md`, its review in `.tmp/mission023-review.md`, and its governing contract and persisted stop reflection.
+        - Mission 025’s contract, all three persisted results and reflections, and its lifecycle log.
+        - All three `.tmp/mission025-round*.md` worker artifacts.
+        - All three `.tmp/mission025-review-round*.md` evaluator artifacts, including the authoritative round-3 F1–F7 pivot.
+        - The corresponding `.tmp/result-025-round*.yaml` and `.tmp/reflection-025-round*.yaml` persistence wrappers.
+        - ProB load/model/CBC/sequence evidence and diagnostic summaries in `.tmp`.
+        - The current five-file working diff:
+          - `docs/spec/points.target.spec.tex`
+          - `docs/TESTPLAN.md`
+          - `DESIGN.md`
+          - `docs/adr/0001-routing-not-model-setting.md`
+          - `docs/adr/0004-multi-source-per-harness-routing.md`
+        - `docs/WORKFLOW.md`, the incremental-delivery skill, `Makefile`, `cmd/points/main.go`, `internal/doc.go`, and the existing native-provider/catalog pattern in `.bin/check-live-models.sh`.
+        - Installed ProB documentation, particularly:
+          - `/home/jfreeman/Applications/ProB/tcl/proz_summary.txt`
+          - `/home/jfreeman/Applications/ProB/tcl/ltl_summary.txt`
+          - `/home/jfreeman/Applications/ProB/tcl/ctl_summary.txt`
+
+        The working diff reports five modified files, 2,698 insertions and 248 deletions. This mission made no edits.
+
+        ### Evidence interpretation
+
+        Mission 025 is **failed**, with its round-3 reflection persisted before terminal close. Its compatibility work is reusable; its verification conclusion is not acceptance.
+
+        The round-3 load log reports:
+
+        ```text
+        variables/8
+        invariants/0
+        static_assertions/0
+        dynamic_assertions/0
+        operations/47
+        ```
+
+        Thus “strict CBC assertions passed” is not evidence that the document’s displayed theorem environments were actually checked. The successor must explicitly expose checked predicates through ProZ’s `Invariant` schema and temporal/reachability queries. A zero-assertion report must never be represented as a theorem proof.
+
+        The small model run was incomplete: 17 states, 10 processed, 338 transitions, seven uncovered filesystem operations. Operation CBC’s `no_specialized_invariant_info_for_op` and sequence timeouts do not establish transaction satisfiability.
+
+        The current CLI remains a scaffold. Nothing in the existing Go implementation supplies missing lifecycle semantics.
+
+        ### Execution boundary
+
+        An attempt to obtain `probcli -help` was denied by the worker’s shell policy. I did not retry through another executable, wrapper, or permission workaround. The commands below are **successor execution requirements**, not commands successfully run in this read-only mission.
+
+        ## 2. Reasoning and rejected alternatives
+
+        The failure is not primarily insufficient timeout. It is a combination of:
+
+        1. State omitted from initialization.
+        2. Invariants embedded in operation domains and codomains.
+        3. Missing ordinary completion transitions.
+        4. Unconstrained finite valuations.
+        5. Results and normalization facts that are not connected by exact relations.
+
+        Small scenarios reduce enumeration while preserving operation semantics. Explicit valuations remove irrelevant constant search. State persistence makes operation sequences meaningful. Independent invariants and executable mutants establish that the checker can observe violations rather than exclude them by construction.
+
+        Reject:
+
+        - Another longer monolithic run as the primary verification strategy.
+        - Scenario-specific copies of weakened filesystem operations.
+        - Initializing directly at “committed”, “backup ready”, or “replacement found” and calling that a lifecycle witness.
+        - Post-state `Transaction` safety constraints that suppress bad transitions.
+        - `Scope` predicates that discard unsafe or inconvenient successor states.
+        - Reporting made reachable merely by a timeout or arbitrary “done” flag.
+        - Treating enabled cleanup as proof that cleanup was attempted.
+        - Counting process death as normal completion.
+        - Terminal self-loops added solely to make a deadlock checker green.
+        - Mutation checks that remove a guard but leave redundant barriers preventing the mutated publication.
+        - A two-identity model used to support four-distinct-identity claims.
+        - Any reduction of the parent mission’s remaining normalizer, public-result, live-verification, or mutation matrix.
+
+        ## 3. F1: authoritative state, initialization, and independent invariants
+
+        ### 3.1 Split the present `Transaction`
+
+        Introduce these authoritative schemas:
+
+        | Schema | Purpose |
+        |---|---|
+        | `TxnVars` | Declarations only: all persistent filesystem, control, metadata, and evidence fields |
+        | `TxnSafety` | Safety predicates over `TxnVars`; no assignments |
+        | `Transaction` | Readable coherent subtype: `TxnVars` plus `TxnSafety` |
+        | `TxnInit` | Complete initialization of `TxnVars'`; no hidden operation-local transaction |
+        | `TxnStep` | Disjunction of authoritative controller/environment/death transitions |
+        | `TxnCompleted` | Predicate over a normally finished invocation |
+        | `TxnDead` | Predicate over process-dead/power-loss termination |
+
+        Change all transaction operations and frame schemas to declare `Δ TxnVars`, not `Δ Transaction`. Their guards and complete assignments remain authoritative.
+
+        Do not include `TxnSafety'` in any operation. Prove/check its establishment separately.
+
+        The same rule applies to `CrashPair`: its construction must not include the desired published-image equality as an extra filter. That equality follows from publication qualification and image restoration rules and is checked independently.
+
+        ### 3.2 Persistent fields
+
+        Retain the existing fields, grouped as follows:
+
+        - Static invocation roles: paths, candidate identity, optional original and backup identities, conflict pointers.
+        - Visible/durable namespaces and finite pending deltas.
+        - Visible, synced, intended, and snapshot images; dirty choices.
+        - Stage, seal, and close evidence.
+        - Historical ownership, active cleanup, tombstones, retained results, cleanup notes.
+        - Publication history and publication images.
+        - Phase, commitment, cancellation, lock, backup progress, life, report state.
+
+        Add:
+
+        ```text
+        revalidationPassed       : Bool
+        confirmationAttempted    : Bool
+
+        cleanupWork              : Path ⇸ Identity
+        cleanupTried             : ℙ Path
+        cleanupSyncAttempted     : Bool
+        releaseAttempted         : Bool
+
+        events                   : ℙ RouteEvent
+        inputAccepted            : Bool
+        writeStarted             : Bool
+        noOp                     : Bool
+        namespaceMutated         : Bool
+
+        snapshotLinks            : Identity ⇸ LinkCount
+        currentLinks             : Identity ⇸ LinkCount
+        snapshotAccess           : Identity ⇸ AccessTag
+        currentAccess            : Identity ⇸ AccessTag
+
+        ownedBackupPublication   : Path ⇸ Identity
+        backupAbsenceConfirmed   : Bool
+
+        authorizationPassed      : Bool
+        authorizedTransport      : ℙ Transport
+        insecureConsent          : Bool
+        ```
+
+        `LinkCount ::= oneLink | multipleLinks`.
+
+        `AccessTag ::= supportedAccessA | supportedAccessB | unsupportedAccess`.
+
+        Two different supported access fingerprints are necessary: equality must detect an accepted-access change, not only a transition to “unsafe”.
+
+        `cleanupWork` is the immutable work set for the final cleanup sweep. `cleanupTried` records attempts, not successful deletion.
+
+        `ownedBackupPublication` is historical evidence of this invocation’s successful final-backup publication. It is not acquired on collision and is not erased by cleanup. It is distinct from current cleanup permission.
+
+        All additions belong in explicit frame groups. Every operation assigns or frames every field.
+
+        ### 3.3 `TxnInit`
+
+        `TxnInit` models the start of the accepted, non-no-op write branch, after safe observation and normalization, while the parent lock is held. Early refusals and no-op result partitions remain separate obligations; they are not fabricated by these transaction scenarios.
+
+        Its initialization is:
+
+        ```text
+        phase'                    = staging
+        life'                     = running
+        reportState'              = reportPending
+        lockHeld'                 = yes
+        inputAccepted'            = yes
+        writeStarted'             = yes
+        noOp'                     = no
+
+        committed'                = no
+        configSyncAck'            = no
+        cancelled'                = no
+        revalidationPassed'       = no
+        confirmationAttempted'    = no
+        cleanupSyncAttempted'     = no
+        releaseAttempted'         = no
+        namespaceMutated'         = no
+        backupProgress'           = backupNone
+
+        events'                   = ∅
+        stageIDs'                 = ∅
+        sealedIDs'                = ∅
+        closeOK'                  = ∅
+        owned'                    = ∅
+        cleanupDue'               = ∅
+        cleanupPending'           = ∅
+        retainedResults'          = ∅
+        cleanupNotes'             = ∅
+        cleanupWork'              = ∅
+        cleanupTried'             = ∅
+        published'                = ∅
+        publicationImages'        = ∅
+        ownedBackupPublication'   = ∅
+        backupAbsenceConfirmed'   = no
+
+        pendingCount'             = pendingZero
+        all inactive delta slots' = dIdle
+        ```
+
+        Static roles and initial observations must satisfy:
+
+        - Four distinct role paths.
+        - `#expectedConfig' ≤ 1`.
+        - Candidate distinct from every original/backup identity.
+        - `conflicts' ≠ ∅ ⇒ #expectedConfig' = 1 ∧ #backupIDs' = 1`.
+        - `conflicts' = ∅ ⇒ backupIDs' = ∅`.
+        - Backup identity distinct from original.
+        - Initial config namespace is absent or references the one expected original.
+        - Stage paths and required final-backup path are initially absent in these scenarios.
+        - Intended candidate image is complete.
+        - Intended backup image, when present, is exactly the accepted original snapshot.
+        - Snapshot link count is `oneLink`; access is supported.
+        - Current link/access observations initially equal their snapshots.
+        - Input authorization facts satisfy the accepted HTTP gate.
+
+        Scenario initializers supply concrete values for these fields; they do not assign arbitrary intermediate phases or ownership.
+
+        The scenarios below use a settled initial original. That is a scenario restriction, not a claim that observation or locking proves pre-existing file durability. The parent’s external-dirty-original partition remains required.
+
+        ### 3.4 Main document and scenario initialization
+
+        Rename the present raw initializer to `RouteInit`.
+
+        For the complete document, use one declaration inclusion:
+
+        ```text
+        CombinedState ≙ [ RawConfig; TxnVars ]
+
+        Init ≙ [
+          CombinedState'
+        |
+          RouteInit ∧ TxnInit
+        ]
+        ```
+
+        The generated transaction projections instead contain:
+
+        ```text
+        State ≙ [ TxnVars; CheckMonitor ]
+
+        Init ≙ [
+          State'
+        |
+          TxnInit ∧ ScenarioInitialValues ∧ MonitorInit
+        ]
+
+        Invariant ≙ [
+          State
+        |
+          TxnSafety ∧ MonitorSafety
+        ]
+        ```
+
+        `Init` includes **exactly one state schema in its declaration part**. Additional initialization schemas occur in its predicate part, as required by the installed ProZ documentation.
+
+        Acceptance requires the load report and a concrete trace to demonstrate persistence of `visibleNS`, `cleanupDue`, `phase`, and the attempt fields. A report still showing only eight `RawConfig` variables fails immediately.
+
+        ### 3.5 Pending-delta capacity
+
+        The present universal three-slot cap is insufficient for an abort immediately after an unsynced backup link:
+
+        ```text
+        create config stage
+        create backup stage
+        link final backup
+        unlink config stage
+        unlink backup stage
+        unlink final backup
+        ```
+
+        Silently blocking the fourth append would create a checker-induced deadlock.
+
+        Use **six explicit pending slots** in the authoritative bounded transaction spine. Extend `PendingCount`, append, replay, and frames accordingly. Keep fixed-slot, nonrecursive replay.
+
+        This is a correction to the checker bound, not a new filesystem operation or extra sync requirement. The accepted mission-023 design required sufficient bounded sequence capacity; the three-slot choice was a later transcription technique.
+
+        The three-delta scenario still exercises exactly three active slots and all eight choices. Inactive slots four through six must be skipped.
+
+        Six slots suffice for the specified one-attempt-per-stage invocation and at most one cleanup replacement: a replacement adds one delta but removes that path from identity-matched unlink eligibility. Do not claim coverage of arbitrary retries or unbounded environmental interference.
+
+        ## 4. F2: complete controller transitions and progress
+
+        ### 4.1 Shared guard predicates
+
+        Factor these authoritative predicates so their uses are auditable:
+
+        ```text
+        RunningLocked:
+          life=running ∧ lockHeld=yes ∧ reportState=reportPending
+
+        WrittenComplete(id):
+          id ∈ dom visibleImages ∩ dom intendedImages
+          ∧ visibleImages(id)=intendedImages(id)
+          ∧ imageState(intendedImages(id))=complete
+
+        FileSynced(id):
+          id ∈ sealedIDs ∩ dom syncedImages
+          ∧ syncedImages(id)=intendedImages(id)
+
+        Closed(id):
+          id ∈ closeOK
+
+        RevalidationBarrier:
+          phase=publishingConfig ∧ revalidationPassed=yes
+
+        BackupBarrier:
+          (conflicts=∅ ∧ backupProgress=backupNone
+           ∧ backupPath∉dom owned)
+          ∨
+          (conflicts≠∅ ∧ backupProgress=backupReady
+           ∧ exact owned final backup is visibly present
+           ∧ its link and stage removal have been directory-confirmed)
+        ```
+
+        Publication requires `WrittenComplete`, `FileSynced`, and `Closed`, in addition to path identity and role-specific guards.
+
+        ### 4.2 Forward progress
+
+        Retain the existing namespace/image/ownership effects with these controller corrections:
+
+        | Operation | Required correction |
+        |---|---|
+        | `CreateStage` | Backup-stage creation additionally requires a conflict and a successfully closed candidate; candidate is staged first |
+        | `WriteStage` | Successful abstract write must strictly increase reached bytes; zero-progress write failure is an error transition, not an infinite success loop |
+        | `FileSyncStage` | Enabled only before sealing/closing; one successful qualifying sync per identity |
+        | `CloseStage` | Requires complete, file-synced image and identity not already in `closeOK` |
+        | `PublishBackupOwnership` | Requires conflicts; sets historical `ownedBackupPublication={backupPath↦backupID}` |
+        | `SyncBackupLink` | Successful branch advances once; failure records `wBackupPublish` and enters abort |
+        | `RemoveBackupStage` | Successful branch records tombstone; failed removal/inspection records the applicable cleanup event and enters abort |
+        | `SyncBackupRemoval` | Success establishes `backupReady` and returns to `staging`; failure records `wBackupCleanup` and enters abort |
+        | `BeginRevalidation` | Requires closed, complete candidate and `BackupBarrier`; moves `staging→revalidating` |
+        | `RevalidationSuccess` | Requires exact `SnapshotMatches`; sets `revalidationPassed=yes`, moves to `publishingConfig` |
+        | `RevalidationFailure` | Requires `¬SnapshotMatches`; records `wChanged`, enters abort |
+        | Both commits | Require `RevalidationBarrier`, `SnapshotMatches`, `BackupBarrier`, publication qualification, and no cancellation; enter `confirming` |
+
+        Returning from successful backup preparation to `staging` does not reopen stage creation: identities and paths are already owned, writes are sealed, and closes are recorded. It provides one common entry to `BeginRevalidation`.
+
+        Publication effects set commitment immediately, record destination ownership and publication image, and perform the accepted cleanup-to-retained transfer atomically. Existing-config rename retains its source tombstone; absent-config linking leaves the source stage cleanup-due.
+
+        Any forward I/O failure records its existing typed event and enters abort. No generic failure transition may produce a refusal or silently omit an event.
+
+        ### 4.3 Confirmation
+
+        Replace the phase-preserving confirmation self-loop with two one-shot outcomes:
+
+        **`ConfirmConfigSuccess`**
+
+        ```text
+        guard:
+          RunningLocked ∧ phase=confirming
+          ∧ committed=yes ∧ confirmationAttempted=no
+
+        effect:
+          existing successful directory-sync namespace/discharge effect
+          confirmationAttempted'=yes
+          phase'=cleaning
+          configSyncAck'=yes
+        ```
+
+        **`ConfirmConfigFailure`**
+
+        ```text
+        same guard
+
+        effect:
+          filesystem/checkpoint/cleanup maps unchanged
+          confirmationAttempted'=yes
+          events'=events ∪ {dConfigSync}
+          phase'=cleaning
+          configSyncAck' unchanged
+        ```
+
+        Neither requires `cancelled=no`.
+
+        A later successful cleanup sync may set `configSyncAck=yes`; it must not erase `dConfigSync`.
+
+        ### 4.4 Cleanup entry and sweep
+
+        Add `BeginCleanup`:
+
+        - Enabled once in `aborting`, or in `cleaning` after confirmation.
+        - Freeze `cleanupWork'=cleanupDue`.
+        - Set `cleanupTried'=∅`.
+        - Enter a distinct cleanup-sweep subphase. Add `sweeping` to the phase enumeration rather than overloading entry.
+        - Preserve initiating events.
+
+        For each `p ∈ dom cleanupWork \ cleanupTried`, exactly one cleanup outcome is taken:
+
+        | Outcome | Guard/effect |
+        |---|---|
+        | `UnlinkOwned` | Current entry is exactly the work-set owned identity; append removal, retain obligation, add tombstone |
+        | `CleanupAlreadyAbsent` | Path absent; no unlink; add/retain tombstone pending directory confirmation |
+        | `CleanupUnlinkFailed` | Identity was inspected and matches; no namespace change; record `unlinkFailed` and `cUnlink` |
+        | `CleanupReplacementFound` | Entry differs from owned identity; leave it untouched; record `identityChanged` and `cReplacement` |
+        | `CleanupInspectionFailed` | Inspection unavailable; no namespace change; record `inspectFailed` and `cInspect` |
+
+        Every outcome adds `p` to `cleanupTried`. A later operation cannot overwrite that outcome with a second cleanup attempt in this bounded invocation.
+
+        Replacement detection must handle a different regular identity **or a nonregular entry**, not just another regular file. The specified replacement scenarios use distinct regular identities.
+
+        `EndCleanupSweep` requires:
+
+        ```text
+        cleanupTried = dom cleanupWork
+        ```
+
+        and moves to `cleanupSync`.
+
+        An empty cleanup work set still traverses the sweep boundary. This is important for rename success where publication sync has already discharged the source tombstone.
+
+        ### 4.5 Cleanup sync, release, reporting, finish
+
+        **`CleanupSyncSuccess`**
+
+        - Requires `phase=cleanupSync`, no prior cleanup-sync attempt.
+        - Uses the authoritative directory-sync success effect.
+        - Discharges only owned identities proven absent at their paths.
+        - Preserves cleanup notes.
+        - Updates backup-absence evidence when applicable.
+        - May confirm config durability.
+        - Sets `cleanupSyncAttempted=yes`, enters `releasing`.
+
+        **`CleanupSyncFailure`**
+
+        - Same one-shot guard.
+        - Preserves namespace checkpoint, obligations, and acknowledgement.
+        - Records `cDeleteSync`.
+        - Sets `cleanupSyncAttempted=yes`, enters `releasing`.
+
+        **`ReleaseSuccess` / `ReleaseFailure`**
+
+        - Require `releasing`.
+        - Record a release attempt.
+        - Set `lockHeld=no` for the completed invocation abstraction.
+        - Failure adds `cRelease`.
+        - Enter `reporting`.
+
+        These abstract outcomes record completion of resource release, not an assertion that a failed OS release call succeeded. Descriptor/process termination semantics belong to the implementation refinement.
+
+        **`ReportDelivered` / `ReportFailed`**
+
+        - Require `reporting`, `reportPending`, and completed release.
+        - Frame all filesystem, metadata, ownership, and publication fields.
+        - Set `reportState` to the corresponding result.
+        - Failure adds `oReportBefore` or `oReportAfter` according to historical commitment.
+        - Do not retry or restore configuration.
+
+        **`FinishTransaction`**
+
+        Requires:
+
+        ```text
+        reportState ∈ {reportDelivered, reportFailed}
+        releaseAttempted=yes
+        cleanupSyncAttempted=yes
+        cleanupTried=dom cleanupWork
+        (committed=yes ⇒ confirmationAttempted=yes)
+        ```
+
+        Sets only:
+
+        ```text
+        phase'=finished
+        life'=ended
+        ```
+
+        plus explicitly framed remaining fields.
+
+        It must not require successful sync, empty cleanup obligations, or empty findings. Otherwise truthful failed results with uncertainty/residue would be unreachable.
+
+        ### 4.6 Cancellation and death
+
+        `ObserveCancellation` remains one-shot.
+
+        - Before commit: set cancellation, add `xDuringWrite`, enter abort.
+        - After commit: add `xAfterCommit`, preserve current required progress phase.
+        - During cleanup/report preparation: preserve accumulated attempt evidence; never restart cleanup or reopen completed work.
+        - After report delivery/failure: disabled.
+
+        `ProcessDeath` and `PowerLoss` remain distinct:
+
+        - Both end life, release active authority, and enable no successor transaction operation.
+        - Process death preserves visible filesystem state.
+        - Power loss selects one namespace/image pair and establishes the recovered baseline.
+        - Neither produces a completed public result.
+        - Restart is a fresh initialization/observation, not a transition inheriting old cleanup rights.
+
+        ### 4.7 Progress obligation
+
+        For the finite scenario machines:
+
+        - Stage writes strictly progress through a finite prefix order.
+        - Create/sync/close/publication milestones occur once.
+        - Cancellation and each environmental injection occur at most once.
+        - Cleanup consumes one previously untried path.
+        - Each final sync/release/report attempt occurs once.
+        - Phase progression never returns to an earlier productive milestone.
+
+        Therefore there must be no reachable nonterminal cycle. Require both:
+
+        ```text
+        AF {life=ended}
+        ```
+
+        and relative controller deadlock freedom excluding environmental/death escape operations.
+
+        This proves progress for maximal executions of the finite abstract controller. It does not claim real syscalls cannot hang or that an externally suspended process runs without scheduling.
+
+        ## 5. F3: exact metadata revalidation
+
+        Define one authoritative `SnapshotMatches` predicate.
+
+        For an initially absent config:
+
+        ```text
+        expectedConfig=∅
+        ∧ configPath∉dom visibleNS
+        ```
+
+        For an existing config, with its unique original identity `o`:
+
+        ```text
+        configPath ∈ dom visibleNS
+        ∧ visibleNS(configPath)=file(o)
+        ∧ o ∈ dom visibleImages ∩ dom snapshotImages
+        ∧ visibleImages(o)=snapshotImages(o)
+        ∧ o ∈ dom currentLinks ∩ dom snapshotLinks
+        ∧ currentLinks(o)=snapshotLinks(o)
+        ∧ o ∈ dom currentAccess ∩ dom snapshotAccess
+        ∧ currentAccess(o)=snapshotAccess(o)
+        ```
+
+        File-image equality covers bytes, mode, owner, and content state. The added fields cover link count and supported-access fingerprints.
+
+        Use this same predicate in:
+
+        - `RevalidationSuccess`
+        - `RevalidationFailure`, negated
+        - `CommitExisting`
+        - `CommitAbsent`
+
+        Do not treat a link/access mismatch as a new initial path-safety refusal. It is `wChanged`.
+
+        Add authoritative bounded environment transitions, permitted only before successful revalidation:
+
+        - `EnvironmentChangeLinks`: `oneLink→multipleLinks`.
+        - `EnvironmentChangeAccess`: `supportedAccessA→supportedAccessB` or `unsupportedAccess`.
+
+        They frame config bytes and namespace. Each injection is one-shot in the checker monitor. They must produce separate no-commit witnesses.
+
+        No environment edit is allowed in the excluded final revalidate/publication race window. That preserves, rather than strengthens, the accepted interference assumptions.
+
+        ## 6. F4: declaration-indexed normalization
+
+        ### 6.1 State representation
+
+        Replace the three request-relative selected-leaf entries with declaration-indexed state:
+
+        ```text
+        RegistrationLeaf ::= modelIDLeaf | disabledLeaf | toolsLeaf
+
+        registrationLeafState :
+          ModelId × RegistrationLeaf → LeafState
+
+        nativeRegistrations : ℙ ModelId
+        ```
+
+        Impose:
+
+        ```text
+        ∀ m∉nativeRegistrations; l:RegistrationLeaf •
+          registrationLeafState(m,l)=leafMissing
+        ```
+
+        Do **not** impose the converse. A present declaration with all three leaves missing is legal and repairable.
+
+        Pointers are indexed by declaration:
+
+        ```text
+        registrationPointer : ModelId × RegistrationLeaf ↣ JSONPointer
+        ```
+
+        Their range is disjoint from root/provider/overlay pointers.
+
+        For persistent A→B tests, root default must carry its actual selected token, not a “canonical” flag whose interpretation silently changes with the request. Use an explicit missing/foreign/managed-default value, with the managed case carrying `ModelId`.
+
+        Continue to distinguish:
+
+        - Certified registrations in `RawConfig`.
+        - Native declaration presence.
+        - Owned selected leaves.
+        - Protected unselected metadata.
+
+        ### 6.2 Exact effects
+
+        For request `m`:
+
+        ```text
+        nativeRegistrations' = nativeRegistrations ∪ {m}
+
+        registrationLeafState' =
+          registrationLeafState
+          overridden at exactly {(m,l) | l∈RegistrationLeaf}
+          with leafCanonical
+        ```
+
+        Unselected registration leaves remain unchanged.
+
+        Changed registration paths are exactly:
+
+        ```text
+        { registrationPointer(m,l)
+          | registrationLeafState(m,l)≠leafCanonical }
+        ```
+
+        Conflict registration paths are exactly:
+
+        ```text
+        { registrationPointer(m,l)
+          | m∈nativeRegistrations
+            ∧ registrationLeafState(m,l)=leafConflict }
+        ```
+
+        Thus an absent declaration contributes all three required leaf additions and no registration conflict.
+
+        ### 6.3 Setting versus removing owned leaves
+
+        Make the target state of each owned leaf explicit:
+
+        - Required package/env/baseURL/apiKey/selected registration leaves target their canonical value.
+        - Forbidden routing overlays target absence.
+        - Root default targets the requested managed token but never contributes a conflict by itself.
+
+        For removal leaves, an already absent leaf is unchanged; a present removed leaf is both changed and conflicting. Do not represent “remove provider canonical” by writing a canonical-present leaf or count its prior absence as an addition.
+
+        Retain the bounded overlay projection, indexed sufficiently to preserve unselected declarations and normalize their existing routing overlays.
+
+        Finally:
+
+        ```text
+        changedPaths = union of exact changed images
+        conflictPaths = union of exact conflict images
+        backupRequired=yes ⇔ conflictPaths≠∅
+        ```
+
+        These are equations, not arbitrary sets constrained only by cardinality.
+
+        Required focused checks after transcription:
+
+        - Absent selected declaration, all required leaves added, no backup.
+        - Present declaration with each/all selected leaves missing, no backup for those additions.
+        - Present conflicting selected leaf, exact pointer and backup required.
+        - A→B preserves A.
+        - Unsupported native declaration retained but not certified.
+        - Repeat identical request has no changed paths.
+        - Missing forbidden overlays do not manufacture changes or conflicts.
+
+        ## 7. F5: registration-preserving general route
+
+        Replace the current singleton overwrite in `RouteEffect`.
+
+        Define an always-defined previous set without applying a partial function outside its domain:
+
+        ```text
+        oldRegistered(h) =
+          ⋃ { rs : ℙ ModelId | h↦rs ∈ registered }
+        ```
+
+        For each selected registration-bearing harness:
+
+        ```text
+        newRegistered(h) =
+          (oldRegistered(h) ∩ selectableModels(s?)) ∪ {m?}
+        ```
+
+        Then:
+
+        ```text
+        registered' =
+          registered ⊕
+          { h : needsRegistration ∩ hs?
+            • h ↦ newRegistered(h) }
+        ```
+
+        Under `RoutePre`, unselected domains already satisfy the required invariant and remain unchanged.
+
+        This preserves previously certified models still selectable on the new source. It deliberately stops certifying models unavailable there. It does **not** remove their native declarations.
+
+        Check:
+
+        ```text
+        RoutePre ∧ RouteEffect ⇒ Config'
+        ```
+
+        and, for every selected registration-bearing harness:
+
+        ```text
+        oldRegistered(h) ∩ selectableModels(s?) ⊆ registered'(h)
+        m? ∈ registered'(h)
+        registered'(h) ⊆ selectableModels(s?)
+        ```
+
+        A native declaration retention theorem remains a separate normalizer/writer obligation.
+
+        ## 8. F6: closed warning and owned-backup projection
+
+        ### 8.1 Independent terminal facts
+
+        Extend terminal facts with:
+
+        - The exact normalizer conflict set.
+        - Authorization-gate completion, validated transport, and invocation consent.
+        - Exact config/backup path roles.
+        - Historical owned-backup publication.
+        - Confirmed absence of that published owned identity.
+        - Cleanup obligations and persistent anomaly notes.
+
+        The transaction’s `conflicts` is assigned from the normalizer once and framed thereafter. A terminal producer cannot substitute a different conflict set.
+
+        `backupAbsenceConfirmed` starts `no`; only successful directory confirmation proving the owned backup identity absent at the final backup path can set it to `yes`. Replacement by another identity counts as owned absence. A failed sync cannot set it.
+
+        A committed conflicting invocation transfers the final backup to retained results and can never establish its cleanup absence through points.
+
+        ### 8.2 Exact public equations
+
+        Define:
+
+        ```text
+        selectionPresent=yes ⇔ inputAccepted=yes
+        conflictsPresent=yes ⇔ conflicts≠∅
+
+        warningCodes =
+          { wRouteOverwrite | committed=yes ∧ conflicts≠∅ }
+          ∪
+          { wInsecureHTTP |
+              authorizationPassed=yes
+              ∧ authorizedTransport={insecureHTTP}
+              ∧ insecureConsent=yes }
+
+        backupPaths =
+          { p : dom ownedBackupPublication |
+              backupAbsenceConfirmed=no }
+
+        overwriteConflictPaths =
+          if committed=yes ∧ conflicts≠∅ then conflicts else ∅
+
+        overwriteBackupPaths =
+          if committed=yes ∧ conflicts≠∅ then {backupPath} else ∅
+
+        findingCodes = eventCode⦇events⦈
+        ```
+
+        The set-valued conditional notation above is mathematical shorthand for two guarded equalities in fuzz-compatible Z.
+
+        Constrain historical owned-backup publication to either empty or the exact designated `backupPath↦backupID`; another actor’s collision entry cannot satisfy it.
+
+        Consequences:
+
+        | Terminal circumstance | Public backup |
+        |---|---|
+        | No backup published by this invocation | null |
+        | Early/late collision with another entry | null |
+        | Owned backup retained or owned absence unconfirmed | exact final backup path |
+        | Owned backup cleanup durably confirmed | null |
+        | Replacement with owned absence durably confirmed | null; replacement anomaly remains |
+        | Conflicting commit, including later failure | exact retained backup path |
+
+        For normally completed transaction branches, derive:
+
+        ```text
+        residualPaths =
+          (dom cleanupDue ∪ paths with retained cleanup anomaly notes)
+          \ dom retainedResults
+        ```
+
+        This retains a replacement anomaly after its owned deletion obligation is discharged. It excludes committed config and backup results.
+
+        Early refusal/no-op producers require empty publication, cleanup, and residual facts. Do not merely constrain their public arrays while allowing contradictory hidden facts.
+
+        Retain the existing exclusive five-producer function and historical D1 rule. Add a checked bridge:
+
+        ```text
+        TxnCompleted ⇒ RouteTerminal facts
+        ```
+
+        and separately check that public projection exists uniquely. Do not declare `RouteTerminal` as the running transaction state: its completed-result constraints do not hold immediately after publication and before confirmation.
+
+        ## 9. Scenario construction and exact finite valuations
+
+        ### 9.1 Source-of-truth and generated artifacts
+
+        Keep the tracked write set at the existing five files.
+
+        Put named authoritative checker sections, initializers, monitors, and scenario manifests in `docs/spec/points.target.spec.tex`. Put the deterministic extraction/run recipe in `docs/TESTPLAN.md`.
+
+        The successor generates these scratch files:
+
+        ```text
+        .tmp/mission026/txn-absent.tex
+        .tmp/mission026/txn-conflict.tex
+        .tmp/mission026/txn-replacement.tex
+        .tmp/mission026/txn-three-delta.tex
+        .tmp/mission026/txn-four-id.tex
+
+        .tmp/mission026/mutant-revalidation.tex
+        .tmp/mission026/mutant-file-sync.tex
+        .tmp/mission026/mutant-backup-ready.tex
+        .tmp/mission026/mutant-unlink-replacement.tex
+        ```
+
+        These are generated checker inputs, not a second maintained specification or task tracker.
+
+        Extraction rules:
+
+        1. Copy authoritative prerequisite/type/function/frame/operation paragraphs verbatim.
+        2. Specialize given carriers to the finite named valuations below.
+        3. Add only scenario initialization, operation-parameter restrictions, and monitor updates.
+        4. Wrap each exported operation as authoritative operation **conjoined with** its scenario/monitor relation.
+        5. Never add an invariant as an operation postcondition.
+        6. Never use a `Scope` filter.
+        7. Emit a manifest containing source SHA-256, copied paragraph names/hashes, finite valuations, exported operation names, and mutant replacement counts.
+        8. Fail generation on missing/duplicate blocks, unknown operation names, or unexpected replacement counts.
+
+        References from wrappers suppress the helper schemas’ promotion to top-level ProZ operations. The load’s actual operation list must exactly match the manifest. Helper frames, producers, `AppendPendingDelta`, or unconstrained schema predicates appearing as operations fail the gate.
+
+        ### 9.2 Common finite vocabulary
+
+        Role paths, in every transaction scenario:
+
+        ```text
+        Path = {pConfig, pBackup, pConfigStage, pBackupStage}
+        ```
+
+        They are pairwise distinct.
+
+        All scenarios use:
+
+        ```text
+        Owner = {ownerUser}
+        Mode = {mode0600}
+        JSONPointer = {ptrConflict}
+        ```
+
+        No normalization pointer function is included in these transaction-only projections; therefore the singleton conflict-pointer carrier does not contradict the normalizer’s injective pointer requirements.
+
+        For a byte carrier `B`, enumerate exactly:
+
+        ```text
+        FileImage = { image(b,partial), image(b,complete) | b∈B }
+        ```
+
+        with the four selectors explicitly assigned. Here `image(b,state)` names distinct finite atoms, not a late product alias. Hence:
+
+        ```text
+        #FileImage = #ByteString × #Mode × #Owner × 2
+        ```
+
+        Use no free selector-function search.
+
+        Byte-prefix relation:
+
+        - Empty is a prefix of every byte atom.
+        - Every atom is a prefix of itself.
+        - `prefixBytes` is a prefix of `candidateBytes`.
+        - No other unequal pairs.
+
+        Snapshot and replacement bytes are distinct from candidate/prefix bytes.
+
+        Define `applyDelta` and `refs` by lambdas/set comprehensions rather than universally searching for a total function graph. Their semantics remain exactly the current equations.
+
+        All inactive delta slots contain `dIdle`, with empty remove/put sets.
+
+        ### 9.3 Bounds and delta valuations
+
+        | Scenario | Identities | Byte atoms | FileImage atoms | Delta atoms |
+        |---|---:|---:|---:|---:|
+        | Absent | 1 | 3 | 6 | 4 |
+        | Conflict | 3 | 4 | 8 | 8 |
+        | Replacement | 2 | 4 | 8 | 4 |
+        | Three-delta | 3 | 4 | 8 | 8 |
+        | Four-identity | 4 | 5 | 10 | 9 |
+
+        Identity names:
+
+        - Absent: `{idCandidate}`.
+        - Conflict/three-delta: `{idOriginal,idCandidate,idBackup}`.
+        - Replacement: `{idCandidate,idReplacement}`.
+        - Four-identity: `{idOriginal,idCandidate,idBackup,idReplacement}`.
+
+        Delta tables:
+
+        **Absent**
+
+        ```text
+        dIdle:      remove ∅;              put ∅
+        dCreateC:   remove ∅;              put {pConfigStage↦file(idCandidate)}
+        dLinkC:     remove ∅;              put {pConfig↦file(idCandidate)}
+        dDropC:     remove {pConfigStage}; put ∅
+        ```
+
+        **Conflict and three-delta**
+
+        ```text
+        dIdle
+        dCreateC:   ∅;                    {pConfigStage↦file(idCandidate)}
+        dCreateB:   ∅;                    {pBackupStage↦file(idBackup)}
+        dLinkB:     ∅;                    {pBackup↦file(idBackup)}
+        dDropBS:    {pBackupStage};        ∅
+        dRenameC:   {pConfigStage};        {pConfig↦file(idCandidate)}
+        dDropC:     {pConfigStage};        ∅
+        dDropB:     {pBackup};             ∅
+        ```
+
+        **Replacement**
+
+        ```text
+        dIdle
+        dCreateC
+        dDropC
+        dReplaceC: ∅; {pConfigStage↦file(idReplacement)}
+        ```
+
+        **Four-identity**
+
+        Use the conflict table plus:
+
+        ```text
+        dReplaceB: ∅; {pBackup↦file(idReplacement)}
+        ```
+
+        All values are complete extensional tables. No other delta exists in the respective scenario.
+
+        ### 9.4 Scenario A — absent config, no conflict
+
+        Initial values:
+
+        ```text
+        visibleNS=durableNS=∅
+        visibleImages=syncedImages=dirtyChoices=∅
+        expectedConfig=backupIDs=∅
+        snapshotImages=∅
+        conflicts=∅
+        intendedImages={idCandidate↦complete(candidateBytes)}
+        metadata maps=∅
+        ```
+
+        Required successful trace:
+
+        ```text
+        CreateStage(config stage)
+        WriteStage(prefix)
+        WriteStage(candidate)
+        FileSyncStage(candidate)
+        CloseStage(candidate)
+        BeginRevalidation
+        RevalidationSuccess
+        CommitAbsent
+        ConfirmConfigSuccess
+        BeginCleanup
+        UnlinkOwned(config stage)
+        EndCleanupSweep
+        CleanupSyncSuccess
+        ReleaseSuccess
+        ReportDelivered
+        FinishTransaction
+        ```
+
+        Also explore direct empty→complete write, cancellation, stage/publication failure, confirmation failure, cleanup failures, report failure, process death, and power loss.
+
+        Required witnesses include:
+
+        - Both final config and stage temporarily reference the same identity.
+        - Only stage is cleanup-due.
+        - Post-commit cancellation followed by confirmation and cleanup attempts.
+        - D1 followed by successful cleanup sync: confirmed final durability, retained D1, failed-after result.
+        - Failed cleanup sync with stage deletion uncertainty.
+        - Empty/partial/complete-unsynced stage crash images.
+        - Normal success and normal failed completion.
+
+        ### 9.5 Scenario B — existing config with conflict
+
+        Initial values:
+
+        ```text
+        visibleNS=durableNS={pConfig↦file(idOriginal)}
+        visibleImages=syncedImages={idOriginal↦complete(snapshotBytes)}
+        dirtyChoices=∅
+        expectedConfig={idOriginal}
+        backupIDs={idBackup}
+        conflicts={ptrConflict}
+
+        intendedImages={
+          idCandidate↦complete(candidateBytes),
+          idBackup↦complete(snapshotBytes)
+        }
+        snapshotImages={
+          idOriginal↦complete(snapshotBytes),
+          idBackup↦complete(snapshotBytes)
+        }
+
+        snapshotLinks=currentLinks={idOriginal↦oneLink}
+        snapshotAccess=currentAccess={idOriginal↦supportedAccessA}
+        ```
+
+        Required successful trace:
+
+        ```text
+        stage/write/sync/close candidate
+        stage/write/sync/close backup
+        PublishBackupOwnership
+        SyncBackupLink
+        RemoveBackupStage
+        SyncBackupRemoval
+        BeginRevalidation
+        RevalidationSuccess
+        CommitExisting
+        ConfirmConfigSuccess
+        BeginCleanup
+        EndCleanupSweep
+        CleanupSyncSuccess
+        ReleaseSuccess
+        ReportDelivered
+        FinishTransaction
+        ```
+
+        Required branches:
+
+        - Abort after backup-ready; clean final backup and candidate, retain original.
+        - Abort immediately after unsynced backup link; complete all applicable cleanup without pending-slot overflow.
+        - Link-count change before revalidation; no commit, `wChanged`.
+        - Access change to another supported fingerprint; no commit, `wChanged`.
+        - Access change to unsupported; no commit, `wChanged`.
+        - Rename-source tombstone before directory acknowledgement.
+        - Committed backup remains retained after cancellation, sync failure, cleanup failure, and report failure.
+        - Final backup survives power loss without its former stage and with exact snapshot image.
+
+        ### 9.6 Scenario C — replacement cleanup
+
+        Start from the same absent-config `TxnInit`, with an additional distinct replacement identity available but not initially referenced.
+
+        Required trace:
+
+        ```text
+        CreateStage(candidate)
+        ObserveCancellation
+        BeginCleanup
+        EnvironmentReplaceCleanup(config stage, replacement)
+        CleanupReplacementFound
+        EndCleanupSweep
+        CleanupSyncSuccess
+        ReleaseSuccess
+        ReportDelivered
+        FinishTransaction
+        ```
+
+        `EnvironmentReplaceCleanup` is authoritative:
+
+        - Running, sweeping, target in untried cleanup work.
+        - Current entry equals the owned cleanup identity.
+        - Replacement identity is fresh and distinct.
+        - Supplies a complete settled replacement image.
+        - Appends the specified replacement delta.
+        - Acquires no points ownership.
+        - Frames owned identity/image evidence.
+
+        Required terminal facts:
+
+        - Replacement remains visible.
+        - Owned obligation is discharged after sync.
+        - `identityChanged` note and `cReplacement` remain.
+        - Residual reports the replacement anomaly.
+        - No config commit occurred.
+
+        Also require failed sync: owned presence remains potentially uncertain, with replacement still untouched.
+
+        ### 9.7 Scenario D — three-delta crash decomposition
+
+        Start from Scenario B’s actual initializer. Execute the real prefix:
+
+        ```text
+        create/write/sync/close candidate
+        create/write/sync/close backup
+        PublishBackupOwnership
+        ```
+
+        At that point:
+
+        ```text
+        pending = [dCreateC,dCreateB,dLinkB]
+        durableNS = {pConfig↦file(idOriginal)}
+        ```
+
+        Only the crash endpoint is required after this boundary in this projection. It is not a fake normal finish.
+
+        For every mask `000` through `111`, retain a trace to `PowerLoss` with exactly those take/skip choices. Slots four through six are skipped.
+
+        Expected restored namespace:
+
+        ```text
+        {pConfig↦file(idOriginal)}
+        ∪ ({pConfigStage↦file(idCandidate)} if bit1)
+        ∪ ({pBackupStage↦file(idBackup)} if bit2)
+        ∪ ({pBackup↦file(idBackup)} if bit3)
+        ```
+
+        The image map domain is exactly its referenced identities. All surviving candidate/backup images at this particular boundary are their synced complete images.
+
+        In particular:
+
+        - `001` proves final backup can survive without backup stage.
+        - `011` proves two backup hard links share one image.
+        - `000` proves the empty pending-subsequence choice.
+        - `111` proves full ordered replay.
+
+        Earlier crash boundaries additionally cover unsynced stage alternatives; those do not substitute for the eight boundary-specific witnesses.
+
+        ### 9.8 Four-identity control
+
+        Use Scenario B’s full lifecycle plus `idReplacement`, distinct replacement bytes, and one permitted final-backup replacement during abort cleanup.
+
+        Required traces:
+
+        1. Full successful conflicting commit with original/candidate/backup distinct.
+        2. Backup-ready → cancellation → cleanup entry → replace final backup with `idReplacement` → replacement detection → successful cleanup sync → normal failed completion.
+        3. The corresponding failed-sync branch.
+        4. A crash choice retaining the replacement, with its image separate from the owned backup image.
+
+        This control must start at `TxnInit`. It is not a free-standing four-identity assertion.
+
+        ## 10. Monitors, invariants, and forbidden goals
+
+        ### 10.1 Monitor discipline
+
+        `CheckMonitor` contains only evidence:
+
+        - Operations seen.
+        - Publication-time facts.
+        - Cancellation-after-commit observed.
+        - Environmental injection used.
+        - Last crash mask and pre-crash active count.
+        - Latched violation flags.
+
+        Every wrapper updates monitor fields deterministically from the authoritative transition’s before/after state. A monitor cannot restrict a successor to make it safe.
+
+        Use these exact Boolean violation names:
+
+        ```text
+        badRevalidation
+        badFilePublication
+        badBackupOrder
+        badReplacementUnlink
+        badPrematureReport
+        badPostDeathStep
+        badImageCoverage
+        badFinalImage
+        badRetainedCleanup
+        ```
+
+        Their meanings:
+
+        - `badRevalidation`: a config commit occurred without pre-state successful revalidation.
+        - `badFilePublication`: final config/backup publication occurred without pre-state complete, synced, successfully closed image.
+        - `badBackupOrder`: conflicting config publication occurred without exact durable backup readiness.
+        - `badReplacementUnlink`: an unlink removed a cleanup pathname whose pre-state entry differed from its owned identity.
+        - `badPrematureReport`: report began without required confirmation/cleanup/sync/release attempts.
+        - `badPostDeathStep`: any transaction operation followed ended life.
+        - `badImageCoverage`: a restored namespace references an identity absent from restored images, or extra images are admitted.
+        - `badFinalImage`: a surviving points-published final identity has partial/inexact image.
+        - `badRetainedCleanup`: a retained config/backup is made cleanup-due or removed by cleanup.
+
+        All start `no` and latch monotonically.
+
+        `MonitorSafety` requires all to remain `no`. The monitor assignments do not include that requirement.
+
+        ### 10.2 `TxnSafety`
+
+        Check at least:
+
+        - Existing ownership/submap/disjointness properties.
+        - Complete intended images and nonempty restoration choices.
+        - Image evidence for every identity reachable through visible/durable/pending namespaces.
+        - Published live identities have exact complete synced images.
+        - Published backup equals accepted snapshot.
+        - Commitment is historical and never reversed.
+        - Confirmed config acknowledgement has a corresponding successful directory-sync history.
+        - Cleanup discharge follows confirmed owned-identity absence.
+        - Retained results are never cleanup-authorized.
+        - Report/finish barriers described above.
+        - Ended invocations have no active lock/authority.
+        - Normal completed transaction facts admit exactly one public producer.
+
+        For dirty stage images, retain reached-prefix constraints. Do not accidentally apply stage-prefix assumptions to arbitrary externally dirty original images; those have their separate explicit restoration alternatives.
+
+        ### 10.3 Negative evidence
+
+        Each scenario must exhaustively rule out its applicable violation flags. Additionally require transition properties:
+
+        ```text
+        G ({life=ended} => X {life=ended})
+        G ([ReportDelivered] => unchanged({visibleNS}))
+        G ([ReportFailed] => unchanged({visibleNS}))
+        G ([ReportDelivered] => unchanged({visibleImages}))
+        G ([ReportFailed] => unchanged({visibleImages}))
+        ```
+
+        For Scenario C and the four-identity abort branch, check that points cleanup never removes the injected replacement while the invocation remains live.
+
+        No full property is discharged solely by an invariant already assumed in the operation.
+
+        ## 11. Exact successor ProB command protocol
+
+        Use the installed executable:
+
+        ```sh
+        PROB=/home/jfreeman/Applications/ProB/probcli
+        OUT=.tmp/mission026
+        ```
+
+        The scenario files contain the exact finite carrier/constant valuations above; no command relies on ProB’s default deferred-set sizes.
+
+        The successor leader first records the installed CLI interface and version:
+
+        ```sh
+        "$PROB" -version
+        "$PROB" -help
+        ```
+
+        The design pins ProB `1.15.1-final`, revision:
+
+        ```text
+        d86821c2f59eef7a899ee35d6e3d30bafa2fa347
+        ```
+
+        A flag incompatibility is a harness correction, not permission to omit the associated check. This mission did not execute these commands.
+
+        ### 11.1 Load and exhaustive safety exploration
+
+        For each of:
+
+        ```text
+        txn-absent
+        txn-conflict
+        txn-replacement
+        txn-three-delta
+        txn-four-id
+        ```
+
+        run:
+
+        ```sh
+        fuzz "$OUT/$S.tex"
+
+        "$PROB" "$OUT/$S.tex" \
+          -model_check -mc_mode breadth-first -nodead \
+          -p TIME_OUT 10000 \
+          -p MAX_INITIALISATIONS 100000 \
+          -p MAX_OPERATIONS 100000 \
+          -global_time_out 180000 \
+          -coverage -strict \
+          -log "$OUT/$S.exhaustive.log" \
+          >"$OUT/$S.exhaustive.out" 2>&1
+        ```
+
+        `-nodead` here permits exploration through the expected terminal deadlocks. It is **not** the deadlock verdict.
+
+        Acceptance requires:
+
+        - Successful constant setup and at least one initialized state.
+        - Exact persistent state/operation inventory.
+        - No invariant/state errors.
+        - All reachable states processed.
+        - No timeout, unknown constraint, ignored state, enabling cap, or incomplete-model warning.
+        - Coverage counts and uncovered-operation list retained.
+        - Every exported operation either covered or explicitly excluded by that scenario’s manifest; an unexplained uncovered exported operation fails.
+
+        If this exceeds the timebox, return the specific expensive relation and graph evidence. Do not shrink away a required identity, branch, or bad successor.
+
+        ### 11.2 Terminal deadlocks and progress
+
+        For normal lifecycle scenarios, run:
+
+        ```sh
+        "$PROB" "$OUT/$S.tex" \
+          -ctlformula 'AG (deadlock => {life=ended & phase=finished})' \
+          -p TIME_OUT 10000 -global_time_out 180000 -strict \
+          >"$OUT/$S.deadlocks.out" 2>&1
+
+        "$PROB" "$OUT/$S.tex" \
+          -ctlformula 'AG ({life=ended} => deadlock)' \
+          -p TIME_OUT 10000 -global_time_out 180000 -strict \
+          >"$OUT/$S.terminal-disabled.out" 2>&1
+
+        "$PROB" "$OUT/$S.tex" \
+          -ctlformula 'AF {life=ended}' \
+          -p TIME_OUT 10000 -global_time_out 180000 -strict \
+          >"$OUT/$S.progress.out" 2>&1
+        ```
+
+        Also evaluate relative deadlock freedom over the manifest’s controller operations, excluding `PowerLoss`, `ProcessDeath`, and environment injections:
+
+        ```text
+        G (deadlock(controller-operation-list) => {life=ended})
+        ```
+
+        Expand the list literally in the persisted command. This prevents always-enabled crash/death from concealing a stuck live controller.
+
+        For `txn-three-delta`, include its permitted `PowerLoss` endpoint in the relative list. Its terminal is process-dead, not normally reported.
+
+        Require a terminal-state census separating:
+
+        - Report delivered.
+        - Report failed.
+        - Process death.
+        - Power loss.
+        - Unexpected nonterminal deadlock: exactly zero.
+
+        ### 11.3 Witness commands and exact goals
+
+        For each goal, use a fresh invocation and retain the trace:
+
+        ```sh
+        "$PROB" "$OUT/$S.tex" \
+          -model_check -mc_mode breadth-first -nodead \
+          -goal "$G" \
+          -p TIME_OUT 10000 -p MAX_OPERATIONS 100000 \
+          -global_time_out 180000 \
+          -save_trace "$OUT/$S.$NAME.trace" \
+          -strict \
+          >"$OUT/$S.$NAME.out" 2>&1
+        ```
+
+        Primary goals, in ProB predicate syntax:
+
+        **Normal success**
+
+        ```text
+        life=ended & reportState=reportDelivered &
+        committed=yes & events={} & configSyncAck=yes
+        ```
+
+        **Post-commit cancellation completed**
+
+        ```text
+        life=ended & reportState=reportDelivered &
+        committed=yes & cancelled=yes &
+        confirmationAttempted=yes & cleanupSyncAttempted=yes &
+        cleanupTried=dom(cleanupWork)
+        ```
+
+        **Historical D1, later confirmation**
+
+        ```text
+        life=ended & committed=yes &
+        dConfigSync:events & configSyncAck=yes
+        ```
+
+        **Delivered operational abort**
+
+        ```text
+        life=ended & reportState=reportDelivered &
+        committed=no & events/={} &
+        cleanupTried=dom(cleanupWork) & cleanupSyncAttempted=yes
+        ```
+
+        **Reporting failure**
+
+        ```text
+        life=ended & reportState=reportFailed
+        ```
+
+        **Replacement discharged but retained as anomaly**
+
+        ```text
+        life=ended &
+        pBackup:dom(cleanupNotes) &
+        cleanupNotes(pBackup)=identityChanged &
+        not(pBackup:dom(cleanupDue)) &
+        visibleNS(pBackup)=file(idReplacement)
+        ```
+
+        Use `pConfigStage` instead of `pBackup` in Scenario C.
+
+        **Metadata mismatch refused at revalidation**
+
+        ```text
+        life=ended & committed=no & wChanged:events
+        ```
+
+        Run this separately with the links-change and access-change monitor flags.
+
+        **Three-delta masks**
+
+        For every explicit mask:
+
+        ```text
+        life=ended & reportState=processDead &
+        preCrashActiveCount=pendingThree &
+        lastCrashMask={...}
+        ```
+
+        The eight sets are:
+
+        ```text
+        {}
+        {1}
+        {2}
+        {3}
+        {1,2}
+        {1,3}
+        {2,3}
+        {1,2,3}
+        ```
+
+        A goal is satisfied only by a retained concrete trace from initialization. Finding a legal valuation through CBC is not a substitute.
+
+        ### 11.4 Negative goals
+
+        Use the same reachability command with:
+
+        ```text
+        badRevalidation=yes
+        badFilePublication=yes
+        badBackupOrder=yes
+        badReplacementUnlink=yes
+        badPrematureReport=yes
+        badPostDeathStep=yes
+        badImageCoverage=yes
+        badFinalImage=yes
+        badRetainedCleanup=yes
+        ```
+
+        Expected result: no goal reached **after exhaustive exploration**.
+
+        A timeout or “not found within bound/time” is unresolved, not a negative proof.
+
+        ### 11.5 Evidence retained per scenario
+
+        Persist in Ethos, with the exact generated inputs or their durable artifact references:
+
+        - Source and projection hashes.
+        - Version/revision and expanded command.
+        - All finite valuations.
+        - Number of constant setups and initialized states.
+        - States discovered/processed/ignored.
+        - Transition counts and operation coverage.
+        - Exhaustion/truncation result.
+        - Terminal/deadlock census.
+        - Positive witness traces.
+        - Negative-goal results.
+        - Relevant before/after field values, not just operation names.
+
+        Do not invent expected numeric state counts in the design. The acceptance value is the measured exhaustive graph, reproducible on the exact input.
+
+        ## 12. Four executable mutants
+
+        All mutants are generated from the same authoritative projection. Their manifests must show precisely the intended guard substitutions and zero other semantic changes. Invariants and monitors remain unchanged.
+
+        Run the unchanged control first.
+
+        ### M1 — remove successful revalidation
+
+        Base: `txn-absent.tex`.
+
+        Replace the named `RevalidationBarrier` used by `CommitAbsent`:
+
+        ```text
+        phase=publishingConfig ∧ revalidationPassed=yes
+        ```
+
+        with:
+
+        ```text
+        phase∈{staging,revalidating,publishingConfig}
+        ```
+
+        Keep image qualification, absence/no-replace, cancellation, and actual snapshot comparison.
+
+        Required counterexample:
+
+        ```text
+        initialize
+        create/write/sync/close candidate
+        CommitAbsent
+        ```
+
+        without `RevalidationSuccess`.
+
+        Expected violation:
+
+        ```text
+        badRevalidation=yes
+        ```
+
+        This tests the required milestone, not an unrelated metadata mismatch.
+
+        ### M2 — publish without file sync
+
+        Base: `txn-absent.tex`.
+
+        Replace `FileSynced(id)` with true at:
+
+        1. `CloseStage`.
+        2. Final publication qualification.
+
+        Keep complete visible/intended equality and successful close. `BeginRevalidation` must not contain a hidden duplicate sync predicate; its closed-candidate prerequisite is preserved.
+
+        Required counterexample:
+
+        ```text
+        initialize
+        create candidate
+        write complete candidate
+        close without FileSyncStage
+        begin revalidation
+        revalidation success
+        CommitAbsent
+        ```
+
+        Expected violation:
+
+        ```text
+        badFilePublication=yes
+        ```
+
+        Additionally obtain a mutant crash trace in which the published final config survives with a permitted partial dirty image. This requires that `CrashPair` not filter out published-image mismatches by assuming the property under test.
+
+        ### M3 — conflicting commit before backup readiness
+
+        Base: `txn-conflict.tex`.
+
+        Replace the single named `BackupBarrier` predicate with true at both its uses:
+
+        1. `BeginRevalidation`.
+        2. `CommitExisting`.
+
+        Keep candidate qualification, successful revalidation, and existing-config comparison.
+
+        Required counterexample:
+
+        ```text
+        initialize conflicting existing config
+        create/write/sync/close candidate
+        BeginRevalidation
+        RevalidationSuccess
+        CommitExisting
+        ```
+
+        without backup publication/readiness.
+
+        Expected violation:
+
+        ```text
+        badBackupOrder=yes
+        ```
+
+        The ordinary commit effect remains unchanged. In particular, do not force a nonexistent backup into retained results merely to satisfy an assumed post-invariant.
+
+        ### M4 — unlink a replacement
+
+        Base: `txn-replacement.tex`.
+
+        Remove only the `UnlinkOwned` equality requiring:
+
+        ```text
+        visibleNS(p?)=file(cleanupWork(p?))
+        ```
+
+        Keep:
+
+        - Path in untried cleanup work.
+        - Path presently exists.
+        - Owned identity supplied from cleanup work.
+        - Path not retained.
+        - Normal removal delta/effects.
+
+        Required counterexample:
+
+        ```text
+        initialize
+        create candidate
+        cancel
+        begin cleanup
+        environment replaces candidate stage
+        UnlinkOwned
+        ```
+
+        Expected violation:
+
+        ```text
+        badReplacementUnlink=yes
+        ```
+
+        The trace must show `idReplacement`, not merely an absent path.
+
+        ### Mutant commands
+
+        For each mutant:
+
+        ```sh
+        "$PROB" "$OUT/$M.tex" \
+          -model_check -mc_mode breadth-first -nodead \
+          -p TIME_OUT 10000 -p MAX_OPERATIONS 100000 \
+          -global_time_out 180000 \
+          -save_trace "$OUT/$M.counterexample.trace" \
+          -strict \
+          >"$OUT/$M.counterexample.out" 2>&1
+        ```
+
+        The required invariant violation is the expected test outcome. A parser error, setup failure, disabled mutant, unrelated violation, or timeout does not kill the mutant.
+
+        For the additional M2 crash consequence, run reachability with invariant stopping disabled and the explicit goal:
+
+        ```text
+        badFinalImage=yes
+        ```
+
+        This supplementary run does not replace the primary invariant counterexample.
+
+        Acceptance requires four retained, replayable counterexample traces and corresponding unchanged-control negative results.
+
+        ## 13. Failure modes and acceptance boundaries
+
+        | Failure mode | Required response |
+        |---|---|
+        | Transaction fields remain operation-local | Reject load immediately; fix `Init`/state inclusion |
+        | `Invariant` count remains zero | Reject verification claim |
+        | Helpers promoted as operations | Correct wrapper/dependency extraction |
+        | Mutant becomes disabled | Find redundant guard/post-invariant; do not call it detected |
+        | Pending capacity blocks abort cleanup | Correct authoritative finite representation; no Scope pruning |
+        | Death/cancellation masks stuck controller | Require relative controller deadlock and progress checks |
+        | Report requires successful cleanup | Correct gate to require attempts and preserve residue |
+        | Metadata change still permits commit | Correct shared `SnapshotMatches` |
+        | Missing declaration appears conflicting | Correct indexed absence relation |
+        | Old registration disappears on same source | Correct `RouteEffect` union/intersection |
+        | Arbitrary insecure warning or backup path | Correct terminal-fact equations |
+        | Full model times out | Return measured expensive relation; do not extend timeout indefinitely |
+        | Four-identity claims backed only by smaller runs | Keep control unresolved |
+        | Parent witness/mutation matrix remains incomplete | Keep `points-yy5.1.4` open |
+
+        ## 14. Bounded implementation plan and acceptance criteria
+
+        The following is a handoff sequence, not a second task tracker.
+
+        ### Increment 1 — persistent absent-file spine
+
+        **Paths**
+
+        - `docs/spec/points.target.spec.tex`
+        - `docs/TESTPLAN.md`
+
+        Implement the type/invariant split, complete initializer, forward single-candidate path, mandatory completion controller, and Scenario A extraction.
+
+        **Acceptance**
+
+        - Fuzz passes.
+        - Scenario A has persistent transaction variables and nonzero checked invariants.
+        - A real initialize→hard-link commit→cleanup→report→finish trace exists.
+        - Exhaustive exploration completes.
+        - Relative deadlock and progress checks pass.
+        - M1 and M2 produce their intended counterexamples.
+
+        Do not accumulate the remaining scenario machinery before this running checker path works.
+
+        ### Increment 2 — backup, metadata, replacement, and crash decomposition
+
+        **Paths**
+
+        - `docs/spec/points.target.spec.tex`
+        - `docs/TESTPLAN.md`
+
+        Implement six-slot bounded replay, exact backup lifecycle, metadata revalidation, replacement environment/cleanup, scenarios B–D, and the four-identity control.
+
+        **Acceptance**
+
+        - All five projections exhaust.
+        - All eight three-delta choices have concrete traces.
+        - Backup-ready and unsynced-link aborts complete without artificial capacity deadlock.
+        - Link/access changes block commit with `wChanged`.
+        - Replacement survives and its anomaly persists after obligation discharge.
+        - M3 and M4 produce intended counterexamples.
+        - Normal/post-commit-failure completion and death remain distinct.
+
+        ### Increment 3 — authoritative F4–F6 closure and documentation reconciliation
+
+        **Paths**
+
+        - `docs/spec/points.target.spec.tex`
+        - `docs/TESTPLAN.md`
+        - `DESIGN.md`
+        - `docs/adr/0001-routing-not-model-setting.md`
+        - `docs/adr/0004-multi-source-per-harness-routing.md`
+
+        Implement declaration-indexed normalization, registration-preserving general route, and exact authorization/owned-backup public projection.
+
+        Update architecture prose and dated ADR clarifications without deleting historical decisions. Replace the three-slot universal claim with the bounded-capacity explanation and three-active-delta scenario.
+
+        **Acceptance**
+
+        - Focused F4–F6 positive and negative relation checks pass.
+        - Public projection is uniquely determined by terminal facts.
+        - Missing native declarations cannot manufacture conflicts.
+        - A→B preserves still-selectable certified registrations and all protected native declarations.
+        - No insecure warning without passed authorization/consent.
+        - No backup path without owned publication and unresolved presence.
+        - Overwrite warning payload equals the exact committed normalizer conflict set.
+        - All transaction evidence remains valid on the final source hash.
+
+        ### Final formal-artifact gates
+
+        The successor leader runs:
+
+        ```text
+        fuzz docs/spec/points.target.spec.tex
+        make spec
+        make check
+        git diff --check
+        git status --short
+        ```
+
+        Together with the separate ProB protocol above.
+
+        Acceptance of this child requires F1–F6 corrections, the five exhaustive scenario/control runs, applicable deadlock/progress results, concrete witnesses, negative results, and all four mutant counterexamples.
+
+        Acceptance of this child **does not automatically close `points-yy5.1.4`**. The remaining accepted normalizer/result/live-verification witnesses and broader mutation matrix must be completed through the demonstrated method. Product Go stays blocked until the parent’s full criteria are independently accepted.
+
+        ## 15. Leader handoff
+
+        This is an artifact-ready design, not an evaluator reflection or a verification pass.
+
+        The leader should validate the actual child session against this exact mission/round/author envelope, persist the complete result, and obtain the separate `gstack-reviewer` reflection. Persist that reflection before any terminal mission close.
+
+        No operator decision is outstanding. The next authorized work, after independent design acceptance, is bounded formal-artifact implementation and evidence production—not product implementation.
+    - mission: m-2026-10-18-026
+      round: 2
+      created_at: "2026-10-18T20:27:44Z"
+      author: gstack-architect
+      verdict: pass
+      confidence: 0.96
+      files_changed: []
+      evidence:
+        - name: Validated actual child session ses_eaf56083fffePy7xfjXdWdz1cD, mission 026, round 2, and architect envelope
+          status: pass
+        - name: F1-F5 executable design closure, literal operation/scenario inventories, deterministic generation, and exact monitor equations specified
+          status: pass
+        - name: F6 command protocol supplied but explicitly left for leader CLI validation
+          status: pass
+        - name: 'Leader validation found command corrections required: -c not -coverage, -l not -log, -his FILE -his_option trace_file not -save_trace'
+          status: fail
+        - name: Leader confirmed -noinv, -dot state_space FILE, temporal, goal, timeout, and strict options exist; history and dot output work
+          status: pass
+      open_questions:
+        - 'Revise witness/mutant command success semantics: goal_found is emitted as a counterexample/error and desired goal traces should not use -strict as an ordinary zero-exit gate.'
+      prose: |
+        --- ethos-result ---
+        mission: m-2026-10-18-026
+        round: 2
+        author: gstack-architect
+        --- end-ethos-result ---
+
+        # Recommended design
+
+        Retain the accepted architecture: declaration-only transaction state, independently checked safety predicates, six explicit pending-delta slots, a one-shot completion controller, generated scenario projections, and four barrier-specific mutants.
+
+        Use **scenario-only accepted-write initialization**, not a fabricated combined initialization. The complete target document remains a specification containing related machines and refinement relations; its existing raw-routing `Init` does not start a filesystem transaction. Each generated transaction machine has its own persistent `State` and accepted-write `Init`.
+
+        This result supersedes round 1. The definitions below close its six executable-design findings without reopening product scope.
+
+        ```yaml
+        ticket: points-yy5.1.4.1
+        parent: points-yy5.1.4
+        result_type: superseding_executable_design
+        files_changed: []
+        mutations: []
+        delegations: []
+        operator_choices: []
+        product_go_authorized: false
+        independent_evaluation: pending
+        cli_validation:
+          executed: false
+          reason: shell permission denied for both requested probcli invocations
+          implementation_gate: leader validates the explicitly identified CLI uncertainties
+        ```
+
+        ## Evidence and execution boundary
+
+        I read:
+
+        - `docs/spec/points.target.spec.tex`, including the complete transaction, crash, normalization, and result definitions.
+        - The persisted mission-026 round-1 result and reflection.
+        - The complete `.tmp/mission026-review-round1.md`.
+        - `DESIGN.md`, `docs/TESTPLAN.md`, and ADRs 0001 and 0004.
+        - The relevant accepted normalizer contract in `.tmp/mission023-design.md`.
+        - `internal/doc.go` and `cmd/points/main.go`.
+        - Installed ProB documentation:
+          - `/home/jfreeman/Applications/ProB/README`
+          - `tcl/proz_summary.txt`
+          - `tcl/prob_summary.txt`
+          - `tcl/ltl_summary.txt`
+          - `tcl/ctl_summary.txt`
+          - `tcl/mc_summary.txt`
+        - `.tmp/prob-round3-load.log`.
+
+        The existing Go entry point is still a scaffold; it supplies no alternative lifecycle implementation.
+
+        Both attempted commands were denied by shell policy:
+
+        ```text
+        probcli -version
+        probcli -help
+        ```
+
+        I did not retry through another executable, wrapper, interpreter, or permission workaround.
+
+        The existing load log identifies:
+
+        ```text
+        ProB 1.15.1-final
+        revision d86821c2f59eef7a899ee35d6e3d30bafa2fa347
+        ```
+
+        That is persisted evidence, **not a newly executed version check**. Installed text documentation establishes the ProZ state/operation discovery rules and the temporal/predicate grammar used below. It does not document every command-line option. Section 10 isolates the remaining CLI validation gate.
+
+        # 1. F1 — Initialization and machine boundaries
+
+        ## 1.1 Do not create `CombinedState`
+
+        Delete the round-1 proposal:
+
+        ```text
+        CombinedState ≙ [RawConfig; TxnVars]
+        Init ≙ [CombinedState' | RouteInit ∧ TxnInit]
+        ```
+
+        There is no such combined initialization or combined-machine verification claim in this design.
+
+        Keep the complete document’s existing raw-routing initializer, with one clarification:
+
+        ```text
+        Init ≙ [
+          RawConfig'
+        |
+          routeVia' = ∅
+          model' = ∅
+          hauth' = ∅
+          override' = ∅
+          aliases' = ∅
+          registered' = ∅
+          shown' = ∅
+        ]
+        ```
+
+        `configured'` remains the operator-supplied configured-source set. This is the **quiescent raw-routing machine**: it contains no active filesystem invocation.
+
+        The transaction library uses only `TxnVars`, never `RawConfig`. Consequently, its schemas do not declare all eight raw-state components and cannot be promoted by ProZ as operations of that raw machine. `TxnStep` also references every transaction operation, preventing accidental independent promotion where applicable.
+
+        Do not add `Ξ RawConfig` to transaction helpers to satisfy a parser. That would recreate the unwanted interleaving.
+
+        ## 1.2 Accepted-write initialization belongs only to transaction projections
+
+        Each generated transaction document has:
+
+        ```text
+        State ≙ [TxnVars; CheckMonitor]
+
+        Init ≙ [
+          State'
+        |
+          TxnInit
+          ScenarioInitialValues
+          MonitorInit
+        ]
+
+        Invariant ≙ [
+          State
+        |
+          TxnSafety
+          MonitorSafety
+        ]
+        ```
+
+        The declaration part of `Init` includes exactly one schema, as installed `proz_summary.txt:69–84` requires.
+
+        `TxnInit` begins **after** input authorization, safe observation, successful normalization, candidate construction, and the decision that the write is not a no-op. It does not represent early refusal, no-op, or acquisition of those facts.
+
+        Its assumptions must be named `AcceptedWriteFacts`, not silently inferred:
+
+        ```text
+        input accepted;
+        safe locked snapshot obtained;
+        normalizer accepted;
+        candidate differs from original;
+        candidate is the serialization of the normalized document;
+        conflicts equal that normalizer's conflictPaths;
+        authorization facts equal this invocation's accepted transport gate;
+        path and identity roles satisfy the initializer below.
+        ```
+
+        The authoritative refinement obligation is:
+
+        ```text
+        AcceptedWriteFacts ∧ InitFromAcceptedWrite
+            ⇒ TxnInit
+        ```
+
+        `InitFromAcceptedWrite` binds:
+
+        - `conflicts` to the normalizer’s exact `conflictPaths`;
+        - candidate intended bytes to the accepted serialization;
+        - original and backup snapshot images to the exact accepted original image;
+        - path roles to the explicit config path and its prescribed sibling names;
+        - authorization fields to the input gate;
+        - `expectedConfig` to the accepted existence/identity observation.
+
+        The five transaction scenarios supply finite witnesses of these accepted-write facts. Their manifests identify the corresponding normalizer/authorization witness. They do **not** claim that an arbitrary transaction can start from an unrelated raw-routing state.
+
+        Early refusals, no-op, and observation-to-normalization admission remain separately checked relations in the parent matrix.
+
+        ## 1.3 Complete transaction variable inventory
+
+        `TxnVars` contains declarations only. The following is the exact inventory; every scenario persists all of it.
+
+        | Group | Fields and types |
+        |---|---|
+        | Namespace | `visibleNS, durableNS : Namespace`; `pendingCount : PendingCount`; `pendingDeltaOne, pendingDeltaTwo, pendingDeltaThree, pendingDeltaFour, pendingDeltaFive, pendingDeltaSix : Delta` |
+        | Images | `visibleImages, syncedImages, intendedImages, snapshotImages : Identity ⇸ FileImage`; `dirtyChoices : Identity ⇸ ℙ FileImage` |
+        | Stage/publication evidence | `stageIDs, sealedIDs, closeOK : ℙ Identity`; `published : ℙ(Path × Identity)`; `publicationImages : Identity ⇸ FileImage` |
+        | Ownership | `owned, cleanupDue, cleanupPending, retainedResults : Path ⇸ Identity`; `cleanupNotes : Path ⇸ CleanupObservation` |
+        | Roles | `configPath, backupPath, configStage, backupStage : Path`; `candidateID : Identity`; `backupIDs, expectedConfig : ℙ Identity`; `conflicts : ℙ JSONPointer` |
+        | Controller | `phase : TransactionPhase`; `committed, configSyncAck, cancelled, lockHeld : Bool`; `backupProgress : BackupProgress`; `life : Life`; `reportState : ReportState` |
+        | Attempts | `revalidationPassed, confirmationAttempted : Bool`; `cleanupWork : Path ⇸ Identity`; `cleanupTried : ℙ Path`; `cleanupSyncAttempted, releaseAttempted : Bool` |
+        | Invocation facts | `events : ℙ RouteEvent`; `inputAccepted, writeStarted, noOp, namespaceMutated : Bool` |
+        | Metadata | `snapshotLinks, currentLinks : Identity ⇸ LinkCount`; `snapshotAccess, currentAccess : Identity ⇸ AccessTag` |
+        | Backup history | `ownedBackupPublication : Path ⇸ Identity`; `backupAbsenceConfirmed : Bool` |
+        | Authorization | `authorizationPassed : Bool`; `authorizedTransport : ℙ Transport`; `insecureConsent : Bool` |
+
+        Enumerations:
+
+        ```text
+        PendingCount ::= pendingZero | pendingOne | pendingTwo | pendingThree |
+                         pendingFour | pendingFive | pendingSix
+
+        TransactionPhase ::= validating | staging | publishingBackup |
+                             revalidating | publishingConfig | confirming |
+                             cleaning | aborting | sweeping | cleanupSync |
+                             releasing | reporting | finished
+
+        LinkCount ::= oneLink | multipleLinks
+
+        AccessTag ::= supportedAccessA | supportedAccessB | unsupportedAccess
+        ```
+
+        Retain the existing other enumeration spellings.
+
+        No operation includes `TxnSafety'`, `Transaction'`, `RouteTerminal`, or a public-result constructor as a postcondition.
+
+        ## 1.4 Exact `TxnInit`
+
+        For every scenario:
+
+        ```text
+        phase' = staging
+        life' = running
+        reportState' = reportPending
+        lockHeld' = yes
+        inputAccepted' = yes
+        writeStarted' = yes
+        noOp' = no
+
+        committed' = no
+        configSyncAck' = no
+        cancelled' = no
+        revalidationPassed' = no
+        confirmationAttempted' = no
+        cleanupSyncAttempted' = no
+        releaseAttempted' = no
+        namespaceMutated' = no
+        backupAbsenceConfirmed' = no
+        backupProgress' = backupNone
+
+        events' = ∅
+        stageIDs' = sealedIDs' = closeOK' = ∅
+        owned' = cleanupDue' = cleanupPending' = retainedResults' = ∅
+        cleanupNotes' = cleanupWork' = ∅
+        cleanupTried' = ∅
+        published' = publicationImages' = ownedBackupPublication' = ∅
+
+        pendingCount' = pendingZero
+        pendingDeltaOne' = pendingDeltaTwo' = pendingDeltaThree' = dIdle
+        pendingDeltaFour' = pendingDeltaFive' = pendingDeltaSix' = dIdle
+        ```
+
+        Scenario tables in section 7 assign every remaining field. There are no unconstrained initialization fields.
+
+        # 2. F2 — Literal transition relation and exact frame convention
+
+        ## 2.1 Normative assignment/frame notation
+
+        The tables below use this exact mechanical convention:
+
+        > An operation declares `Δ TxnVars`, its listed input parameters, its listed guard, and its listed assignments. For **every field in section 1.3 not assigned by that operation or its included effect**, add `field' = field`.
+
+        This is a finite expansion rule, not permission to omit frames. The implementation must materialize the resulting equalities in authoritative schemas, either individually or through exact frame schemas. Extraction does not invent those equalities.
+
+        All listed assignments are simultaneous and use pre-state values unless explicitly written with primes.
+
+        Useful total predicates:
+
+        ```text
+        Live ≙ life=running ∧ reportState=reportPending
+
+        RunningLocked ≙ Live ∧ lockHeld=yes
+
+        Forward ≙ RunningLocked ∧ cancelled=no
+
+        At(n,p,id) ≙ {p↦file(id)} ⊆ n
+        ```
+
+        `At` uses relation inclusion and never applies a partial namespace function.
+
+        ```text
+        WrittenComplete(id) ≙
+          id∈dom visibleImages ∩ dom intendedImages
+          ∧ visibleImages(id)=intendedImages(id)
+          ∧ imageState(intendedImages(id))=complete
+
+        FileSynced(id) ≙
+          id∈sealedIDs ∩ dom syncedImages ∩ dom intendedImages
+          ∧ syncedImages(id)=intendedImages(id)
+
+        Closed(id) ≙ id∈closeOK
+        ```
+
+        Publication qualification is exactly:
+
+        ```text
+        PublicationQualified(id) ≙
+          WrittenComplete(id) ∧ FileSynced(id) ∧ Closed(id)
+        ```
+
+        The monitor does not call this mutable guard; it evaluates its own immutable evidence equation.
+
+        ## 2.2 Fixed-slot namespace effects
+
+        `Append(d)` has seven input/output count cases, of which six append:
+
+        - At count zero through five, place `d` in the next slot.
+        - Preserve preceding and following slots.
+        - Increment count by one.
+        - At `pendingSix`, no append successor exists.
+
+        It changes no namespace by itself.
+
+        `NamespaceChange(d)` means:
+
+        ```text
+        Append(d)
+        visibleNS' = applyDelta(visibleNS,d)
+        durableNS' = durableNS
+        namespaceMutated' = yes
+        ```
+
+        Only points operations set `namespaceMutated=yes`. Environmental replacement uses the same append and visible-namespace equation but frames `namespaceMutated`.
+
+        `DirectoryCheckpoint` means:
+
+        ```text
+        visibleNS' = visibleNS
+        durableNS' = visibleNS
+        pendingCount' = pendingZero
+        all six delta slots' = their pre-state values
+
+        AbsentOwned =
+          {p∈dom cleanupDue | ¬At(visibleNS,p,cleanupDue(p))}
+
+        cleanupDue' = AbsentOwned ⩤ cleanupDue
+        cleanupPending' = AbsentOwned ⩤ cleanupPending
+
+        configSyncAck' =
+          yes, if committed=yes ∧ At(visibleNS,configPath,candidateID);
+          configSyncAck, otherwise.
+        ```
+
+        Here and below `S ⩤ f` means domain anti-restriction.
+
+        The backup-absence equation is part of every successful directory checkpoint:
+
+        ```text
+        backupAbsenceConfirmed' = yes
+          ⇔ backupAbsenceConfirmed=yes
+             ∨ (ownedBackupPublication≠∅
+                ∧ ∀ p↦id∈ownedBackupPublication • ¬At(visibleNS,p,id))
+        ```
+
+        Because `Bool` has exactly two values, this biconditional assigns the field completely. It does not refer to another cleanup path.
+
+        Every failed directory sync instead has:
+
+        ```text
+        backupAbsenceConfirmed' = backupAbsenceConfirmed
+        ```
+
+        `DirectoryCheckpoint` preserves cleanup notes and historical ownership.
+
+        ## 2.3 Image construction
+
+        For an intended stage identity `id` and reached visible image `v`, define:
+
+        ```text
+        ReachedChoices(id,v) =
+          {i:FileImage |
+             imageBytes(i) ↦ imageBytes(v) ∈ bytePrefix
+             ∧ imageMode(i)=imageMode(intendedImages(id))
+             ∧ imageOwner(i)=imageOwner(intendedImages(id))
+             ∧
+               (imageState(i)=complete
+                ⇔ imageBytes(i)=imageBytes(intendedImages(id)))}
+        ```
+
+        Its use requires `id∈dom intendedImages`. Mode and owner are already required equal to the intended image; no partial application is unguarded.
+
+        For a stage image, complete means the entire intended byte sequence has been reached. Dirty alternatives never include future bytes.
+
+        ## 2.4 Literal `TxnStep`
+
+        The authoritative relation is exactly:
+
+        ```text
+        TxnStep ≙
+          CandidateFailure
+          ∨ CreateStage ∨ CreateStageFailure
+          ∨ WriteStage ∨ WriteStageFailure
+          ∨ FileSyncStage ∨ FileSyncStageFailure
+          ∨ CloseStage ∨ CloseStageFailure
+          ∨ PublishBackupOwnership ∨ BackupCollisionFailure ∨ BackupPublishFailure
+          ∨ SyncBackupLink ∨ SyncBackupLinkFailure
+          ∨ RemoveBackupStage ∨ RemoveBackupStageFailure
+          ∨ BackupStageInspectionFailure ∨ BackupStageReplacementFailure
+          ∨ SyncBackupRemoval ∨ SyncBackupRemovalFailure
+          ∨ BeginRevalidation
+          ∨ RevalidationSuccess ∨ RevalidationFailure ∨ RevalidationIOFailure
+          ∨ CommitExisting ∨ CommitExistingFailure
+          ∨ CommitAbsent ∨ CommitAbsentFailure ∨ AbsentDestinationOccupied
+          ∨ ConfirmConfigSuccess ∨ ConfirmConfigFailure
+          ∨ BeginCleanup
+          ∨ UnlinkOwned ∨ CleanupAlreadyAbsent ∨ CleanupUnlinkFailed
+          ∨ CleanupReplacementFound ∨ CleanupInspectionFailed
+          ∨ EndCleanupSweep
+          ∨ CleanupSyncSuccess ∨ CleanupSyncFailure
+          ∨ ReleaseSuccess ∨ ReleaseFailure
+          ∨ ReportDelivered ∨ ReportFailed
+          ∨ FinishTransaction
+          ∨ ObserveCancellation
+          ∨ EnvironmentChangeLinks ∨ EnvironmentChangeAccess
+          ∨ EnvironmentReplaceCleanup
+          ∨ ProcessDeath ∨ PowerLoss
+        ```
+
+        There is no exported generic `AbortTransaction`, `DirectorySyncSuccess`, or `DirectorySyncFailure`. Abort and checkpoint effects are helpers used by the named transitions.
+
+        ## 2.5 Stage guards and transitions
+
+        Let `StageRole(p,id)` be:
+
+        ```text
+        (p=configStage ∧ id=candidateID)
+        ∨
+        (p=backupStage ∧ id∈backupIDs ∧ conflicts≠∅ ∧ Closed(candidateID))
+        ```
+
+        `CreateReady(p,id)` is:
+
+        ```text
+        Forward ∧ phase=staging
+        ∧ StageRole(p,id)
+        ∧ p∉dom visibleNS ∪ dom owned
+        ∧ id∈dom intendedImages
+        ∧ id∉refs(visibleNS) ∪ refs(durableNS) ∪ ran owned
+               ∪ dom visibleImages ∪ dom syncedImages ∪ dom dirtyChoices
+               ∪ stageIDs ∪ dom publicationImages
+        ∧ (id∈backupIDs ⇒
+             id∈dom snapshotImages ∧ intendedImages(id)=snapshotImages(id))
+        ```
+
+        `OpenStage(id)` is:
+
+        ```text
+        Forward ∧ phase=staging
+        ∧ id∈stageIDs ∩ dom visibleImages ∩ dom intendedImages
+        ∧ id∉sealedIDs ∪ closeOK
+        ```
+
+        | Operation | Guard | Exact non-frame effects |
+        |---|---|---|
+        | `CandidateFailure` | `Forward ∧ phase=staging ∧ stageIDs=∅ ∧ owned=∅` | `events'=events∪{wCandidate}`; `phase'=aborting` |
+        | `CreateStage(p?,id?,initialImage?,delta?)` | `CreateReady(p?,id?)`; initial bytes empty; initial mode/owner intended; initial completeness follows the equality rule; delta is exactly creation of `p?↦file(id?)` | `NamespaceChange(delta?)`; add visible initial image; `dirtyChoices'=dirtyChoices⊕{id?↦ReachedChoices(id?,initialImage?)}`; add `id?` to `stageIDs`; add `p?↦id?` to `owned` and `cleanupDue` |
+        | `CreateStageFailure(p?,id?)` | `CreateReady(p?,id?)` | stage-error event below; `phase'=aborting`; no filesystem/ownership mutation |
+        | `WriteStage(id?,image?)` | `OpenStage(id?)`; old bytes are a **strict** prefix of new bytes; new bytes prefix intended bytes; mode/owner intended; completeness equality | replace visible image and its exact `ReachedChoices`; no namespace change |
+        | `WriteStageFailure(id?)` | `OpenStage(id?)` | stage-error event; `phase'=aborting`; frame images. This includes zero-progress write and mode/access-establishment/verification failure at the abstract stage boundary |
+        | `FileSyncStage(id?)` | `OpenStage(id?) ∧ WrittenComplete(id?)` | `syncedImages'=syncedImages⊕{id?↦intendedImages(id?)}`; remove `id?` from dirty choices; add `id?` to sealed IDs |
+        | `FileSyncStageFailure(id?)` | same guard as successful sync | stage-error event; `phase'=aborting`; preserve dirty/synced evidence |
+        | `CloseStage(id?)` | `Forward ∧ phase=staging ∧ id?∈stageIDs ∧ id?∉closeOK ∧ WrittenComplete(id?) ∧ FileSynced(id?)` | add to `closeOK`; if backup identity, set `backupProgress'=backupStaged`; otherwise preserve progress |
+        | `CloseStageFailure(id?)` | same guard as successful close | stage-error event; `phase'=aborting`; do not add close evidence |
+
+        The stage-error event is a total role-indexed function:
+
+        ```text
+        id=candidateID ⇒ event=wConfigStage
+        id∈backupIDs  ⇒ event=wBackupStage
+        ```
+
+        The guards make these cases disjoint and exhaustive. Existing event mappings give write phase and operational class.
+
+        Successful stage operations add no events.
+
+        ## 2.6 Backup transitions
+
+        `BackupPublishReady(id)` is:
+
+        ```text
+        Forward ∧ phase=staging ∧ backupProgress=backupStaged
+        ∧ conflicts≠∅
+        ∧ id∈backupIDs
+        ∧ backupStage∈dom cleanupDue
+        ∧ cleanupDue(backupStage)=id
+        ∧ At(visibleNS,backupStage,id)
+        ∧ PublicationQualified(id)
+        ∧ id∈dom snapshotImages
+        ∧ intendedImages(id)=snapshotImages(id)
+        ```
+
+        `BackupRemovalBoundary` is:
+
+        ```text
+        Forward ∧ phase=publishingBackup ∧ backupProgress=linkSynced
+        ∧ backupStage∈dom cleanupDue
+        ∧ backupStage∉dom retainedResults
+        ```
+
+        | Operation | Guard | Exact non-frame effects |
+        |---|---|---|
+        | `PublishBackupOwnership(id?,delta?)` | `BackupPublishReady(id?) ∧ backupPath∉dom visibleNS`; delta puts exact final backup, removes nothing | `NamespaceChange`; add final backup ownership and cleanup obligation; add publication pair/image; `ownedBackupPublication'={backupPath↦id?}`; `backupAbsenceConfirmed'=no`; `phase'=publishingBackup`; `backupProgress'=backupLinked` |
+        | `BackupCollisionFailure(id?)` | `BackupPublishReady(id?) ∧ backupPath∈dom visibleNS` | add `wBackupCollision`; enter abort; acquire no ownership |
+        | `BackupPublishFailure(id?)` | `BackupPublishReady(id?) ∧ backupPath∉dom visibleNS` | add `wBackupPublish`; enter abort; no successful link effect |
+        | `SyncBackupLink` | `Forward ∧ phase=publishingBackup ∧ backupProgress=backupLinked` | `DirectoryCheckpoint`; `backupProgress'=linkSynced`; phase unchanged |
+        | `SyncBackupLinkFailure` | same guard | add `wBackupPublish`; `phase'=aborting`; checkpoint fields and backup-absence evidence unchanged |
+        | `RemoveBackupStage(delta?)` | `BackupRemovalBoundary ∧ At(visibleNS,backupStage,cleanupDue(backupStage))`; exact removal delta | `NamespaceChange`; add stage tombstone to `cleanupPending`; `backupProgress'=stageRemoved` |
+        | `RemoveBackupStageFailure` | same boundary and matching-identity condition | add `{wBackupCleanup,cUnlink}`; note `backupStage↦unlinkFailed`; enter abort; no unlink |
+        | `BackupStageInspectionFailure` | `BackupRemovalBoundary` | add `{wBackupCleanup,cInspect}`; note `inspectFailed`; enter abort |
+        | `BackupStageReplacementFailure` | boundary; stage exists and does not equal its cleanup identity | add `{wBackupCleanup,cReplacement}`; note `identityChanged`; enter abort; preserve replacement |
+        | `SyncBackupRemoval` | `Forward ∧ phase=publishingBackup ∧ backupProgress=stageRemoved ∧ backupStage∉dom visibleNS` | `DirectoryCheckpoint`; `backupProgress'=backupReady`; `phase'=staging` |
+        | `SyncBackupRemovalFailure` | same guard | add `wBackupCleanup`; enter abort; frame checkpoint and absence evidence |
+
+        A preparatory backup-stage cleanup failure and the later final cleanup sweep are different attempts. The final sweep is still one-shot per path. Historical notes and events are never erased by a later successful attempt.
+
+        ## 2.7 Revalidation and config publication
+
+        The exact domain-safe snapshot predicate is:
+
+        ```text
+        SnapshotMatches ≙
+          (expectedConfig=∅ ∧ configPath∉dom visibleNS)
+          ∨
+          (∃ o∈expectedConfig •
+             At(visibleNS,configPath,o)
+             ∧ o∈dom visibleImages ∩ dom snapshotImages
+             ∧ visibleImages(o)=snapshotImages(o)
+             ∧ o∈dom currentLinks ∩ dom snapshotLinks
+             ∧ currentLinks(o)=snapshotLinks(o)
+             ∧ o∈dom currentAccess ∩ dom snapshotAccess
+             ∧ currentAccess(o)=snapshotAccess(o))
+        ```
+
+        The backup barrier is:
+
+        ```text
+        BackupBarrier ≙
+          (conflicts=∅ ∧ backupProgress=backupNone
+           ∧ backupPath∉dom owned)
+          ∨
+          (conflicts≠∅ ∧ backupProgress=backupReady
+           ∧ ∃ id∈backupIDs •
+               {backupPath↦id}⊆ownedBackupPublication
+               ∧ {backupPath↦id}⊆cleanupDue
+               ∧ At(visibleNS,backupPath,id)
+               ∧ At(durableNS,backupPath,id)
+               ∧ backupStage∉dom visibleNS
+               ∧ backupStage∉dom durableNS)
+        ```
+
+        The revalidation barrier is:
+
+        ```text
+        RevalidationBarrier ≙
+          phase=publishingConfig ∧ revalidationPassed=yes
+        ```
+
+        `CandidateAtStage` is:
+
+        ```text
+        configStage∈dom cleanupDue
+        ∧ cleanupDue(configStage)=candidateID
+        ∧ At(visibleNS,configStage,candidateID)
+        ```
+
+        | Operation | Guard | Exact non-frame effects |
+        |---|---|---|
+        | `BeginRevalidation` | `Forward ∧ phase=staging ∧ WrittenComplete(candidateID) ∧ Closed(candidateID) ∧ BackupBarrier` | `phase'=revalidating` |
+        | `RevalidationSuccess` | `Forward ∧ phase=revalidating ∧ SnapshotMatches` | `revalidationPassed'=yes`; `phase'=publishingConfig` |
+        | `RevalidationFailure` | `Forward ∧ phase=revalidating ∧ ¬SnapshotMatches` | add `wChanged`; enter abort |
+        | `RevalidationIOFailure` | `Forward ∧ phase=revalidating` | add `wChanged`; enter abort; no successful comparison milestone |
+
+        Both commit guards include:
+
+        ```text
+        Forward
+        ∧ RevalidationBarrier
+        ∧ SnapshotMatches
+        ∧ BackupBarrier
+        ∧ CandidateAtStage
+        ∧ PublicationQualified(candidateID)
+        ```
+
+        There must be no duplicate hidden phase or sync barrier outside the named call sites used by the mutants.
+
+        Additional guards and effects:
+
+        | Operation | Additional guard | Exact non-frame effects |
+        |---|---|---|
+        | `CommitExisting(delta?)` | `expectedConfig≠∅`; delta removes config stage and puts candidate at config | `NamespaceChange`; commit-common effects below; add config-stage tombstone |
+        | `CommitExistingFailure` | same guard excluding the delta parameter | add `wConfigPublish`; enter abort; no publication |
+        | `CommitAbsent(delta?)` | `expectedConfig=∅ ∧ configPath∉dom visibleNS`; delta puts config, removes nothing | `NamespaceChange`; commit-common effects; preserve existing cleanup tombstones |
+        | `CommitAbsentFailure` | same guard excluding delta | add `wConfigPublish`; enter abort; no publication |
+        | `AbsentDestinationOccupied` | `Forward ∧ RevalidationBarrier ∧ expectedConfig=∅ ∧ configPath∈dom visibleNS ∧ CandidateAtStage ∧ PublicationQualified(candidateID) ∧ BackupBarrier` | add `wAbsentOccupied`; enter abort; preserve external entry |
+
+        `AbsentDestinationOccupied` is a named syscall-boundary failure partition. The five scenarios exclude final-window environmental occupation; this operation is consequently excluded from those projections, not silently considered covered.
+
+        Commit-common effects:
+
+        ```text
+        published' = published ∪ {configPath↦candidateID}
+        publicationImages' =
+          publicationImages ⊕ {candidateID↦intendedImages(candidateID)}
+
+        owned' = owned ⊕ {configPath↦candidateID}
+        cleanupDue' = {backupPath} ⩤ cleanupDue
+
+        retainedResults' =
+          retainedResults
+          ⊕ {configPath↦candidateID}
+          ⊕ ({backupPath} ◁ owned)
+
+        committed' = yes
+        configSyncAck' = no
+        phase' = confirming
+        ```
+
+        The domain restriction in the retained-result effect is defined even when no backup exists. This is essential for M3: the mutant must reach the unsafe successor instead of becoming undefined.
+
+        ## 2.8 Confirmation, cleanup, release, report, finish
+
+        | Operation | Guard | Exact non-frame effects |
+        |---|---|---|
+        | `ConfirmConfigSuccess` | `RunningLocked ∧ phase=confirming ∧ committed=yes ∧ confirmationAttempted=no` | `DirectoryCheckpoint`; `confirmationAttempted'=yes`; `phase'=cleaning` |
+        | `ConfirmConfigFailure` | same guard | add `dConfigSync`; `confirmationAttempted'=yes`; `phase'=cleaning`; preserve checkpoint and acknowledgement |
+        | `BeginCleanup` | `RunningLocked ∧ phase∈{aborting,cleaning}` | `cleanupWork'=cleanupDue`; `cleanupTried'=∅`; `phase'=sweeping` |
+
+        For the five per-path cleanup operations, the common guard is:
+
+        ```text
+        RunningLocked ∧ phase=sweeping
+        ∧ p?∈dom cleanupWork \ cleanupTried
+        ∧ p?∉dom retainedResults
+        ```
+
+        All five set `cleanupTried'=cleanupTried∪{p?}`.
+
+        | Operation | Additional guard | Additional effects |
+        |---|---|---|
+        | `UnlinkOwned(p?,delta?)` | path exists; `At(visibleNS,p?,cleanupWork(p?))`; exact path-removal delta | `NamespaceChange`; add `p?↦cleanupWork(p?)` tombstone; preserve obligation and notes |
+        | `CleanupAlreadyAbsent(p?)` | `p?∉dom visibleNS` | add the same tombstone; no namespace change |
+        | `CleanupUnlinkFailed(p?)` | `At(visibleNS,p?,cleanupWork(p?))` | add `cUnlink`; note `unlinkFailed`; no namespace change |
+        | `CleanupReplacementFound(p?)` | path exists; `¬At(visibleNS,p?,cleanupWork(p?))` | add `cReplacement`; note `identityChanged`; no namespace change |
+        | `CleanupInspectionFailed(p?)` | no further guard | add `cInspect`; note `inspectFailed`; no namespace change |
+
+        Replacement includes nonregular entries. It is not restricted to another regular identity.
+
+        | Operation | Guard | Exact non-frame effects |
+        |---|---|---|
+        | `EndCleanupSweep` | `RunningLocked ∧ phase=sweeping ∧ cleanupTried=dom cleanupWork` | `phase'=cleanupSync` |
+        | `CleanupSyncSuccess` | `RunningLocked ∧ phase=cleanupSync ∧ cleanupSyncAttempted=no` | `DirectoryCheckpoint`; `cleanupSyncAttempted'=yes`; `phase'=releasing` |
+        | `CleanupSyncFailure` | same guard | add `cDeleteSync`; `cleanupSyncAttempted'=yes`; `phase'=releasing`; frame checkpoint, acknowledgement, obligations, and backup-absence evidence |
+        | `ReleaseSuccess` | `Live ∧ phase=releasing ∧ releaseAttempted=no` | `releaseAttempted'=yes`; `lockHeld'=no`; `phase'=reporting` |
+        | `ReleaseFailure` | same guard | same effects plus `cRelease` |
+        | `ReportDelivered` | `Live ∧ phase=reporting ∧ releaseAttempted=yes ∧ lockHeld=no` | `reportState'=reportDelivered` |
+        | `ReportFailed` | same guard | `reportState'=reportFailed`; add `oReportAfter` if committed, otherwise `oReportBefore` |
+        | `FinishTransaction` | `life=running ∧ phase=reporting ∧ reportState∈{reportDelivered,reportFailed} ∧ releaseAttempted=yes ∧ cleanupSyncAttempted=yes ∧ cleanupTried=dom cleanupWork ∧ (committed=yes⇒confirmationAttempted=yes)` | `phase'=finished`; `life'=ended` |
+
+        `ReleaseFailure` means the resource-release attempt failed but this invocation is leaving the lock-holding abstraction. It is not a claim that an unsuccessful individual OS call succeeded.
+
+        Report operations frame all namespace, image, metadata, ownership, publication, and authorization facts. Finish requires attempts, not successful cleanup or empty residue.
+
+        ## 2.9 Cancellation, environment, and death
+
+        ### Cancellation
+
+        `ObserveCancellation` guard:
+
+        ```text
+        Live ∧ cancelled=no ∧ phase≠finished
+        ```
+
+        Effects:
+
+        ```text
+        cancelled'=yes
+
+        committed=yes:
+          events'=events∪{xAfterCommit}
+          phase'=phase
+
+        committed=no:
+          events'=events∪{xDuringWrite}
+          phase'=aborting
+            if phase∈{staging,publishingBackup,revalidating,publishingConfig};
+          phase'=phase
+            otherwise.
+        ```
+
+        Thus cancellation during a sweep, cleanup sync, release, or report preparation does not restart cleanup.
+
+        `xBeforeInput` and `xBeforeWrite` belong to the early/no-write terminal relations, not accepted-write `TxnStep`.
+
+        ### Environment
+
+        `EnvironmentChangeLinks(o?)`:
+
+        ```text
+        guard:
+          RunningLocked ∧ revalidationPassed=no
+          ∧ phase∈{staging,publishingBackup,revalidating}
+          ∧ o?∈expectedConfig ∩ dom currentLinks
+          ∧ currentLinks(o?)=oneLink
+
+        effect:
+          currentLinks'=currentLinks⊕{o?↦multipleLinks}
+        ```
+
+        `EnvironmentChangeAccess(o?,a?)`:
+
+        ```text
+        guard:
+          RunningLocked ∧ revalidationPassed=no
+          ∧ phase∈{staging,publishingBackup,revalidating}
+          ∧ o?∈expectedConfig ∩ dom currentAccess
+          ∧ currentAccess(o?)=supportedAccessA
+          ∧ a?∈{supportedAccessB,unsupportedAccess}
+
+        effect:
+          currentAccess'=currentAccess⊕{o?↦a?}
+        ```
+
+        `EnvironmentReplaceCleanup(p?,r?,image?,delta?)`:
+
+        ```text
+        guard:
+          RunningLocked ∧ phase=sweeping
+          ∧ p?∈dom cleanupWork\cleanupTried
+          ∧ At(visibleNS,p?,cleanupWork(p?))
+          ∧ r?≠cleanupWork(p?)
+          ∧ r?∉dom visibleImages ∪ dom syncedImages ∪ dom dirtyChoices
+                 ∪ dom intendedImages ∪ dom snapshotImages
+                 ∪ stageIDs ∪ ran owned
+          ∧ imageState(image?)=complete
+          ∧ deltaRemove(delta?)=∅
+          ∧ deltaPut(delta?)={p?↦file(r?)}
+
+        effect:
+          Append(delta?)
+          visibleNS'=applyDelta(visibleNS,delta?)
+          visibleImages'=visibleImages⊕{r?↦image?}
+          syncedImages'=syncedImages⊕{r?↦image?}
+        ```
+
+        It acquires no points ownership and frames `namespaceMutated`.
+
+        The scenario monitor permits each environmental injection at most once. The authoritative link/access transitions are already one-shot by their old-value guards; the monitor makes the scenario restriction explicit.
+
+        ### Death
+
+        Both death guards are:
+
+        ```text
+        life=running ∧ phase≠finished
+        ```
+
+        They do not require `reportPending`; death between report completion and final process termination remains distinguishable.
+
+        Both set:
+
+        ```text
+        phase'=finished
+        life'=ended
+        reportState'=processDead
+        lockHeld'=no
+
+        owned'=cleanupDue'=cleanupPending'=retainedResults'=∅
+        cleanupNotes'=cleanupWork'=∅
+        cleanupTried'=∅
+        stageIDs'=sealedIDs'=closeOK'=∅
+        ```
+
+        `ProcessDeath` frames all namespaces and image maps, pending deltas, and historical publication facts.
+
+        `PowerLoss` additionally applies `CrashPair`:
+
+        ```text
+        visibleNS'=durableNS'=crashNS
+        visibleImages'=syncedImages'=crashImages
+        dirtyChoices'=∅
+        pendingCount'=pendingZero
+
+        published' =
+          {p↦id∈published | At(crashNS,p,id)}
+        ```
+
+        The six delta slots are framed. Historical candidate/snapshot/publication images, backup publication, events, commitment, and authorization are framed.
+
+        `CrashPair` uses six ordered take/skip choices. Inactive slots are forced skipped. It assigns one image per referenced identity:
+
+        ```text
+        dom crashImages = refs(crashNS)
+
+        for each referenced id:
+          if id∈dom syncedImages, choose exactly syncedImages(id);
+          otherwise choose one member of dirtyChoices(id).
+        ```
+
+        The domains are disjoint under safety. **Do not constrain restored published images to equal publication images inside `CrashPair`.** That is a checked consequence and M2’s crash target.
+
+        # 3. F3 — Total declaration-indexed normalization
+
+        ## 3.1 Native domains and values
+
+        Use total maps on finite bounded domains. Never use a partial injection for a pointer that is applied unconditionally.
+
+        ```text
+        RegistrationLeaf ::= modelIDLeaf | disabledLeaf | toolsLeaf
+
+        RootDefault ::= rootMissing | rootForeign |
+                        rootManaged⟨ModelId⟩
+
+        BaseValue ::= baseMissing | baseForeign |
+                      baseManaged⟨DeploymentRoot⟩
+
+        Presence ::= absentValue | presentValue
+        ```
+
+        `DeploymentRoot`, `VariantKey`, and `HeaderKey` are finite checker carriers. In implementation, a variant key identifies its actual declared object key or array index; pointer encoding preserves that distinction.
+
+        Persistent native fields:
+
+        ```text
+        rootDefault : RootDefault
+        baseValue : BaseValue
+
+        providerRequired :
+          {packageLeaf,envLeaf,apiKeyLeaf} → LeafState
+
+        nativeRegistrations : ℙ ModelId
+        registrationLeafState : ModelId × RegistrationLeaf → LeafState
+
+        declaredVariants : ℙ(ModelId × VariantKey)
+
+        providerOverlayState : ProviderOverlayLeaf → Presence
+        modelOverlayState : ModelId × ModelOverlayLeaf → Presence
+        variantOverlayState : ModelId × VariantKey × ModelOverlayLeaf → Presence
+
+        protected : ProtectedSentinel → ByteString
+        ```
+
+        The structural admissibility predicates are:
+
+        ```text
+        m∉nativeRegistrations
+          ⇒ ∀ l:RegistrationLeaf • registrationLeafState(m,l)=leafMissing
+
+        m∉nativeRegistrations
+          ⇒ ∀ l:ModelOverlayLeaf • modelOverlayState(m,l)=absentValue
+
+        (m,v)∉declaredVariants
+          ⇒ ∀ l:ModelOverlayLeaf • variantOverlayState(m,v,l)=absentValue
+
+        declaredVariants ⊆ nativeRegistrations × VariantKey
+        ```
+
+        There is deliberately no converse requiring a present declaration to have any required leaf.
+
+        ## 3.2 Exact overlay vocabulary and pointer grammar
+
+        Use the accepted owned paths, not one aggregate “model overlay” bit.
+
+        Provider removal leaves are:
+
+        ```text
+        canonical
+        settings.provider
+        body.model
+        settings.body.model
+        settings.extraBody.model
+        headers.<controlled-header>
+        settings.headers.<controlled-header>
+        ```
+
+        Model/variant removal leaves are:
+
+        ```text
+        package
+        baseURL
+        apiKey
+        provider
+        settings.baseURL
+        settings.apiKey
+        settings.provider
+        body.model
+        settings.body.model
+        settings.extraBody.model
+        headers.<controlled-header>
+        settings.headers.<controlled-header>
+        ```
+
+        These implement the target’s package, endpoint, credential, provider, controlled-header, and body-model overlay categories. No unrelated `options`, legacy provider migration, agent field, cost, limit, capability, or variant declaration is invented or deleted.
+
+        For headers, define a total `lowerHeader : HeaderKey → HeaderKey` and a fixed `controlledHeaders` subset corresponding exactly to:
+
+        ```text
+        authorization
+        proxy-authorization
+        host
+        api-key
+        x-api-key
+        openai-organization
+        openai-project
+        x-provider-api-keys
+        prefix x-bf-
+        prefix x-bifrost-
+        ```
+
+        Finite valuations include actual distinct spellings, including case variants. Only keys whose normalized spelling meets that predicate are removal leaves. Uncontrolled header values are protected state.
+
+        The finite checker need not model arbitrary strings, but its valuation manifest must state the exact string represented by each header atom. Case-distinct actual keys have distinct pointers.
+
+        All pointer functions are **total injections**:
+
+        ```text
+        registrationPointer :
+          ModelId × RegistrationLeaf ↣total JSONPointer
+
+        modelOverlayPointer :
+          ModelId × ModelOverlayLeaf ↣total JSONPointer
+
+        variantOverlayPointer :
+          ModelId × VariantKey × ModelOverlayLeaf ↣total JSONPointer
+
+        providerRequiredPointer :
+          {packageLeaf,envLeaf,apiKeyLeaf} ↣total JSONPointer
+
+        providerOverlayPointer :
+          ProviderOverlayLeaf ↣total JSONPointer
+        ```
+
+        In fuzz notation use `\inj`, not `\pinj`.
+
+        Their ranges, the root pointer, and the base-URL pointer are pairwise disjoint. This is checked for each finite normalizer valuation.
+
+        RFC 6901 pointer construction is fixed:
+
+        ```text
+        escape(s) = replace "~" with "~0", then "/" with "~1"
+
+        rootPointer = "/model"
+        basePointer = "/providers/bifrost/settings/baseURL"
+
+        registrationPointer(m,modelIDLeaf)
+          = "/providers/bifrost/models/" + escape(token(m)) + "/modelID"
+
+        registrationPointer(m,disabledLeaf)
+          = same prefix + "/disabled"
+
+        registrationPointer(m,toolsLeaf)
+          = same prefix + "/capabilities/tools"
+
+        modelOverlayPointer(m,l)
+          = "/providers/bifrost/models/" + escape(token(m)) + suffix(l)
+
+        variantOverlayPointer(m,v,l)
+          = "/providers/bifrost/models/" + escape(token(m))
+            + "/variants/" + escape(variant-location(v)) + suffix(l)
+        ```
+
+        Provider pointers use `/providers/bifrost` plus their exact suffixes. A header suffix uses the **original actual key spelling**, escaped, not its lowercase classification.
+
+        A bounded pointer carrier must have enough distinct atoms for these complete domains. The transaction-only singleton pointer carrier does not import these definitions.
+
+        ## 3.3 Complete accepted normalization effect
+
+        Input:
+
+        ```text
+        requested ∈ {sol,astra}
+        requestedRoot : DeploymentRoot
+        ```
+
+        Define the always-defined previous certified set:
+
+        ```text
+        oldCertified =
+          ⋃{rs:ℙ ModelId | opencode↦rs ∈ registered}
+        ```
+
+        The native effect is:
+
+        ```text
+        rootDefault' = rootManaged(requested)
+        baseValue' = baseManaged(requestedRoot)
+
+        providerRequired' =
+          {l:{packageLeaf,envLeaf,apiKeyLeaf} • l↦leafCanonical}
+
+        nativeRegistrations' = nativeRegistrations ∪ {requested}
+
+        registrationLeafState' =
+          registrationLeafState
+          ⊕ {l:RegistrationLeaf • (requested,l)↦leafCanonical}
+
+        declaredVariants' = declaredVariants
+
+        providerOverlayState' =
+          {l:ProviderOverlayLeaf • l↦absentValue}
+
+        modelOverlayState' =
+          modelOverlayState
+          ⊕ {m∈nativeRegistrations; l:ModelOverlayLeaf •
+               (m,l)↦absentValue}
+
+        variantOverlayState' =
+          variantOverlayState
+          ⊕ {(m,v)∈declaredVariants; l:ModelOverlayLeaf •
+               (m,v,l)↦absentValue}
+
+        protected' = protected
+        ```
+
+        Absent selected declarations already have absent overlay values by structural admissibility. Adding the declaration does not invent a variant.
+
+        The raw effect is:
+
+        ```text
+        configured' = configured
+        routeVia' = routeVia⊕{opencode↦bifrostFixture}
+        model' = model⊕{opencode↦requested}
+        hauth' = hauth⊕{opencode↦vkauth}
+        override' = override
+        aliases' = aliases
+
+        registered' =
+          registered⊕{
+            opencode↦
+              ((oldCertified ∩ {sol,astra}) ∪ {requested})
+          }
+
+        shown' = shown⊕{opencode↦∅}
+        ```
+
+        The certified-input admissibility relation requires:
+
+        ```text
+        RawConfig∈Config
+        bifrostFixture∈configured
+        oldCertified⊆nativeRegistrations
+        ```
+
+        These are certified-state assumptions, not a requirement that an externally observed native document already be coherent. The native document may contain conflicting or missing owned leaves.
+
+        ## 3.4 Exact changed and conflict sets
+
+        Define:
+
+        ```text
+        RootChanged =
+          {rootPointer | rootDefault≠rootManaged(requested)}
+
+        BaseChanged =
+          {basePointer | baseValue≠baseManaged(requestedRoot)}
+
+        BaseConflict =
+          {basePointer |
+             baseValue≠baseMissing
+             ∧ baseValue≠baseManaged(requestedRoot)}
+
+        ProviderChanged =
+          {providerRequiredPointer(l) |
+             providerRequired(l)≠leafCanonical}
+
+        ProviderConflict =
+          {providerRequiredPointer(l) |
+             providerRequired(l)=leafConflict}
+
+        RegistrationChanged =
+          {registrationPointer(requested,l) |
+             registrationLeafState(requested,l)≠leafCanonical}
+
+        RegistrationConflict =
+          {registrationPointer(requested,l) |
+             registrationLeafState(requested,l)=leafConflict}
+
+        ProviderRemoved =
+          {providerOverlayPointer(l) |
+             providerOverlayState(l)=presentValue}
+
+        ModelRemoved =
+          {modelOverlayPointer(m,l) |
+             m∈nativeRegistrations
+             ∧ modelOverlayState(m,l)=presentValue}
+
+        VariantRemoved =
+          {variantOverlayPointer(m,v,l) |
+             (m,v)∈declaredVariants
+             ∧ variantOverlayState(m,v,l)=presentValue}
+        ```
+
+        All applications are total.
+
+        ```text
+        changedPaths =
+          RootChanged ∪ BaseChanged ∪ ProviderChanged ∪ RegistrationChanged
+          ∪ ProviderRemoved ∪ ModelRemoved ∪ VariantRemoved
+
+        conflictPaths =
+          BaseConflict ∪ ProviderConflict ∪ RegistrationConflict
+          ∪ ProviderRemoved ∪ ModelRemoved ∪ VariantRemoved
+
+        backupRequired=yes ⇔ conflictPaths≠∅
+        ```
+
+        Root-default replacement never contributes a conflict.
+
+        ### Totality boundary
+
+        `OpenCodeNormalization` is a total, unique function relation on the admissible typed domain above. Wrong-shape decoded JSON is handled by the total admission relation:
+
+        ```text
+        NormalizeDocument =
+          NormalizeAccepted ∨ NormalizeShapeRefused
+        ```
+
+        `NormalizeShapeRefused` has the exact complementary shape guard, frames all native/raw fields, and returns empty changed/conflict sets, `backupRequired=no`, and `eConfigShape`. It does not discard a wrong-type container.
+
+        Invalid requested models or roots are input-gate refusals before this relation. Do not claim totality over unvalidated request values while omitting their refusal branch.
+
+        Required obligations:
+
+        ```text
+        ∀ admissible input • ∃! normalized output • OpenCodeNormalization
+        ∀ accepted normalization • RawConfig'∈Config
+        ∀ accepted normalization • protected'=protected
+        ∀ accepted normalization • nativeRegistrations⊆nativeRegistrations'
+        ∀ accepted normalization • declaredVariants'=declaredVariants
+        ```
+
+        Also check A→B→B, endpoint R1→R2, missing selected leaves individually and together, unsupported retained declarations, every model/variant removal scope, and exact pointer sets.
+
+        ## 3.5 Retained general-route correction
+
+        Keep the accepted round-1 general `RouteEffect` correction:
+
+        ```text
+        oldRegistered(h) =
+          ⋃{rs:ℙ ModelId | h↦rs∈registered}
+
+        registered' =
+          registered ⊕
+          {h∈needsRegistration∩hs? •
+            h↦((oldRegistered(h)∩selectableModels(s?))∪{m?})}
+        ```
+
+        No partial application occurs when a harness was previously unregistered.
+
+        # 4. F4 — Exact residual, backup, and completed-result projection
+
+        ## 4.1 Anomalies and residual paths
+
+        Define exactly:
+
+        ```text
+        anomalyPaths =
+          {p∈dom cleanupNotes |
+             cleanupNotes(p)∈{unlinkFailed,identityChanged,inspectFailed}}
+
+        residualPaths =
+          (dom cleanupDue ∪ anomalyPaths) \ dom retainedResults
+        ```
+
+        `noCleanupNote` does not create a residual.
+
+        Historical `owned` remains available through normal completion, including after an obligation is discharged. Thus every residual path has its historical owned identity even when the current entry is a replacement.
+
+        The exact residual-state choice is:
+
+        ```text
+        identityChanged note  → replacedResidual
+        inspectFailed note    → uninspectedResidual
+        unlinkFailed note     → retainedResidual
+        no such note          → deletionUnconfirmed
+        ```
+
+        These cases are exclusive because `cleanupNotes` is a function. A historical note takes precedence over the current presence of an obligation.
+
+        For each residual path `p`, use the historical `owned(p)` and all `CrashPair` alternatives of the completed state:
+
+        ```text
+        PresentPairs(p) =
+          {cp:CrashPair | At(cp.crashNS,p,owned(p))}
+
+        AllPairs = {cp:CrashPair}
+        ```
+
+        Then:
+
+        ```text
+        crashPresence(p)=ownedPresent
+          ⇔ PresentPairs(p)=AllPairs
+
+        crashPresence(p)=ownedAbsent
+          ⇔ PresentPairs(p)=∅
+
+        crashPresence(p)=presenceUncertain
+          ⇔ PresentPairs(p)≠∅ ∧ PresentPairs(p)≠AllPairs
+        ```
+
+        First prove `AllPairs≠∅`; do not let an empty crash relation make both universal claims true.
+
+        The existing `deletionUnconfirmed ⇒ presenceUncertain` restriction is a reachable-state obligation of this bounded lifecycle, not a filter added to the bridge. If a broader parent scenario admits deletion-unconfirmed bookkeeping while all crash alternatives prove absence, that is a formal inconsistency to resolve there—not permission for the result projection to disappear.
+
+        ## 4.2 Backup absence assignments
+
+        `ownedBackupPublication` is:
+
+        - Empty initially.
+        - Set exactly once by successful `PublishBackupOwnership`.
+        - Never acquired by collision.
+        - Framed by ordinary cleanup and reporting.
+        - Historical even after normal cleanup.
+
+        `backupAbsenceConfirmed` is:
+
+        - `no` initially and at owned publication.
+        - Updated by **every successful directory checkpoint** using the exact section-2.2 equation.
+        - Framed by every failed sync and every non-checkpoint operation.
+
+        Therefore:
+
+        - Sync after config-stage deletion alone cannot assert backup absence.
+        - Sync with the owned final backup still present cannot assert absence.
+        - Sync with that backup absent or replaced can assert owned-identity absence.
+        - Failed sync cannot assert it.
+        - A retained committed backup cannot be deleted by points cleanup.
+
+        ## 4.3 Named bridge
+
+        Introduce `TxnCompleted`:
+
+        ```text
+        life=ended
+        ∧ phase=finished
+        ∧ reportState∈{reportDelivered,reportFailed}
+        ∧ releaseAttempted=yes
+        ∧ cleanupSyncAttempted=yes
+        ∧ cleanupTried=dom cleanupWork
+        ∧ lockHeld=no
+        ∧ (committed=yes⇒confirmationAttempted=yes)
+        ```
+
+        Introduce a record-valued or equivalently renamed-schema bridge:
+
+        ```text
+        CompletedTxnToRouteResult
+        ```
+
+        Its input is one `TxnVars` binding satisfying `TxnCompleted`. Its output contains **every** field of `RouteTerminal`, `CompletedRoute`, and the closed public projection.
+
+        It binds terminal facts directly:
+
+        ```text
+        terminal.events = events
+        terminal.inputAccepted = inputAccepted
+        terminal.committed = committed
+        terminal.noOp = noOp
+        terminal.configSyncAck = configSyncAck
+        terminal.namespaceMutated = namespaceMutated
+        ```
+
+        The independent terminal extension binds:
+
+        ```text
+        terminal.conflicts = conflicts
+        terminal.authorizationPassed = authorizationPassed
+        terminal.authorizedTransport = authorizedTransport
+        terminal.insecureConsent = insecureConsent
+        terminal.configPath = configPath
+        terminal.backupPath = backupPath
+        terminal.ownedBackupPublication = ownedBackupPublication
+        terminal.backupAbsenceConfirmed = backupAbsenceConfirmed
+        terminal.owned = owned
+        terminal.cleanupDue = cleanupDue
+        terminal.cleanupNotes = cleanupNotes
+        terminal.retainedResults = retainedResults
+        ```
+
+        The public equations are exactly:
+
+        ```text
+        selectionPresent=yes ⇔ inputAccepted=yes
+        conflictsPresent=yes ⇔ conflicts≠∅
+
+        findingCodes = eventCode⦇events⦈
+
+        warningCodes =
+          {wRouteOverwrite | committed=yes ∧ conflicts≠∅}
+          ∪
+          {wInsecureHTTP |
+            authorizationPassed=yes
+            ∧ authorizedTransport={insecureHTTP}
+            ∧ insecureConsent=yes}
+
+        backupPaths =
+          {p∈dom ownedBackupPublication | backupAbsenceConfirmed=no}
+
+        overwriteConflictPaths =
+          conflicts, if committed=yes ∧ conflicts≠∅;
+          ∅, otherwise.
+
+        overwriteBackupPaths =
+          {backupPath}, if committed=yes ∧ conflicts≠∅;
+          ∅, otherwise.
+
+        residualPaths =
+          (dom cleanupDue ∪ anomalyPaths) \ dom retainedResults
+        ```
+
+        `residuals` is the set of exact `(path,residualState,crashPresence)` tuples from section 4.1, one tuple per residual path.
+
+        The variant is the existing five-way producer partition:
+
+        ```text
+        committed=yes, events=∅                    → routeCommitted
+        committed=yes, events≠∅                    → routeFailedAfter
+        committed=no, events=∅, noOp=yes            → routeUnchanged
+        committed=no, events≠∅,
+          events∩operationalEvents=∅               → routeRefused
+        committed=no, events∩operationalEvents≠∅    → routeFailedBefore
+        ```
+
+        Durability:
+
+        ```text
+        committed=no                              → notApplicable
+        committed=yes ∧ configSyncAck=yes          → confirmed
+        committed=yes ∧ configSyncAck=no           → uncertain
+        ```
+
+        No result field is an independent nondeterministic choice.
+
+        Required checks:
+
+        ```text
+        ∀ t:TxnVars |
+          ReachableCompleted(t)
+        @
+          t∈TxnCompleted
+          ∧ ProjectedTerminalFacts(t)∈RouteTerminal
+        ```
+
+        and:
+
+        ```text
+        ∀ t:TxnVars |
+          ReachableCompleted(t)
+        @
+          ∃! r:ClosedRoutePublicResult • CompletedTxnToRouteResult(t,r)
+        ```
+
+        Check existence separately from uniqueness. “At most one result” is insufficient.
+
+        The running state does not contain `RouteTerminal`: immediately after commit, confirmation has not yet established its completed-result constraints.
+
+        # 5. Invariants and rejected alternatives
+
+        `TxnSafety` contains the existing ownership, image, prefix, and publication properties, with six-slot coverage and the new attempt/history properties. Specifically:
+
+        - Distinct role paths and appropriate distinct identities.
+        - `cleanupDue⊆owned`, `cleanupPending⊆cleanupDue`, retained results owned and disjoint from cleanup.
+        - Every visible/durable/active-delta referenced identity has synced or nonempty dirty image evidence.
+        - Synced and dirty domains are disjoint.
+        - Intended images are complete.
+        - Stage dirty alternatives are exactly reached prefixes.
+        - Every published surviving live identity has its complete exact synced image.
+        - Published backups equal their accepted snapshot images.
+        - Commitment, events, acknowledgement, and historical publication are monotonic.
+        - Cleanup discharge is justified by a successful checkpoint proving owned-identity absence.
+        - Retained config/backup names are never cleanup-authorized.
+        - Report and finish follow required attempts.
+        - Ended invocations have no active lock or cleanup authority.
+        - Reachable completed invocations admit the exact bridge.
+        - Backup-absence acknowledgement is justified by its designated owned publication, not some unrelated deletion.
+
+        Some history properties are checked through monitor latches rather than falsely represented as state-only facts.
+
+        Reject:
+
+        - Conjoining unrelated accepted transactions with raw initialization.
+        - Post-state safety predicates inside operations.
+        - Scope filters that remove bad successors.
+        - A successful-write self-loop.
+        - A generic abort that emits no typed event.
+        - Reporting enabled merely because cleanup is possible.
+        - Successful cleanup required before reporting.
+        - Death treated as a delivered result.
+        - A mutant stopped by an earlier unrelated invariant and counted as detected.
+        - Independently rewritten scenario operations.
+        - Numeric graph counts invented before execution.
+
+        # 6. F5 — Deterministic extraction, monitors, and replacement gates
+
+        ## 6.1 Source-block grammar
+
+        Add authoritative markers only in `docs/spec/points.target.spec.tex`:
+
+        ```text
+        % POINTS-CHECK BEGIN <id> <kind>
+        ...exact LaTeX bytes...
+        % POINTS-CHECK END <id>
+        ```
+
+        Grammar:
+
+        ```text
+        id   = [a-z][a-z0-9.-]*
+        kind = type | definition | state | predicate | init | operation | monitor
+        ```
+
+        Rules:
+
+        1. Markers occupy entire lines.
+        2. Blocks cannot nest.
+        3. IDs are globally unique.
+        4. End ID must equal begin ID.
+        5. Block contents include their original line endings.
+        6. No content transformation is allowed for ordinary blocks.
+        7. Source blocks must be complete LaTeX paragraphs.
+        8. A projection’s ordered block list is explicit in `docs/TESTPLAN.md`.
+        9. `TxnStep`, the raw-machine `Init`, normalizer pointer axioms, and theorem environments are not copied into transaction projections.
+        10. No `Scope` or `\prozignore` is introduced.
+
+        Use stable IDs:
+
+        ```text
+        types.txn
+        definitions.filesystem
+        definitions.events
+        state.txnvars
+        predicate.txnsafety
+        predicate.snapshot
+        predicate.publication
+        predicate.backup
+        effect.append
+        effect.checkpoint
+        effect.frames
+        init.txn
+        operation.<exact-lowercase-operation-name>
+        monitor.types
+        monitor.vars
+        monitor.init
+        monitor.update
+        monitor.safety
+        ```
+
+        Where a block contains multiple subordinate helpers, their exact names are included in the block manifest.
+
+        ## 6.2 Allowed generated suffix
+
+        Only the following may be appended:
+
+        1. Finite carrier valuation axioms.
+        2. Scenario initialization equalities.
+        3. `State`, `Init`, and `Invariant` schemas.
+        4. Operation wrappers.
+        5. A generated comment containing the source and block hashes.
+
+        Given-set declarations remain copied. Finite valuations equate each carrier to its explicitly named distinct atoms. No search is left to default deferred-set sizes.
+
+        No operation body, helper predicate, or invariant is synthesized from prose by the extractor.
+
+        The wrapper for operation `O` is:
+
+        ```text
+        CheckO ≙ [
+          Δ State;
+          parameters of O;
+          local monitor operation tag
+        |
+          O
+          ScenarioRestrictionO
+          MonitorUpdateO
+        ]
+        ```
+
+        In actual Z, include `O` in the declaration/predicate structure appropriate to its schema signature; do not redeclare conflicting input names. The wrapper’s operation tag is a fixed constant, not an input exposed to ProB.
+
+        Every underlying operation lacks monitor fields and is referenced by its wrapper. Only `CheckO` names may appear in the loaded operation inventory.
+
+        ## 6.3 Executable extraction recipe
+
+        The canonical executable Python fence belongs in `docs/TESTPLAN.md`; the leader may materialize it under `.tmp/mission026/` when implementation is authorized.
+
+        The extraction algorithm is fixed:
+
+        ```python
+        from pathlib import Path
+        import hashlib
+        import json
+        import re
+
+        BEGIN = re.compile(
+            rb"^% POINTS-CHECK BEGIN ([a-z][a-z0-9.-]*) "
+            rb"(type|definition|state|predicate|init|operation|monitor)\r?\n$"
+        )
+        END = re.compile(rb"^% POINTS-CHECK END ([a-z][a-z0-9.-]*)\r?\n$")
+
+        def sha(data):
+            return hashlib.sha256(data).hexdigest()
+
+        def blocks(data):
+            result = {}
+            active = None
+            body = []
+            for line in data.splitlines(keepends=True):
+                begin = BEGIN.fullmatch(line)
+                end = END.fullmatch(line)
+                if begin:
+                    assert active is None, "nested block"
+                    ident = begin.group(1).decode("ascii")
+                    assert ident not in result, "duplicate block"
+                    active = (ident, begin.group(2).decode("ascii"))
+                    body = []
+                elif end:
+                    assert active is not None, "unmatched end"
+                    assert end.group(1).decode("ascii") == active[0]
+                    result[active[0]] = (active[1], b"".join(body))
+                    active = None
+                elif active is not None:
+                    body.append(line)
+            assert active is None, "unterminated block"
+            return result
+
+        def generate(source, expected_source_sha, manifest, suffix):
+            raw = Path(source).read_bytes()
+            assert sha(raw) == expected_source_sha, "unapproved source revision"
+            found = blocks(raw)
+            ids = manifest["blocks"]
+            assert len(ids) == len(set(ids))
+            payload = []
+            for ident in ids:
+                kind, body = found[ident]
+                assert sha(body) == manifest["block_sha256"][ident]
+                payload.append(body)
+            joined = b"".join(payload)
+            assert b"\\begin{schema}{Scope}" not in joined + suffix
+            assert b"\\prozignore" not in joined + suffix
+            return (
+                b"\\documentclass{article}\n\\usepackage{fuzz}\n"
+                b"\\begin{document}\n"
+                + joined + suffix + b"\n\\end{document}\n"
+            )
+        ```
+
+        The executable fence must also contain the exact scenario tables and suffix renderer described here. Its output is compared against regenerated bytes before every ProB run.
+
+        The leader freezes the source SHA and block-hash manifest after reviewing the formal implementation. A subsequent source change invalidates every projection and trace. Computing fresh hashes and silently accepting them is not a freshness gate.
+
+        ## 6.4 Complete `CheckMonitor`
+
+        ```text
+        SlotIndex == 1..6
+
+        DeathKind ::= noDeath | processDeathKind | powerLossKind
+
+        OperationTag ::=
+          one distinct tag opO for every operation O in literal TxnStep
+
+        CheckMonitor:
+          seen : ℙ OperationTag
+
+          linksInjected, accessInjected, replacementInjected : Bool
+          cancellationAfterCommit : Bool
+
+          deathKind : DeathKind
+          lastCrashMask : ℙ SlotIndex
+          preCrashActiveCount : PendingCount
+
+          publicationSeen : ℙ(Path × Identity)
+          publicationQualified : ℙ(Path × Identity)
+          configPublicationSeen : Bool
+          revalidatedAtConfigPublication : Bool
+          backupReadyAtConfigPublication : Bool
+
+          replacementPath : ℙ Path
+          replacementIdentity : ℙ Identity
+
+          badRevalidation : Bool
+          badFilePublication : Bool
+          badBackupOrder : Bool
+          badReplacementUnlink : Bool
+          badPrematureReport : Bool
+          badPostDeathStep : Bool
+          badImageCoverage : Bool
+          badFinalImage : Bool
+          badRetainedCleanup : Bool
+        ```
+
+        Initial values:
+
+        ```text
+        seen=∅
+        publicationSeen=publicationQualified=∅
+        replacementPath=replacementIdentity=∅
+        lastCrashMask=∅
+        preCrashActiveCount=pendingZero
+        deathKind=noDeath
+
+        all remaining Bool fields=no
+        ```
+
+        The exact monitor inventory is the list above. No per-scenario field is removed.
+
+        ## 6.5 Deterministic wrapper equations
+
+        For every wrapper `CheckO`:
+
+        ```text
+        seen' = seen ∪ {opO}
+        ```
+
+        Injection fields latch on their corresponding operation; otherwise they are framed.
+
+        ```text
+        cancellationAfterCommit'=yes
+          ⇔ cancellationAfterCommit=yes
+             ∨ (O=ObserveCancellation ∧ committed=yes)
+        ```
+
+        Death:
+
+        ```text
+        O=ProcessDeath:
+          deathKind'=processDeathKind
+
+        O=PowerLoss:
+          deathKind'=powerLossKind
+          preCrashActiveCount'=pendingCount
+          lastCrashMask'={i∈1..6 | take(i)=yes}
+
+        otherwise:
+          deathKind', preCrashActiveCount', lastCrashMask' framed
+        ```
+
+        Replacement:
+
+        ```text
+        O=EnvironmentReplaceCleanup:
+          replacementPath'={p?}
+          replacementIdentity'={r?}
+
+        otherwise:
+          both framed
+        ```
+
+        Define `NewPublication`:
+
+        ```text
+        O=PublishBackupOwnership → {backupPath↦id?}
+        O∈{CommitExisting,CommitAbsent} → {configPath↦candidateID}
+        otherwise → ∅
+        ```
+
+        Define immutable `QualifiedEvidence(id)` by the full pre-state equations:
+
+        ```text
+        id∈dom visibleImages ∩ dom intendedImages ∩ dom syncedImages
+        ∧ id∈sealedIDs ∩ closeOK
+        ∧ visibleImages(id)=intendedImages(id)
+        ∧ syncedImages(id)=intendedImages(id)
+        ∧ imageState(intendedImages(id))=complete
+        ```
+
+        Then:
+
+        ```text
+        publicationSeen' = publicationSeen ∪ NewPublication
+
+        publicationQualified' =
+          publicationQualified
+          ∪ {p↦id∈NewPublication | QualifiedEvidence(id)}
+        ```
+
+        At config publication:
+
+        ```text
+        configPublicationSeen'=yes
+        revalidatedAtConfigPublication'=yes
+          ⇔ revalidationPassed=yes ∧ phase=publishingConfig
+        backupReadyAtConfigPublication'=yes
+          ⇔ ImmutableBackupEvidence
+        ```
+
+        Otherwise these three fields are framed.
+
+        `ImmutableBackupEvidence` is the full section-2.7 backup-barrier equation, reproduced in the **monitor source block**, not a call to a guard altered by M3.
+
+        For each bad flag:
+
+        ```text
+        badX'=yes ⇔ badX=yes ∨ ViolationX
+        ```
+
+        The exact violation predicates are:
+
+        | Flag | `ViolationX` |
+        |---|---|
+        | `badRevalidation` | config publication and not `(revalidationPassed=yes ∧ phase=publishingConfig)` |
+        | `badFilePublication` | some pair in `NewPublication` lacks `QualifiedEvidence` |
+        | `badBackupOrder` | config publication, conflicts nonempty, and not `ImmutableBackupEvidence` |
+        | `badReplacementUnlink` | `O=UnlinkOwned`, path existed, and `¬At(visibleNS,p?,cleanupWork(p?))` |
+        | `badPrematureReport` | report operation and not `(releaseAttempted=yes ∧ cleanupSyncAttempted=yes ∧ cleanupTried=dom cleanupWork ∧ (committed=no ∨ confirmationAttempted=yes))` |
+        | `badPostDeathStep` | pre-state `life=ended` |
+        | `badImageCoverage` | `O=PowerLoss ∧ dom visibleImages'≠refs(visibleNS')` |
+        | `badFinalImage` | `O=PowerLoss` and some pre-state historical publication `p↦id∈publicationSeen` survives at `p` but `id∉dom visibleImages'`, or its image differs from pre-state `publicationImages(id)`, or is not complete |
+        | `badRetainedCleanup` | `dom retainedResults∩dom cleanupDue'≠∅`, or `O∈{UnlinkOwned,RemoveBackupStage}` removes a pre-state retained path |
+
+        The `badFinalImage` formula uses guarded existentials for each partial application. Publication-history safety separately establishes `id∈dom publicationImages`; the monitor itself must still use a guarded branch so the mutant cannot become undefined.
+
+        All unmentioned monitor fields are framed.
+
+        `MonitorSafety` requires every bad flag to equal `no`. That predicate appears only in `Invariant`, never in an operation wrapper.
+
+        ## 6.6 Scenario restrictions are explicit
+
+        Only these restrictions are permitted:
+
+        - Stage-role/identity parameters fixed to the scenario’s available atoms.
+        - Metadata injection parameters fixed to its original identity.
+        - At most one injection of each kind.
+        - Replacement path and identity fixed by the scenario.
+        - Scenario C exports only its creation/abort/cleanup subgraph.
+        - Scenario D exports only its successful preparation prefix and its boundary crash.
+
+        No wrapper restricts a bad flag, an invariant, a public-result constructor, or a successor image to its desired value.
+
+        # 7. Exact finite scenarios and inventories
+
+        ## 7.1 Common valuations
+
+        Every scenario:
+
+        ```text
+        Path={pConfig,pBackup,pConfigStage,pBackupStage}
+        Owner={ownerUser}
+        Mode={mode0600}
+        JSONPointer={ptrConflict}
+
+        configPath=pConfig
+        backupPath=pBackup
+        configStage=pConfigStage
+        backupStage=pBackupStage
+        candidateID=idCandidate
+
+        authorizationPassed=yes
+        authorizedTransport={httpsTransport}
+        insecureConsent=no
+        ```
+
+        All listed atoms within a carrier are distinct.
+
+        For each byte atom `b`, enumerate exactly two FileImage atoms:
+
+        ```text
+        imagePartial_b
+        imageComplete_b
+        ```
+
+        Assign all four selectors extensionally. Thus `#FileImage=2×#ByteString`, not a searched selector valuation.
+
+        Byte-prefix relation:
+
+        - Empty prefixes every byte atom.
+        - Every atom prefixes itself.
+        - `prefixBytes` prefixes `candidateBytes`.
+        - No other unequal pairs.
+
+        ## 7.2 Bounds and delta tables
+
+        | Scenario | Identity atoms | Byte atoms | Images | Delta atoms |
+        |---|---|---|---:|---:|
+        | A absent | candidate | empty, prefix, candidate | 6 | 4 |
+        | B conflict | original, candidate, backup | empty, prefix, candidate, snapshot | 8 | 8 |
+        | C replacement | candidate, replacement | empty, prefix, candidate, replacement | 8 | 4 |
+        | D three-delta | original, candidate, backup | empty, prefix, candidate, snapshot | 8 | 8 |
+        | E four-id | original, candidate, backup, replacement | empty, prefix, candidate, snapshot, replacement | 10 | 9 |
+
+        A:
+
+        ```text
+        dIdle     = (remove ∅, put ∅)
+        dCreateC  = (remove ∅, put {pConfigStage↦file(idCandidate)})
+        dLinkC    = (remove ∅, put {pConfig↦file(idCandidate)})
+        dDropC    = (remove {pConfigStage}, put ∅)
+        ```
+
+        B/D:
+
+        ```text
+        dIdle
+        dCreateC
+        dCreateB  = (remove ∅, put {pBackupStage↦file(idBackup)})
+        dLinkB    = (remove ∅, put {pBackup↦file(idBackup)})
+        dDropBS   = (remove {pBackupStage}, put ∅)
+        dRenameC  = (remove {pConfigStage}, put {pConfig↦file(idCandidate)})
+        dDropC
+        dDropB    = (remove {pBackup}, put ∅)
+        ```
+
+        C:
+
+        ```text
+        dIdle
+        dCreateC
+        dDropC
+        dReplaceC = (remove ∅, put {pConfigStage↦file(idReplacement)})
+        ```
+
+        E: B’s table plus:
+
+        ```text
+        dReplaceB = (remove ∅, put {pBackup↦file(idReplacement)})
+        ```
+
+        ## 7.3 Initial remaining fields
+
+        A/C:
+
+        ```text
+        visibleNS=durableNS=∅
+        visibleImages=syncedImages=dirtyChoices=∅
+        expectedConfig=backupIDs=∅
+        snapshotImages=∅
+        conflicts=∅
+        intendedImages={idCandidate↦imageComplete_candidateBytes}
+        snapshotLinks=currentLinks=∅
+        snapshotAccess=currentAccess=∅
+        ```
+
+        B/D/E:
+
+        ```text
+        visibleNS=durableNS={pConfig↦file(idOriginal)}
+        visibleImages=syncedImages={
+          idOriginal↦imageComplete_snapshotBytes
+        }
+        dirtyChoices=∅
+        expectedConfig={idOriginal}
+        backupIDs={idBackup}
+        conflicts={ptrConflict}
+
+        intendedImages={
+          idCandidate↦imageComplete_candidateBytes,
+          idBackup↦imageComplete_snapshotBytes
+        }
+
+        snapshotImages={
+          idOriginal↦imageComplete_snapshotBytes,
+          idBackup↦imageComplete_snapshotBytes
+        }
+
+        snapshotLinks=currentLinks={idOriginal↦oneLink}
+        snapshotAccess=currentAccess={idOriginal↦supportedAccessA}
+        ```
+
+        These use a settled original as a scenario restriction. The parent’s external-dirty-original partition remains open.
+
+        ## 7.4 Exact operation-set notation
+
+        The following named sets are **literal manifests**, not conceptual categories.
+
+        `K`:
+
+        ```text
+        CandidateFailure
+        CreateStage CreateStageFailure
+        WriteStage WriteStageFailure
+        FileSyncStage FileSyncStageFailure
+        CloseStage CloseStageFailure
+        BeginRevalidation RevalidationSuccess RevalidationIOFailure
+        ConfirmConfigSuccess ConfirmConfigFailure
+        BeginCleanup UnlinkOwned CleanupAlreadyAbsent CleanupUnlinkFailed
+        CleanupInspectionFailed EndCleanupSweep
+        CleanupSyncSuccess CleanupSyncFailure
+        ReleaseSuccess ReleaseFailure
+        ReportDelivered ReportFailed FinishTransaction
+        ObserveCancellation
+        ```
+
+        `B`:
+
+        ```text
+        PublishBackupOwnership BackupPublishFailure
+        SyncBackupLink SyncBackupLinkFailure
+        RemoveBackupStage RemoveBackupStageFailure BackupStageInspectionFailure
+        SyncBackupRemoval SyncBackupRemovalFailure
+        ```
+
+        `CLEAN`:
+
+        ```text
+        BeginCleanup UnlinkOwned CleanupUnlinkFailed CleanupReplacementFound
+        CleanupInspectionFailed EndCleanupSweep
+        CleanupSyncSuccess CleanupSyncFailure
+        ReleaseSuccess ReleaseFailure
+        ReportDelivered ReportFailed FinishTransaction
+        ObserveCancellation
+        ```
+
+        `DEATH`:
+
+        ```text
+        ProcessDeath PowerLoss
+        ```
+
+        `ENV`:
+
+        ```text
+        EnvironmentChangeLinks EnvironmentChangeAccess EnvironmentReplaceCleanup
+        ```
+
+        `U` is exactly the operation-name inventory in literal `TxnStep`.
+
+        Exported wrappers are the corresponding names prefixed with `Check`.
+
+        | Scenario | Exported authoritative names | Excluded names | Relative-controller names |
+        |---|---|---|---|
+        | A | `K ∪ {CommitAbsent,CommitAbsentFailure} ∪ DEATH` | exactly `U \ exported(A)` | exactly `K ∪ {CommitAbsent,CommitAbsentFailure}` |
+        | B | `K ∪ B ∪ {RevalidationFailure,CommitExisting,CommitExistingFailure,EnvironmentChangeLinks,EnvironmentChangeAccess} ∪ DEATH` | exactly `U \ exported(B)` | exported B minus `DEATH` and the two environment operations |
+        | C | `{CreateStage} ∪ CLEAN ∪ {EnvironmentReplaceCleanup} ∪ DEATH` | exactly `U \ exported(C)` | `{CreateStage} ∪ CLEAN` |
+        | D | `{CreateStage,WriteStage,FileSyncStage,CloseStage,PublishBackupOwnership,PowerLoss}` | exactly `U \ exported(D)` | same six operations, including its required crash endpoint |
+        | E | B’s exported set plus `{CleanupReplacementFound,EnvironmentReplaceCleanup}` | exactly `U \ exported(E)` | exported E minus `DEATH` and all three environment operations |
+
+        These set expressions are exact finite lists. The generator must expand them to arrays and write both the exported and complementary excluded arrays to the manifest; it may not infer exclusions from uncovered operations.
+
+        Important deliberate exclusions:
+
+        - `BackupCollisionFailure`, `BackupStageReplacementFailure`, and `AbsentDestinationOccupied` are excluded from all five scenarios.
+        - A excludes backup, metadata-change, and replacement operations.
+        - C excludes forward writes/sync/close/publication and `CleanupAlreadyAbsent`.
+        - D excludes failure/cancellation/report/normal-finish operations.
+        - E’s replacement is permitted only at `pBackup`, during abort cleanup, using `idReplacement`.
+        - C’s replacement is permitted only at `pConfigStage`, using `idReplacement`.
+
+        For D, `PowerLoss` is restricted to:
+
+        ```text
+        phase=publishingBackup
+        ∧ backupProgress=backupLinked
+        ∧ pendingCount=pendingThree
+        ```
+
+        The real prefix reaches that boundary; initialization never starts there.
+
+        Every exported operation must be reachable. An uncovered exported operation is a failed manifest/coverage gate, not retrospectively “excluded.”
+
+        ## 7.5 Required traces
+
+        A:
+
+        - Full absent-file hard-link commit, stage cleanup, report, finish.
+        - Shared candidate identity at config and stage before cleanup.
+        - Post-commit cancellation followed by required attempts.
+        - D1 followed by successful cleanup sync: confirmed durability with retained D1.
+        - Failed cleanup sync and deletion uncertainty.
+        - Empty, partial, and complete-unsynced stage crash alternatives.
+        - Delivered success, delivered operational failure, report failure, process death, power loss.
+
+        B:
+
+        - Complete exact backup sequence before rename.
+        - Abort after backup-ready.
+        - Abort immediately after unsynced backup link, including all cleanup removals.
+        - Separate link-count and both access-change witnesses preventing commit.
+        - Rename-source tombstone.
+        - Committed backup retention through subsequent failures/cancellation.
+        - Backup surviving crash without its stage.
+
+        C:
+
+        ```text
+        CreateStage
+        ObserveCancellation
+        BeginCleanup
+        EnvironmentReplaceCleanup
+        CleanupReplacementFound
+        EndCleanupSweep
+        CleanupSyncSuccess
+        ReleaseSuccess
+        ReportDelivered
+        FinishTransaction
+        ```
+
+        Also the failed-sync branch. Replacement remains; successful sync discharges only the old identity; anomaly remains.
+
+        D:
+
+        - The actual successful staging prefix through backup link.
+        - Eight crashes with masks:
+          `∅`, `{1}`, `{2}`, `{3}`, `{1,2}`, `{1,3}`, `{2,3}`, `{1,2,3}`.
+        - Slots four through six skipped.
+        - Exact namespace and image domain for every mask.
+
+        E:
+
+        - Full successful conflicting commit.
+        - Backup-ready abort, final-backup replacement, successful cleanup sync, normal failed completion.
+        - Corresponding failed-sync completion.
+        - Crash retaining the replacement with its own distinct image.
+
+        # 8. Mutation anchors and exact substitutions
+
+        Mutation markers are inside authoritative operation/helper blocks:
+
+        ```text
+        % POINTS-MUTATION BEGIN <anchor>
+        <exact guard line>
+        % POINTS-MUTATION END <anchor>
+        ```
+
+        They use the same nonnested, unique-ID parser discipline.
+
+        The old byte strings below include a final newline. The expected digest is **SHA-256 of that exact UTF-8 byte string**, computed by the generator from the independent literal in the TESTPLAN recipe. It is not computed from whatever source text happens to be present.
+
+        | Mutant | Base | Anchor | Exact old body | Exact replacement |
+        |---|---|---|---|---|
+        | M1 | A | `m1.commit-absent.revalidation` | `\tRevalidationBarrier \\\\\n` | `\tphase \in \{ staging, revalidating, publishingConfig \} \\\\\n` |
+        | M2 | A | `m2.close.file-sync` | `\tFileSynced \\\\\n` | `\ttrue \\\\\n` |
+        | M2 | A | `m2.publication.file-sync` | `\tFileSynced \\\\\n` | `\ttrue \\\\\n` |
+        | M3 | B | `m3.begin-revalidation.backup` | `\tBackupBarrier \\\\\n` | `\ttrue \\\\\n` |
+        | M3 | B | `m3.commit-existing.backup` | `\tBackupBarrier \\\\\n` | `\ttrue \\\\\n` |
+        | M4 | C | `m4.unlink.identity` | `\tAtVisibleCleanupIdentity \\\\\n` | `\ttrue \\\\\n` |
+
+        Here the escaped display is a Python string-literal specification: `\t` is one tab, `\\\\` represents the two LaTeX backslashes, and `\n` is one LF. The implementation must use those exact bytes for the marked call-site lines.
+
+        `FileSynced` is a parameterized schema predicate with the relevant `id?` binding. `AtVisibleCleanupIdentity` is the domain-safe equality predicate used only at the marked `UnlinkOwned` call site.
+
+        Replacement counts:
+
+        ```text
+        M1: 1 anchor replacement
+        M2: 2 anchor replacements
+        M3: 2 anchor replacements
+        M4: 1 anchor replacement
+        ```
+
+        No global search-and-replace is allowed. Before mutation:
+
+        1. Verify approved source hash.
+        2. Verify copied block hashes.
+        3. Verify each anchor occurs once.
+        4. Verify anchor-body hash against the independent expected literal.
+        5. Verify the mutant diff changes only its listed bodies.
+        6. Verify invariants and monitor blocks are byte-identical to the control.
+        7. Record mutant SHA and replacement counts.
+
+        Required intended goals:
+
+        ```text
+        M1: badRevalidation=yes
+        M2: badFilePublication=yes
+        M3: badBackupOrder=yes
+        M4: badReplacementUnlink=yes
+        ```
+
+        Additional M2 goal:
+
+        ```text
+        deathKind=powerLossKind ∧ badFinalImage=yes
+        ```
+
+        Expected prefixes:
+
+        - M1 commits after closed candidate but before successful revalidation.
+        - M2 closes and publishes complete visible bytes without file sync.
+        - M3 revalidates and commits a conflicting candidate without backup readiness.
+        - M4 unlinks the actual replacement identity after environmental replacement.
+
+        M2’s secondary run disables invariant stopping, not the monitor equations or safety definitions.
+
+        # 9. Exact state and load gates
+
+        For **every** scenario, the loaded state-variable set must equal:
+
+        ```text
+        all fields in TxnVars from section 1.3
+        union
+        all fields in CheckMonitor from section 6.4
+        ```
+
+        No raw-routing fields, normalizer state, theorem-local variables, operation parameters, or crash-local intermediates may appear as persistent variables.
+
+        For every scenario, the loaded operation set must equal:
+
+        ```text
+        {"Check" + O | O belongs to that scenario's exported set}
+        ```
+
+        The following are load failures:
+
+        - Only eight raw variables.
+        - Zero checked invariants.
+        - Helper operations such as `AppendPendingDelta`.
+        - An independently exported `TxnStep`.
+        - Missing wrapper operations.
+        - Extra unwrapped operations.
+        - Ignored predicates or unsupported constructs.
+        - Projection bytes differing from regeneration.
+        - Source or block hashes differing from the approved manifest.
+
+        `-cbc_assertions` reporting zero assertions is not evidence for theorem environments. The child uses exposed invariants, exhaustive temporal checks, and concrete witness/mutant traces.
+
+        # 10. F6 — ProB command protocol and exact residual uncertainty
+
+        ## 10.1 Leader preflight: required before implementation authorization
+
+        The leader must execute and retain:
+
+        ```sh
+        /home/jfreeman/Applications/ProB/probcli -version
+        /home/jfreeman/Applications/ProB/probcli -help
+        ```
+
+        Validate these option spellings against that installed help:
+
+        ```text
+        -model_check
+        -mc_mode breadth-first
+        -nodead
+        -noinv
+        -goal
+        -save_trace
+        -ltlformula
+        -ctlformula
+        -coverage
+        -log
+        -global_time_out
+        -strict
+        -dot state_space
+        ```
+
+        The exact unresolved items are:
+
+        1. Installed acceptance and semantics of `-noinv` for continuing beyond the first invariant violation.
+        2. Installed acceptance of `-save_trace` for goal traces and the resulting trace format.
+        3. Installed graph-export spelling `-dot state_space` and whether its output contains complete state valuations suitable for numeric terminal census.
+        4. Actual CLI acceptance of the listed temporal/model-check flags; their formula grammar is documented, but these invocations were not executable in this worker session.
+        5. Availability of any temporal backend required by the installed executable. The relative-safety formulas are documented as directly supported patterns.
+
+        Do not present these as validated by this round. The user explicitly allowed this residual execution gate; it is a leader validation task, not an operator design decision.
+
+        If graph export lacks full valuations, the leader must select the installed documented full-state export interface and record that exact command before implementation. Do not infer numeric terminal counts from four witness traces.
+
+        ## 10.2 Common options and expanded-command recording
+
+        The following is a complete runnable shell protocol after preflight. It has fixed file lists, predicates, and options; it contains no unspecified `$G`, `$NAME`, or operation-list placeholder.
+
+        Each invocation logs its fully expanded argument vector before execution:
+
+        ```sh
+        set -eu
+
+        run_prob() {
+          label=$1
+          shift
+          printf '%s\n' "$label"
+          printf '%q ' /home/jfreeman/Applications/ProB/probcli "$@"
+          printf '\n'
+          /home/jfreeman/Applications/ProB/probcli "$@"
+        }
+        ```
+
+        Persist this output alongside the model logs. The commands below write only authorized successor scratch artifacts, not during this read-only round.
+
+        ## 10.3 Exhaustion and terminal graph
+
+        ```sh
+        for stem in txn-absent txn-conflict txn-replacement txn-three-delta txn-four-id
+        do
+          fuzz ".tmp/mission026/$stem.tex"
+
+          run_prob "$stem.exhaustive" ".tmp/mission026/$stem.tex" \
+            -model_check -mc_mode breadth-first -nodead \
+            -p TIME_OUT 10000 \
+            -p MAX_INITIALISATIONS 100000 \
+            -p MAX_OPERATIONS 100000 \
+            -global_time_out 180000 \
+            -coverage -strict \
+            -log ".tmp/mission026/$stem.exhaustive.log" \
+            -dot state_space ".tmp/mission026/$stem.states.dot" \
+            >".tmp/mission026/$stem.exhaustive.out" 2>&1
+        done
+        ```
+
+        `-nodead` permits intentional terminal deadlocks. It is not the deadlock verdict.
+
+        Require all discovered reachable states processed, no ignored states, no enabling truncation, no timeout, no unknown constraint, and no invariant violation.
+
+        ## 10.4 Relative LTL controller lists
+
+        These commands deliberately omit death/environment escape operations except D’s required crash endpoint.
+
+        ### A
+
+        ```sh
+        run_prob absent.relative .tmp/mission026/txn-absent.tex \
+          -ltlformula 'G (deadlock(CheckCandidateFailure,CheckCreateStage,CheckCreateStageFailure,CheckWriteStage,CheckWriteStageFailure,CheckFileSyncStage,CheckFileSyncStageFailure,CheckCloseStage,CheckCloseStageFailure,CheckBeginRevalidation,CheckRevalidationSuccess,CheckRevalidationIOFailure,CheckCommitAbsent,CheckCommitAbsentFailure,CheckConfirmConfigSuccess,CheckConfirmConfigFailure,CheckBeginCleanup,CheckUnlinkOwned,CheckCleanupAlreadyAbsent,CheckCleanupUnlinkFailed,CheckCleanupInspectionFailed,CheckEndCleanupSweep,CheckCleanupSyncSuccess,CheckCleanupSyncFailure,CheckReleaseSuccess,CheckReleaseFailure,CheckReportDelivered,CheckReportFailed,CheckFinishTransaction,CheckObserveCancellation) => {life=ended})' \
+          -p TIME_OUT 10000 -p MAX_OPERATIONS 100000 \
+          -global_time_out 180000 -strict \
+          >.tmp/mission026/txn-absent.relative.out 2>&1
+        ```
+
+        ### B
+
+        ```sh
+        run_prob conflict.relative .tmp/mission026/txn-conflict.tex \
+          -ltlformula 'G (deadlock(CheckCandidateFailure,CheckCreateStage,CheckCreateStageFailure,CheckWriteStage,CheckWriteStageFailure,CheckFileSyncStage,CheckFileSyncStageFailure,CheckCloseStage,CheckCloseStageFailure,CheckPublishBackupOwnership,CheckBackupPublishFailure,CheckSyncBackupLink,CheckSyncBackupLinkFailure,CheckRemoveBackupStage,CheckRemoveBackupStageFailure,CheckBackupStageInspectionFailure,CheckSyncBackupRemoval,CheckSyncBackupRemovalFailure,CheckBeginRevalidation,CheckRevalidationSuccess,CheckRevalidationFailure,CheckRevalidationIOFailure,CheckCommitExisting,CheckCommitExistingFailure,CheckConfirmConfigSuccess,CheckConfirmConfigFailure,CheckBeginCleanup,CheckUnlinkOwned,CheckCleanupAlreadyAbsent,CheckCleanupUnlinkFailed,CheckCleanupInspectionFailed,CheckEndCleanupSweep,CheckCleanupSyncSuccess,CheckCleanupSyncFailure,CheckReleaseSuccess,CheckReleaseFailure,CheckReportDelivered,CheckReportFailed,CheckFinishTransaction,CheckObserveCancellation) => {life=ended})' \
+          -p TIME_OUT 10000 -p MAX_OPERATIONS 100000 \
+          -global_time_out 180000 -strict \
+          >.tmp/mission026/txn-conflict.relative.out 2>&1
+        ```
+
+        ### C
+
+        ```sh
+        run_prob replacement.relative .tmp/mission026/txn-replacement.tex \
+          -ltlformula 'G (deadlock(CheckCreateStage,CheckObserveCancellation,CheckBeginCleanup,CheckUnlinkOwned,CheckCleanupUnlinkFailed,CheckCleanupReplacementFound,CheckCleanupInspectionFailed,CheckEndCleanupSweep,CheckCleanupSyncSuccess,CheckCleanupSyncFailure,CheckReleaseSuccess,CheckReleaseFailure,CheckReportDelivered,CheckReportFailed,CheckFinishTransaction) => {life=ended})' \
+          -p TIME_OUT 10000 -p MAX_OPERATIONS 100000 \
+          -global_time_out 180000 -strict \
+          >.tmp/mission026/txn-replacement.relative.out 2>&1
+        ```
+
+        ### D
+
+        ```sh
+        run_prob three-delta.relative .tmp/mission026/txn-three-delta.tex \
+          -ltlformula 'G (deadlock(CheckCreateStage,CheckWriteStage,CheckFileSyncStage,CheckCloseStage,CheckPublishBackupOwnership,CheckPowerLoss) => {life=ended})' \
+          -p TIME_OUT 10000 -p MAX_OPERATIONS 100000 \
+          -global_time_out 180000 -strict \
+          >.tmp/mission026/txn-three-delta.relative.out 2>&1
+        ```
+
+        ### E
+
+        ```sh
+        run_prob four-id.relative .tmp/mission026/txn-four-id.tex \
+          -ltlformula 'G (deadlock(CheckCandidateFailure,CheckCreateStage,CheckCreateStageFailure,CheckWriteStage,CheckWriteStageFailure,CheckFileSyncStage,CheckFileSyncStageFailure,CheckCloseStage,CheckCloseStageFailure,CheckPublishBackupOwnership,CheckBackupPublishFailure,CheckSyncBackupLink,CheckSyncBackupLinkFailure,CheckRemoveBackupStage,CheckRemoveBackupStageFailure,CheckBackupStageInspectionFailure,CheckSyncBackupRemoval,CheckSyncBackupRemovalFailure,CheckBeginRevalidation,CheckRevalidationSuccess,CheckRevalidationFailure,CheckRevalidationIOFailure,CheckCommitExisting,CheckCommitExistingFailure,CheckConfirmConfigSuccess,CheckConfirmConfigFailure,CheckBeginCleanup,CheckUnlinkOwned,CheckCleanupAlreadyAbsent,CheckCleanupUnlinkFailed,CheckCleanupReplacementFound,CheckCleanupInspectionFailed,CheckEndCleanupSweep,CheckCleanupSyncSuccess,CheckCleanupSyncFailure,CheckReleaseSuccess,CheckReleaseFailure,CheckReportDelivered,CheckReportFailed,CheckFinishTransaction,CheckObserveCancellation) => {life=ended})' \
+          -p TIME_OUT 10000 -p MAX_OPERATIONS 100000 \
+          -global_time_out 180000 -strict \
+          >.tmp/mission026/txn-four-id.relative.out 2>&1
+        ```
+
+        ## 10.5 Progress, terminal census queries, and report frames
+
+        For all five fixed scenarios:
+
+        ```sh
+        for stem in txn-absent txn-conflict txn-replacement txn-three-delta txn-four-id
+        do
+          run_prob "$stem.progress" ".tmp/mission026/$stem.tex" \
+            -ctlformula 'AF {life=ended}' \
+            -p TIME_OUT 10000 -p MAX_OPERATIONS 100000 \
+            -global_time_out 180000 -strict \
+            >".tmp/mission026/$stem.progress.out" 2>&1
+
+          run_prob "$stem.deadlocks" ".tmp/mission026/$stem.tex" \
+            -ctlformula 'AG (deadlock => {life=ended & phase=finished})' \
+            -p TIME_OUT 10000 -p MAX_OPERATIONS 100000 \
+            -global_time_out 180000 -strict \
+            >".tmp/mission026/$stem.deadlocks.out" 2>&1
+
+          run_prob "$stem.terminal-disabled" ".tmp/mission026/$stem.tex" \
+            -ctlformula 'AG ({life=ended} => deadlock)' \
+            -p TIME_OUT 10000 -p MAX_OPERATIONS 100000 \
+            -global_time_out 180000 -strict \
+            >".tmp/mission026/$stem.terminal-disabled.out" 2>&1
+
+          run_prob "$stem.census-delivered" ".tmp/mission026/$stem.tex" \
+            -ctlformula 'EF {life=ended & phase=finished & deathKind=noDeath & reportState=reportDelivered}' \
+            -p TIME_OUT 10000 -p MAX_OPERATIONS 100000 \
+            -global_time_out 180000 -strict \
+            >".tmp/mission026/$stem.census-delivered.out" 2>&1
+
+          run_prob "$stem.census-report-failed" ".tmp/mission026/$stem.tex" \
+            -ctlformula 'EF {life=ended & phase=finished & deathKind=noDeath & reportState=reportFailed}' \
+            -p TIME_OUT 10000 -p MAX_OPERATIONS 100000 \
+            -global_time_out 180000 -strict \
+            >".tmp/mission026/$stem.census-report-failed.out" 2>&1
+
+          run_prob "$stem.census-process-death" ".tmp/mission026/$stem.tex" \
+            -ctlformula 'EF {life=ended & phase=finished & deathKind=processDeathKind & reportState=processDead}' \
+            -p TIME_OUT 10000 -p MAX_OPERATIONS 100000 \
+            -global_time_out 180000 -strict \
+            >".tmp/mission026/$stem.census-process-death.out" 2>&1
+
+          run_prob "$stem.census-power-loss" ".tmp/mission026/$stem.tex" \
+            -ctlformula 'EF {life=ended & phase=finished & deathKind=powerLossKind & reportState=processDead}' \
+            -p TIME_OUT 10000 -p MAX_OPERATIONS 100000 \
+            -global_time_out 180000 -strict \
+            >".tmp/mission026/$stem.census-power-loss.out" 2>&1
+
+          run_prob "$stem.census-unexpected" ".tmp/mission026/$stem.tex" \
+            -ctlformula 'EF (deadlock & not({life=ended & phase=finished}))' \
+            -p TIME_OUT 10000 -p MAX_OPERATIONS 100000 \
+            -global_time_out 180000 -strict \
+            >".tmp/mission026/$stem.census-unexpected.out" 2>&1
+        done
+        ```
+
+        Expected reachability:
+
+        | Scenario | Delivered | Report failed | Process death | Power loss | Unexpected deadlock |
+        |---|---:|---:|---:|---:|---:|
+        | A/B/C/E | true | true | true | true | false |
+        | D | false | false | false | true | false |
+
+        The **numeric census** counts distinct initialized/reachable graph nodes matching those same predicates in the complete exported state graph. Exclude ProB setup/root nodes. Require:
+
+        ```text
+        terminal node count =
+          delivered + reportFailed + processDeath + powerLoss
+
+        unexpected nonterminal deadlock count = 0
+        ```
+
+        The four categories are disjoint because of `deathKind`. CTL existence queries do not substitute for those numeric counts.
+
+        For A/B/C/E:
+
+        ```sh
+        for stem in txn-absent txn-conflict txn-replacement txn-four-id
+        do
+          run_prob "$stem.report-frames" ".tmp/mission026/$stem.tex" \
+            -ltlformula 'G (([CheckReportDelivered] or [CheckReportFailed]) => (unchanged({visibleNS}) & unchanged({durableNS}) & unchanged({visibleImages}) & unchanged({syncedImages})))' \
+            -p TIME_OUT 10000 -p MAX_OPERATIONS 100000 \
+            -global_time_out 180000 -strict \
+            >".tmp/mission026/$stem.report-frames.out" 2>&1
+        done
+        ```
+
+        ## 10.6 Exhaustive negative goals
+
+        This executes all nine named negative goals on every exact scenario:
+
+        ```sh
+        for stem in txn-absent txn-conflict txn-replacement txn-three-delta txn-four-id
+        do
+          for flag in \
+            badRevalidation badFilePublication badBackupOrder \
+            badReplacementUnlink badPrematureReport badPostDeathStep \
+            badImageCoverage badFinalImage badRetainedCleanup
+          do
+            run_prob "$stem.negative.$flag" ".tmp/mission026/$stem.tex" \
+              -model_check -mc_mode breadth-first -nodead \
+              -goal "$flag=yes" \
+              -p TIME_OUT 10000 \
+              -p MAX_INITIALISATIONS 100000 \
+              -p MAX_OPERATIONS 100000 \
+              -global_time_out 180000 \
+              -coverage -strict \
+              -log ".tmp/mission026/$stem.negative.$flag.log" \
+              >".tmp/mission026/$stem.negative.$flag.out" 2>&1
+          done
+        done
+        ```
+
+        Expected: goal unreachable **after exhaustion**. A timeout, enabling cap, or earlier unrelated invariant violation is not negative evidence.
+
+        ## 10.7 All four primary mutant commands
+
+        ```sh
+        run_prob M1 .tmp/mission026/mutant-revalidation.tex \
+          -model_check -mc_mode breadth-first -nodead \
+          -goal 'badRevalidation=yes' \
+          -p TIME_OUT 10000 -p MAX_INITIALISATIONS 100000 \
+          -p MAX_OPERATIONS 100000 -global_time_out 180000 \
+          -save_trace .tmp/mission026/mutant-revalidation.counterexample.trace \
+          -log .tmp/mission026/mutant-revalidation.counterexample.log \
+          -strict \
+          >.tmp/mission026/mutant-revalidation.counterexample.out 2>&1
+
+        run_prob M2 .tmp/mission026/mutant-file-sync.tex \
+          -model_check -mc_mode breadth-first -nodead \
+          -goal 'badFilePublication=yes' \
+          -p TIME_OUT 10000 -p MAX_INITIALISATIONS 100000 \
+          -p MAX_OPERATIONS 100000 -global_time_out 180000 \
+          -save_trace .tmp/mission026/mutant-file-sync.counterexample.trace \
+          -log .tmp/mission026/mutant-file-sync.counterexample.log \
+          -strict \
+          >.tmp/mission026/mutant-file-sync.counterexample.out 2>&1
+
+        run_prob M3 .tmp/mission026/mutant-backup-ready.tex \
+          -model_check -mc_mode breadth-first -nodead \
+          -goal 'badBackupOrder=yes' \
+          -p TIME_OUT 10000 -p MAX_INITIALISATIONS 100000 \
+          -p MAX_OPERATIONS 100000 -global_time_out 180000 \
+          -save_trace .tmp/mission026/mutant-backup-ready.counterexample.trace \
+          -log .tmp/mission026/mutant-backup-ready.counterexample.log \
+          -strict \
+          >.tmp/mission026/mutant-backup-ready.counterexample.out 2>&1
+
+        run_prob M4 .tmp/mission026/mutant-unlink-replacement.tex \
+          -model_check -mc_mode breadth-first -nodead \
+          -goal 'badReplacementUnlink=yes' \
+          -p TIME_OUT 10000 -p MAX_INITIALISATIONS 100000 \
+          -p MAX_OPERATIONS 100000 -global_time_out 180000 \
+          -save_trace .tmp/mission026/mutant-unlink-replacement.counterexample.trace \
+          -log .tmp/mission026/mutant-unlink-replacement.counterexample.log \
+          -strict \
+          >.tmp/mission026/mutant-unlink-replacement.counterexample.out 2>&1
+        ```
+
+        Each saved trace must end with its named latch true. An invariant error with a different cause does not kill the mutant.
+
+        ## 10.8 M2 invariant-disabled crash reachability
+
+        Subject to the explicit installed-help validation of `-noinv`:
+
+        ```sh
+        run_prob M2-crash .tmp/mission026/mutant-file-sync.tex \
+          -model_check -mc_mode breadth-first -nodead -noinv \
+          -goal 'deathKind=powerLossKind & badFinalImage=yes' \
+          -p TIME_OUT 10000 -p MAX_INITIALISATIONS 100000 \
+          -p MAX_OPERATIONS 100000 -global_time_out 180000 \
+          -save_trace .tmp/mission026/mutant-file-sync.crash.trace \
+          -log .tmp/mission026/mutant-file-sync.crash.log \
+          -strict \
+          >.tmp/mission026/mutant-file-sync.crash.out 2>&1
+        ```
+
+        Acceptance requires the trace to show:
+
+        1. Complete candidate bytes written.
+        2. No successful candidate `FileSyncStage`.
+        3. Successful close.
+        4. Successful revalidation.
+        5. Config publication.
+        6. Power loss retaining the final config path.
+        7. A permitted dirty image that is partial/inexact at that final path.
+        8. `badFinalImage=yes`.
+
+        Disabling invariant stopping does not permit removing invariant definitions, monitor equations, or the crash-image construction.
+
+        ## 10.9 Eight exact three-delta goals
+
+        ```sh
+        for mask in '{}' '{1}' '{2}' '{3}' '{1,2}' '{1,3}' '{2,3}' '{1,2,3}'
+        do
+          case "$mask" in
+            '{}') name=000 ;;
+            '{1}') name=100 ;;
+            '{2}') name=010 ;;
+            '{3}') name=001 ;;
+            '{1,2}') name=110 ;;
+            '{1,3}') name=101 ;;
+            '{2,3}') name=011 ;;
+            '{1,2,3}') name=111 ;;
+          esac
+
+          run_prob "three-delta.$name" .tmp/mission026/txn-three-delta.tex \
+            -model_check -mc_mode breadth-first -nodead \
+            -goal "life=ended & deathKind=powerLossKind & preCrashActiveCount=pendingThree & lastCrashMask=$mask" \
+            -p TIME_OUT 10000 -p MAX_INITIALISATIONS 100000 \
+            -p MAX_OPERATIONS 100000 -global_time_out 180000 \
+            -save_trace ".tmp/mission026/txn-three-delta.$name.trace" \
+            -strict \
+            >".tmp/mission026/txn-three-delta.$name.out" 2>&1
+        done
+        ```
+
+        The displayed bit order is slot 1, slot 2, slot 3. Thus `001` is `{3}` and retains the final backup without either stage.
+
+        # 11. Bounded implementation plan
+
+        This is a handoff sequence, not a second task tracker.
+
+        ## Increment 1 — Establish the first running checker spine
+
+        Paths:
+
+        - `docs/spec/points.target.spec.tex`
+        - `docs/TESTPLAN.md`
+
+        Work:
+
+        - Correct machine initialization boundaries.
+        - Introduce `TxnVars`/`TxnSafety`.
+        - Implement complete one-candidate accepted-write lifecycle.
+        - Add source markers, deterministic extraction, full monitor, Scenario A.
+        - Implement M1 and M2 anchors.
+
+        Acceptance:
+
+        - Leader CLI preflight completed and uncertainty resolved or precisely returned.
+        - Fuzz passes.
+        - Exact state and operation inventories load.
+        - Nonzero checked invariants.
+        - Full absent-file commit→cleanup→report→finish trace.
+        - Exhaustive A run.
+        - Relative deadlock and progress checks.
+        - Intended M1/M2 counterexamples and M2 partial-final-image crash trace.
+
+        Do not accumulate all other scenario machinery before this running checkpoint.
+
+        ## Increment 2 — Backup, metadata, replacement, and crash coverage
+
+        Same two paths.
+
+        Work:
+
+        - Six-slot append/replay.
+        - Complete named backup failures.
+        - Metadata revalidation.
+        - Replacement-safe cleanup.
+        - Scenarios B–E.
+        - M3 and M4.
+
+        Acceptance:
+
+        - All five finite projections exhaust.
+        - All exported operations covered.
+        - All eight boundary-specific crash masks witnessed.
+        - No artificial pending-capacity deadlock.
+        - Separate links/access mismatch witnesses.
+        - Replacement retained after successful and failed cleanup sync.
+        - Intended M3/M4 counterexamples.
+        - Delivered/report-failed/death/power-loss terminal census reconciled.
+
+        ## Increment 3 — Exact normalization and public projection
+
+        Paths:
+
+        - `docs/spec/points.target.spec.tex`
+        - `docs/TESTPLAN.md`
+        - `DESIGN.md`
+        - `docs/adr/0001-routing-not-model-setting.md`
+        - `docs/adr/0004-multi-source-per-harness-routing.md`
+
+        Work:
+
+        - Total declaration-indexed root/provider/model/variant normalization.
+        - Registration-preserving general route.
+        - Exact residual and owned-backup projection.
+        - Named completed-result bridge and existence/uniqueness checks.
+        - Dated ADR clarifications and six-slot wording reconciliation.
+
+        Acceptance:
+
+        - Exact changed/conflict pointer images.
+        - Absent/missing selected leaves repaired without invented conflict.
+        - A→B preserves A and unsupported native declarations.
+        - Root and endpoint changes remain persistent values, not request-relative labels.
+        - All existing model/variant overlays in the owned vocabulary removed.
+        - Protected sentinels unchanged.
+        - Unique completed public result.
+        - No backup path without owned publication and unresolved owned absence.
+        - Replacement anomaly persists after obligation discharge.
+        - All transaction evidence regenerated against the final approved source hash.
+
+        Final gates:
+
+        ```text
+        fuzz docs/spec/points.target.spec.tex
+        make spec
+        make check
+        git diff --check
+        ```
+
+        Plus the separate exhaustive ProB, temporal, witness, census, and mutation protocol.
+
+        # 12. Acceptance boundary and handoff
+
+        This round supplies the superseding design, not a verification pass.
+
+        The child can be accepted only after:
+
+        - F1–F6 are independently reviewed against this artifact.
+        - The leader resolves the stated installed-CLI uncertainties before implementation.
+        - The eventual formal implementation satisfies the exact inventories, hashes, exhaustive checks, witnesses, and mutant goals.
+
+        Acceptance of `points-yy5.1.4.1` must leave `points-yy5.1.4` open until its broader normalizer, result, live-verification, collision, external-dirty-original, and mutation matrix passes.
+
+        Product Go remains blocked.
+
+        The leader should persist this complete round-2 result under `gstack-architect`, then obtain and persist the separate evaluator reflection. No operator choice is requested.
+
+        Leader CLI validation evidence:
+        - ProB version 1.15.1-final, revision d86821c2f59eef7a899ee35d6e3d30bafa2fa347.
+        - Installed help lists `-noXXX` including `-noinv`, `-his`/`-his_option trace_file`, `-c`/`-cc`, `-l`, `-goal`, `-ltlformula`, `-ctlformula`, and `-dot state_space File`.
+        - Installed help does not list `-save_trace`, `-coverage`, or `-log`.
+        - A control run with `-model_check -goal 1=1 -c -his ... -his_option trace_file -dot state_space ...` writes both trace and dot files.
+        - Reaching a goal is reported internally as `goal_found` / counterexample; without `-strict` the control process exits zero. Desired witness/mutant goal commands must account for this instead of combining ordinary success expectations with `-strict`.

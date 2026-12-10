@@ -1,0 +1,90 @@
+results:
+    - mission: m-2026-10-20-023
+      round: 1
+      created_at: "2026-10-20T14:28:13Z"
+      author: gstack-implementer
+      verdict: fail
+      confidence: 0.99
+      files_changed:
+        - path: docs/spec/points.target.spec.tex
+          added: 3985
+          removed: 209
+        - path: .bin/generate-spec-prob.py
+          added: 958
+          removed: 0
+        - path: .bin/test-spec-prob-scenarios.sh
+          added: 367
+          removed: 0
+        - path: docs/TESTPLAN.md
+          added: 240
+          removed: 205
+      evidence:
+        - name: make spec
+          status: pass
+        - name: make spec-prob
+          status: pass
+        - name: leader make test-spec-prob
+          status: pass
+        - name: make check
+          status: pass
+        - name: real ProB constant setup and concrete initialization
+          status: pass
+        - name: validator accepts native ProB initialization count
+          status: fail
+        - name: required lifecycle witness
+          status: fail
+      open_questions:
+        - Validator currently recognizes only States analysed, while real ProB -init emits Coverage with STATES (3).
+      prose: |
+        Source-first carrier projection correction succeeds at the former blocker: real
+        ProB completes SETUP_CONSTANTS and INITIALISATION, writes a DOT graph with a
+        complete concrete initialized state, and reports STATES (3). The smoke stops
+        because validate_checker requires a `States analysed:` count. Lifecycle was
+        therefore not run. Fresh evidence: .tmp/opencode/spec-prob-a.XXdk5EOo.
+        Round-two correction should add exact native coverage parsing while preserving
+        zero-state rejection and fake regressions, then rerun the real lifecycle.
+        Full worker artifact: .tmp/scenario-a-carrier-projection-worker-round1.md.
+        Files_changed counts are cumulative branch changes for the mission paths.
+    - mission: m-2026-10-20-023
+      round: 2
+      created_at: "2026-10-20T14:40:03Z"
+      author: gstack-implementer
+      verdict: fail
+      confidence: 1
+      files_changed:
+        - path: docs/spec/points.target.spec.tex
+          added: 3985
+          removed: 209
+        - path: .bin/generate-spec-prob.py
+          added: 1042
+          removed: 0
+        - path: .bin/test-spec-prob-scenarios.sh
+          added: 508
+          removed: 0
+        - path: docs/TESTPLAN.md
+          added: 240
+          removed: 205
+      evidence:
+        - name: make spec
+          status: pass
+        - name: make spec-prob
+          status: pass
+        - name: leader make test-spec-prob native and legacy regressions
+          status: pass
+        - name: make check
+          status: pass
+        - name: real initialization accepted with complete 84-field native DOT
+          status: pass
+        - name: real lifecycle reaches required endpoint
+          status: fail
+      open_questions:
+        - Why does ProB 1.15.1 operation caching fail with internal_error(custom_explicit_sets) on Delta while initialization succeeds?
+      prose: |
+        Native validator compatibility is complete and initialization now passes fully.
+        Real lifecycle run .tmp/opencode/spec-prob-a.zRbKO0wN fails inside ProB operation
+        caching at State ID 1 with repeated `Error scope not fresh:
+        internal_error(custom_explicit_sets)`, specifically expanding fd(...,'Delta').
+        It terminates abnormally with two errors before any transaction operation and
+        no goal witness. This is not accepted. The two-round mission budget is exhausted;
+        pivot to a separate bounded engine/caching diagnosis without weakening model or
+        validator. Full worker artifact: .tmp/scenario-a-carrier-projection-worker-round2.md.

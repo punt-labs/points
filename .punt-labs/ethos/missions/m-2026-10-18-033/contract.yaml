@@ -1,0 +1,27 @@
+mission_id: m-2026-10-18-033
+status: escalated
+type: implement
+created_at: "2026-10-18T23:17:46Z"
+updated_at: "2026-10-19T10:42:26Z"
+closed_at: "2026-10-19T10:42:26Z"
+leader: claude
+worker: gstack-implementer
+evaluator:
+    handle: gstack-reviewer
+    pinned_at: "2026-10-18T23:17:46Z"
+    hash: 88ecc72be07579df04d8892d37d70adffa65c0f4bb4cb8925f5d72612d4176fb
+inputs:
+    ticket: points-yy5.1.4.1.2.1.1.1.1.1
+write_set:
+    - .tmp/mission032/synthetic-round1
+success_criteria:
+    - Exact reviewed source assembly and hashes; syntax/import pass in isolated namespace
+    - Complete required fixture inventory and immutable reports; no missing/unresolved fixture
+    - All negative fixtures refuse at required boundary and preserve evidence/poison; all positive controls pass
+    - Reports explicitly prove no production tool/root/spec used and bind harmless executable identities
+    - Independent evaluator can replay evidence; production authorization not claimed
+budget:
+    rounds: 3
+    reflection_after_each: true
+current_round: 3
+context: 'Scratch-only synthetic harness mission authorized by m032 stop. Assemble exact reviewed sources: retained m031 round-2 compose/safety/diagnostic/run, m032 round-1 additions, and m032 round-2 replacements from persisted artifacts. Materialize only under fresh `.tmp/mission032/synthetic-round1/`; no repo docs/spec/code edits. Use harmless fixture executables with test-namespace rebound identities; never invoke ProB, `/home/jfreeman/Applications/ProB/lib/fuzz`, production diagnostic roots, or production generated specs. Implement syntax/import checks without production bytecode and complete immutable per-fixture/aggregate reports. Execute full accepted matrix including 42 gate artifact faults, 6 pair/ledger deletions, 3 controls, launch-failure both consumers, optional absence, ledger poison, malformed evidence, supervision/process groups, recombination/integration regressions. Separate poison roots. Return exact hashes/results. No Git/Beads/Ethos/PR mutation.'

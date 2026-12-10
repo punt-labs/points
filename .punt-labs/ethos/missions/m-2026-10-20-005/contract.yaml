@@ -1,0 +1,32 @@
+mission_id: m-2026-10-20-005
+status: closed
+type: design
+created_at: "2026-10-20T10:55:05Z"
+updated_at: "2026-10-20T11:15:34Z"
+closed_at: "2026-10-20T11:15:34Z"
+leader: claude
+worker: gstack-architect
+evaluator:
+    handle: gstack-reviewer
+    pinned_at: "2026-10-20T10:55:05Z"
+    hash: 88ecc72be07579df04d8892d37d70adffa65c0f4bb4cb8925f5d72612d4176fb
+inputs:
+    ticket: points-yy5.1.4.1
+write_set:
+    - docs/spec/points.target.spec.tex
+    - docs/TESTPLAN.md
+    - DESIGN.md
+success_criteria:
+    - Explicit cooperative trust boundary and proportionate harness safety
+    - Walking skeleton Scenario A through named Make target with exact evidence and no overbuilt platform
+    - Bounded subsequent increments ordered by formal risk retired
+    - Concrete tracked files/targets and whether any small custom helper is truly required
+    - Return artifact-ready design and rejection of superseded adversarial harness work
+budget:
+    rounds: 1
+    reflection_after_each: true
+current_round: 1
+round_decisions:
+    version: 1
+    entries: []
+context: 'Read-only pragmatic ProB harness architecture after operator ruling. Inspect uncommitted formal predecessor in <repo> and merged main Make-first tooling here. Cooperative reviewed developer test infrastructure only; hostile Python reflection, capability secrecy, poison ledgers, same-UID attacks, and production security containment are out of scope. Named Make targets first; custom tooling only when Make cannot express deterministic scenario generation. Design smallest incremental path: baseline make spec-prob exists; Scenario A persistent initialization + one lifecycle trace first; then exhaustive coverage + M1/M2; then backup/crash scenarios. Reuse authoritative Z definitions, avoid operation copies/weakened models, record reproducible ProB version/bounds/commands/counts/traces. No edits/execution/mutations. Propose Make targets but do not edit Makefile in this design mission.'

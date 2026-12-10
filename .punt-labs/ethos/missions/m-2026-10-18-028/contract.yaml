@@ -1,0 +1,28 @@
+mission_id: m-2026-10-18-028
+status: failed
+type: implement
+created_at: "2026-10-18T21:09:32Z"
+updated_at: "2026-10-18T21:37:45Z"
+closed_at: "2026-10-18T21:37:45Z"
+leader: claude
+worker: gstack-implementer
+evaluator:
+    handle: gstack-reviewer
+    pinned_at: "2026-10-18T21:09:32Z"
+    hash: 88ecc72be07579df04d8892d37d70adffa65c0f4bb4cb8925f5d72612d4176fb
+inputs:
+    ticket: points-yy5.1.4.1.2
+write_set:
+    - docs/spec/points.target.spec.tex
+    - docs/TESTPLAN.md
+success_criteria:
+    - Source and generator structurally suppress all helper/unwrapped ProZ operations through declaration inclusion/abbreviation, without Scope/prozignore or semantic copies
+    - Scenario A explicitly values every filesystem constant including applyDelta and refs; setup has at least one initialized state
+    - Canonical generator validates CheckMonitor separately, exact 31 wrappers, source/output manifests, deterministic control/M1/M2, and generated specs fuzz
+    - Source fuzz, make spec/check, diff pass; no B-E/M3/M4/F3-F6/Go expansion
+    - 'Leader ProB gate after worker: exact 84 fields/31 wrappers/no promotion; normal witness, exhaustive graph/coverage, 9 negative goals, M1/M2/M2-crash histories'
+budget:
+    rounds: 3
+    reflection_after_each: true
+current_round: 3
+context: 'Narrow formal-harness successor preserving current uncommitted work. Consume accepted m026 design, all m027 results/reflections especially .tmp/mission027-review-round3.md, and leader topology spike evidence .tmp/proz-topology.tex/.out: schema declaration inclusion exposes only CheckCoreOp; underlying CoreOp/MonitorUpdate are suppressed. Correct generator/projection mechanics only. Deterministically value applyDelta and refs with lambdas in Scenario A. Split SOURCE_BLOCKS vs PROJECTION_BLOCKS and omit excluded CleanupAlreadyAbsent. Wrappers must declaration-include authoritative operation and MonitorUpdate, with non-input monitor locals; no generated Delta State or duplicate params/predicate references. Helpers Append/DirectoryCheckpoint must be declaration-included at authoritative use sites. TxnInit/MonitorInit must be abbreviation definitions excluded from operation discovery. Canonical validation handles exactly one CheckMonitor separately and requires exactly 31 Check wrappers, no Promoting Schema diagnostic, exact 84 fields. Preserve operation semantics, monitor equations, anchors, Scenario A scope. Generate/fuzz deterministic control/M1/M2. Worker cannot probcli; leader runs all evidence.'

@@ -1,0 +1,28 @@
+mission_id: m-2026-08-29-017
+status: closed
+type: implement
+created_at: "2026-08-29T17:02:00Z"
+updated_at: "2026-08-29T17:18:50Z"
+closed_at: "2026-08-29T17:18:50Z"
+leader: claude
+worker: adb
+evaluator:
+    handle: djb
+    pinned_at: "2026-08-29T17:02:00Z"
+    hash: 312c243927c1f796362b44d8261baa86c2fde9c2d8dc2e5ce149f7fff653d623
+inputs: {}
+write_set:
+    - .bin
+success_criteria:
+    - 'Add .bin/prune-plugin-cache-versions.sh: shellcheck-clean, executable (chmod +x), follows .bin/CLAUDE.md script conventions (set -euo pipefail, absolute paths via PARENT pattern where relevant, one Bash call = one command not applicable here since this is script content not my tool calls).'
+    - Script previews by default (prints what would be removed, deletes nothing) and only deletes when --apply is passed. This matches install-all-local.sh's convention; do not implement the inverse (--dry-run flag defaulting to destructive).
+    - Script determines the keep-version per plugin from ~/.claude/plugins/installed_plugins.json (scope=user entries under "<plugin>@<marketplace>"), not from highest semver, and skips any plugin whose version is missing or the literal string "unknown" rather than guessing.
+    - Support a --marketplace flag (default punt-labs) so the script isn't hardcoded to one marketplace.
+    - Update .bin/README.md's script catalog with this script's purpose, flags, and safety class, per .bin/CLAUDE.md's requirement to keep README in sync when adding a script.
+    - make check must pass (shellcheck on .bin/, markdownlint on CLAUDE.md) before every commit.
+    - Commit incrementally — one commit per logical step (file group, single concern, or single PR-equivalent slice). Each commit must pass make check. Do not accumulate more than 30 minutes of uncommitted changes.
+budget:
+    rounds: 2
+    reflection_after_each: true
+current_round: 2
+context: 'User asked for a script to prune non-active version dirs from the Claude Code punt-labs plugin cache (~/.claude/plugins/cache/punt-labs/<plugin>/<version>/). A working draft already exists at .tmp/prune-plugin-cache-versions.sh (reference only, not authoritative) — it reads ~/.claude/plugins/installed_plugins.json to find the version scope=user actually has active per plugin (manifest is authoritative, not highest semver) and removes every other version dir, skipping plugins with a missing or "unknown" manifest entry. User corrected the CLI convention: this repo''s scripts preview by default and require an explicit --apply to make changes (see install-all-local.sh), not the reverse (--dry-run to preview). The .tmp draft has this backwards and must not be copied as-is.'

@@ -1,0 +1,144 @@
+results:
+    - mission: m-2026-09-19-001
+      round: 1
+      created_at: "2026-09-19T16:05:01Z"
+      author: adb
+      verdict: pass
+      confidence: 0.93
+      files_changed:
+        - path: .bin/model-provider.sh
+          added: 132
+          removed: 11
+        - path: .bin/test-model-provider.sh
+          added: 353
+          removed: 0
+      evidence:
+        - name: make check (shellcheck -x -P SCRIPTDIR .bin, markdownlint CLAUDE.md, catalog pins)
+          status: pass
+        - name: bash .bin/test-model-provider.sh (5 catalog() failure modes + opencode limit-pairing regression)
+          status: pass
+        - name: use openai/gpt-5.6-sol against live Bifrost catalog on pembroke; opencode models loads clean (exit 0, no 'Missing key' error); config byte-identical to the known-good hand-patched state
+          status: pass
+        - name: use --force openai/gpt-5.6-sol with BIFROST_URL pointed at an unreachable port; verified every ONE_M_MODELS entry in opencode.json has no limit block (not a half-written one), then re-ran use against the live catalog and confirmed byte-identical restoration to the pre-test state
+          status: pass
+        - name: pi (.pi/agent/models.json, settings.json) and codex (.codex/config.toml) configs unchanged by the fix and still valid JSON/TOML after the same use run
+          status: pass
+      open_questions:
+        - .bin/README.md's test catalog table (which documents test-pass-sync.sh) is not updated with a test-model-provider.sh entry -- .bin/README.md is outside this mission's write_set, so I left it for the leader/PR to cover if wanted.
+        - A `.tmp/mp2-backup/` directory (config backups taken before live-verification on this host, since restored and confirmed byte-identical) is still present under .tmp/ -- my sandbox denied the rm -rf needed to clear it; safe to delete, not part of any commit.
+      prose: |
+        Defect A (punt-3nw, P1): opencode_apply()'s entry() now sources
+        limit.output from the live Bifrost catalog's max_output_tokens via a
+        new catalog_max_output_tokens() helper, pairing it with limit.context
+        for every ONE_M_MODELS id -- never a hardcoded table. When the catalog
+        is unreachable (offline, `use --force`, or the id absent from the
+        catalog), the whole limit block is omitted rather than emitting a
+        context-only block opencode's schema rejects. The stale-mark cleanup
+        for a model dropped from ONE_M_MODELS now clears both context and
+        output.
+
+        Defect B (punt-1ot, P2): catalog() is rebuilt on a new catalog_fetch()
+        primitive that prints exactly one diagnostic to stderr per failure
+        mode (missing/empty pass entry naming the exact bifrost/vk-<host>
+        entry and remedy; HTTP non-2xx with status + bounded response body;
+        connection/transport failure surfacing curl's own message;
+        unparseable JSON with a bounded snippet; missing curl/python3/pass
+        naming the binary) and returns non-zero. The list and use call sites
+        surface that diagnostic instead of a generic wrapper message; use
+        still points at --force.
+
+        Verified live on pembroke against the real Bifrost gateway (not just
+        synthetic fixtures): ran `model-provider use` with the patched script
+        against the host's already-selected model, confirmed opencode/pi/codex
+        configs regenerate byte-identical to a known-good prior state, then
+        separately exercised the offline path (unreachable BIFROST_URL) to
+        confirm the omit-the-whole-block behavior, and restored the real
+        configs to their original byte-identical state afterward. The
+        automated test suite (test-model-provider.sh) exercises the same five
+        failure modes and the limit-pairing invariant entirely inside a
+        sandboxed HOME/-C repo dir with a fake `pass` shim and a local
+        one-shot HTTP fixture server -- no real Bifrost gateway or pass store
+        required, and none touched.
+
+        Security: the virtual key is only ever used inside a non-verbose
+        curl Authorization header; no new code path echoes it, logs it, or
+        writes it to disk. HTTP error/malformed-JSON bodies are treated as
+        untrusted and bounded to 300 chars before they reach stderr.
+
+        Branch fix/model-provider-catalog-and-opencode-limits is pushed to
+        origin. Per the mission contract I did not open the PR and did not
+        edit CHANGELOG.md.
+    - mission: m-2026-09-19-001
+      round: 2
+      created_at: "2026-09-19T16:39:11Z"
+      author: adb
+      verdict: pass
+      confidence: 0.92
+      files_changed:
+        - path: .bin/model-provider.sh
+          added: 249
+          removed: 17
+        - path: .bin/test-model-provider.sh
+          added: 527
+          removed: 0
+      evidence:
+        - name: make check (shellcheck -x -P SCRIPTDIR .bin, markdownlint CLAUDE.md, catalog pins) -- green before each of the 3 round-2 commits
+          status: pass
+        - name: bash .bin/test-model-provider.sh -- all 5 catalog() failure modes, shape validation (2 cases), empty catalog (2 call sites), the three-state opencode limit contract including the CRITICAL preserve-on-failed-fetch case, and the auth/bifrost/toggle no-network-call case
+          status: pass
+        - name: 'CRITICAL fix, live on pembroke: good `use openai/gpt-5.6-sol` wrote 9 correct {context, output} blocks in the real opencode.json; then `auth vk` with BIFROST_URL pointed at an unreachable port (127.0.0.1:1) -- with-limit count before and after: 9 -> 9, unchanged'
+          status: pass
+        - name: 'Finding 2, live on pembroke: auth vk / bifrost / toggle (direct) / toggle (back to bifrost) all succeed (exit 0) with curl entirely removed from PATH, proving zero network calls from these commands'
+          status: pass
+        - name: 'Finding 3, live fixture: {"data":[{"name":"x"}]} and ["a","b"] both produce the mode-4 ''unexpected shape'' diagnostic with a bounded snippet, no Python traceback'
+          status: pass
+        - name: 'Finding 4, live fixture: {"data":[]} produces ''error: Bifrost returned an empty catalog (zero models)...'' with exit 1 on both `list` and `use` (was previously a silent exit 0)'
+          status: pass
+        - name: 'Finding 5, live on pembroke: `status` now reports codex/pi/opencode individually (confirmed) when all three configs agree with ONE_M_MODELS intent; reproduced the disagreement case in a sandbox (use --force on a fresh HOME) and confirmed status correctly names opencode as MISSING while codex/pi (whose writes are unconditional, not catalog-dependent) report confirmed, with a re-run hint'
+          status: pass
+        - name: opencode models loads the real host config cleanly after all round-2 changes (exit 0, 91 lines, zero 'Missing key'/error/traceback matches); pi (.pi/agent/models.json, settings.json) and codex (.codex/config.toml) configs still valid JSON/TOML
+          status: pass
+      open_questions:
+        - 'Same two items as round 1, still outside my write_set: .bin/README.md and CHANGELOG.md are now already covered by your commit c135d80, so no action needed there. A `.tmp/mp2-backup2/` dir (round-2 pre-verification config backups, confirmed restored/unaffected) is still under .tmp/ -- my sandbox denied the rm -rf again; safe to delete, gitignored, harmless.'
+      prose: |
+        All six round-2 findings addressed, each verified live on pembroke
+        against the real Bifrost gateway (not just fixtures) where the
+        finding was about live behavior:
+
+        1/2 (CRITICAL/HIGH, combined fix): opencode_apply() no longer fetches
+        the catalog itself. write_block threads a fetch_ok flag and a
+        pre-parsed max_output map through from `use` (the only caller that
+        ever fetches, and only once per invocation, reusing catalog_fetch's
+        JSON for both id validation and limit.output enrichment instead of
+        fetching twice). Three states per ONE_M_MODELS id: (a) fetch
+        succeeded with max_output -> both keys; (b) fetch succeeded, id
+        absent/no max_output -> pop both (positively confirmed not 1M); (c)
+        fetch failed/skipped/never attempted -> leave the existing limit
+        block untouched. auth/bifrost/direct/toggle never fetch at all now
+        -- verified live by hiding curl from PATH entirely and confirming
+        each still succeeds.
+
+        3: catalog_fetch's JSON check now validates shape (object, data is a
+        list of {id: str, ...}), not just parseability -- wrong-shape valid
+        JSON reports the mode-4 diagnostic instead of an unguarded
+        KeyError/AttributeError traceback.
+
+        4: a successful-but-empty catalog ({"data": []}) is now its own
+        distinct error on both `list` and `use`'s validation path, restoring
+        the guard round 1 had dropped.
+
+        5: `status` now reads back opencode.json/config.toml/models.json
+        directly (opencode_declares_one_m/codex_declares_one_m/
+        pi_declares_one_m, one local file read each, no network) instead of
+        asserting 1M purely from ONE_M_MODELS membership, and names which
+        tool disagrees with intent.
+
+        6: pi_apply's and opencode_apply's heredoc invocations both had a
+        trailing `|| true` that discarded a partial/corrupting config write
+        while the caller still reported success -- both now propagate a
+        genuine python failure via set -e.
+
+        Branch fix/model-provider-catalog-and-opencode-limits pushed to
+        origin (3 new commits on top of your c135d80: two fix commits, one
+        test commit). Did not touch CHANGELOG.md or .bin/README.md, per your
+        instruction that you'd already committed both.

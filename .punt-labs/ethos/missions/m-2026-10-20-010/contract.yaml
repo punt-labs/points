@@ -1,0 +1,31 @@
+mission_id: m-2026-10-20-010
+status: closed
+type: implement
+created_at: "2026-10-20T12:36:39Z"
+updated_at: "2026-10-20T12:42:52Z"
+closed_at: "2026-10-20T12:42:52Z"
+leader: claude
+worker: gstack-implementer
+evaluator:
+    handle: gstack-reviewer
+    pinned_at: "2026-10-20T12:36:39Z"
+    hash: 88ecc72be07579df04d8892d37d70adffa65c0f4bb4cb8925f5d72612d4176fb
+inputs:
+    ticket: points-yy5.1.4.1.7
+write_set:
+    - .tmp/opencode/fileimage-axiom-ab-20261020/control.tex
+    - .tmp/opencode/fileimage-axiom-ab-20261020/treatment.tex
+    - .tmp/opencode/fileimage-axiom-ab-20261020/experiment.md
+success_criteria:
+    - Both fixed specimens are syntactically complete and operation-free
+    - Control contains exact required finite definitions but omits only the unique-existence axiom
+    - Treatment differs semantically only by the exact authoritative unique-existence axiom
+    - Experiment notes define narrow pass/fail interpretations and forbid production conclusions
+budget:
+    rounds: 1
+    reflection_after_each: true
+current_round: 1
+round_decisions:
+    version: 1
+    entries: []
+context: 'Construct only the disposable fixed A/B pair prescribed by `.tmp/scenario-a-diagnose-correction-review.md`. Control: minimal operation-free Z with only required finite carriers/cardinalities; exact authoritative imageBytes, imageMode, imageOwner, imageState definitions and typing constraints; one-field diagnosticReady Bool State/Init. Treatment must differ only by adding the exact authoritative FileImage unique-existence axiom. No scripts, targets, generator edits, spec/docs/product edits, generalized reducer, or command execution. Explain expected interpretation in experiment.md. Leader will run real fuzz and identical ProB commands, then add evidence files outside worker write set. No Git/Beads/Ethos/PR mutation.'

@@ -1,0 +1,30 @@
+results:
+    - mission: m-2026-10-20-008
+      round: 1
+      created_at: "2026-10-20T12:18:37Z"
+      author: gstack-implementer
+      verdict: pass
+      confidence: 0.99
+      files_changed:
+        - path: .bin/generate-spec-prob.py
+          added: 2
+          removed: 0
+        - path: .bin/test-spec-prob-scenarios.sh
+          added: 12
+          removed: 0
+      evidence:
+        - name: exact diagnosticReady declaration and structural validation
+          status: pass
+        - name: leader make test-spec-prob with real fuzz of all five diagnostic specimens
+          status: pass
+        - name: single authorized real make spec-prob-a-diagnose reached ProB
+          status: pass
+        - name: fresh bounded constants/setup classification
+          status: pass
+      prose: |
+        Fresh evidence at .tmp/opencode/spec-prob-a-diagnose.E0z5H0R5 classifies
+        constants as setup-failed and isolation as constants-or-filesystem-axioms.
+        The initializer variants correctly did not run. This is a bounded group-level
+        diagnosis, not identification of a particular constant or axiom. Diagnostic-only
+        code remains ephemeral and awaits mandatory cleanup. Full worker artifact:
+        .tmp/scenario-a-diagnose-correction-worker.md.

@@ -1,0 +1,36 @@
+mission_id: m-2026-09-01-007
+status: failed
+type: implement
+created_at: "2026-09-01T14:10:43Z"
+updated_at: "2026-09-01T17:46:55Z"
+closed_at: "2026-09-01T17:46:55Z"
+leader: claude
+worker: adb
+evaluator:
+    handle: mdm
+    pinned_at: "2026-09-01T14:10:43Z"
+    hash: a532fcdb152c76185524a96d4ff9a1860ed24808a9e998bfb0a949ebb732c173
+inputs: {}
+write_set:
+    - .bin/session/sanitize-profanity.sh
+    - .bin/session/test_scrub.py
+    - .bin/README.md
+    - .bin/CLAUDE.md
+    - CHANGELOG.md
+extract_into:
+    - .bin
+success_criteria:
+    - 'New .bin/scrub-local-state.sh: scrubs profanity and PII (emails, home-directory paths, hostnames) in place from local-state text files across workspace repos. Targets only capture-like local state: .tmp/, .entire/, .punt-labs/ethos/missions/ and sessions/, session .jsonl/.log/.md capture files. Explicit path allowlist in the script; never touches .git/, .envrc.local, secrets, .punt-labs/vox/vox.md or vox.local.md, or any live config whose values are consumed by tools. Skips binary files.'
+    - Default mode is dry-run (report files and match counts, change nothing); --apply performs in-place scrubbing; --repo <name> limits scope; follows .bin/CLAUDE.md conventions (set -euo pipefail, PARENT resolution, one-command rule, executable).
+    - 'Fix .bin/session/sanitize-profanity.sh: sed -i '''' is macOS-only and breaks on Linux; make the in-place edit portable across GNU and BSD sed.'
+    - shellcheck -x -P SCRIPTDIR passes on all touched scripts; .bin/README.md catalog and .bin/CLAUDE.md updated; CHANGELOG.md entry under Unreleased.
+    - 'Tests: exercise dry-run vs --apply on fixture files with profanity and PII, a binary-skip case, and a protected-path case (e.g. .envrc.local untouched). Runnable via pytest or a bash test in .bin.'
+    - Commit incrementally — one commit per logical step (file group, single concern, or single PR-equivalent slice). Each commit must pass shellcheck and markdownlint gates. Do not accumulate more than 30 minutes of uncommitted changes. Work on branch chore/scrub-local-state; push the branch but do NOT open a PR or merge — the leader reviews first.
+budget:
+    rounds: 2
+    reflection_after_each: true
+current_round: 1
+round_decisions:
+    version: 1
+    entries: []
+context: 'Workspace meta-repo (punt-labs/punt-labs). We scan committed files for profanity via git grep, and punt pii scans repos for PII, but nothing scrubs LOCAL STATE — untracked/gitignored runtime capture files (session transcripts, .tmp scratch, .entire metadata, ethos missions/sessions logs). Existing building blocks: .bin/session/scrub.py (stream scrubber, profanity + secrets word lists) and .bin/session/sanitize-profanity.sh (in-place file scrubber). Reuse them; do not invent a new word list.'

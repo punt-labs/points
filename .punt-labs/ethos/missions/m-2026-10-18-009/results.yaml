@@ -1,0 +1,43 @@
+results:
+    - mission: m-2026-10-18-009
+      round: 1
+      created_at: "2026-10-18T15:44:01Z"
+      author: gstack-product
+      verdict: pass
+      confidence: 0.94
+      files_changed: []
+      evidence:
+        - name: Read-only mission contract, CLI scaffold, target spec, design, ADRs, and external spike inspection
+          status: pass
+        - name: Exact route/status/verify syntax, output, exit semantics, adjacent refusal, omissions, and test pyramid recommended
+          status: pass
+        - name: 'Leader reconciled Bead acceptance: OpenCode-only, static Bifrost, bedrock/gpt-5.6-sol, preservation, local refusal, installed-binary E2E'
+          status: pass
+        - name: Leader live Bifrost catalog confirms both bedrock/gpt-5.6-sol and openai/gpt-5.6-sol are served; Slice 1 retains Bead-selected bedrock ID
+          status: pass
+      open_questions:
+        - Ratify explicit --config PATH for Slice 1 versus automatic global-path ownership.
+        - Update and reverify stale OpenCode output representation and picker semantics in the authoritative Z specification before implementation.
+      prose: |
+        Recommend an OpenCode-only static-Bifrost walking skeleton with explicit --config path: route writes one safe config, status reads observed state, verify checks only local configuration coherence, and unsupported fixture models refuse non-destructively. Preserve all agent/maintenance model state. Defer live catalog/reachability, unroute, other harnesses, automatic global path ownership, credentials, TUI, and generalized abstractions. Exact detailed UX and risks are in the worker handoff.
+    - mission: m-2026-10-18-009
+      round: 2
+      created_at: "2026-10-18T17:54:30Z"
+      author: gstack-product
+      verdict: escalate
+      confidence: 0.88
+      files_changed: []
+      evidence:
+        - name: Round-1 product result and architect evaluator reflection reviewed
+          status: pass
+        - name: 'Operator decisions incorporated: explicit config path, full pyramid/live acceptance, env credential reference'
+          status: pass
+        - name: Exact CLI/stream/exit/failure/finding/preservation/formal-predecessor contract returned to leader
+          status: pass
+        - name: Leader reconciled current Bead design and acceptance after worker shell access was denied
+          status: pass
+      open_questions:
+        - Ratify mandatory --base-url URL for Slice 1, or choose another explicit static endpoint mechanism.
+        - Ratify route-switch acceptance using an existing different root default/provider as baseline A and generated Bifrost default as B, without adding a second selectable fixture model.
+      prose: |
+        Retain the OpenCode-only static-Bifrost walking skeleton. Commands require --harness opencode, --source bifrost, --model bedrock/gpt-5.6-sol, and --config PATH; recommended route also requires --base-url URL. route writes Responses provider/default/selected registration and literal {env:BIFROST_VK}; status reports observed file state; verify aggregates local and bounded authenticated live catalog findings and exits zero only when both pass. Full unit, filesystem/HTTP integration, installed-binary E2E, actual OpenCode tool use, and live provider/model identity evidence are mandatory. Formal spec corrections are a predecessor: raw observed state with reachable VerifyFail, current OpenCode V2 representation, registration separate from picker view, exact fixture membership, preservation frames, local/live findings, and no agent/session ownership.

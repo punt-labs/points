@@ -1,0 +1,432 @@
+results:
+    - mission: m-2026-09-02-007
+      round: 1
+      created_at: "2026-09-02T13:25:23Z"
+      author: adb
+      verdict: pass
+      confidence: 0.92
+      files_changed:
+        - path: .bin/audit-catalog-pins.sh
+          added: 67
+          removed: 17
+        - path: Makefile
+          added: 4
+          removed: 1
+        - path: README.md
+          added: 17
+          removed: 0
+      evidence:
+        - name: shellcheck -x -P SCRIPTDIR .bin/audit-catalog-pins.sh
+          status: pass
+        - name: make check (before commit 1 — script + Makefile)
+          status: pass
+        - name: make check (before commit 2 — README)
+          status: pass
+        - name: 'all-current path: byte-for-byte diff against the true prior-committed script''s output on the same catalog file'
+          status: pass
+        - name: 'all-current path: md5sum/mtime of .docs/projects-catalog.md unchanged across two consecutive script runs'
+          status: pass
+        - name: 'doctored-pin scratch run (default/self-heal mode): FIXED line, notice banner, exit 0, real diff'
+          status: pass
+        - name: 'doctored-pin scratch run (--check-only): STALE line, exit 1, zero writes (md5 unchanged)'
+          status: pass
+        - name: 'regression check: unfixable structural-drift case (missing Version: line) now exits 2 in self-heal mode, where the true prior script silently exited 0 under --fix'
+          status: pass
+        - name: git push -u origin feat/catalog-self-refresh
+          status: pass
+      prose: |
+        ## Summary
+
+        Branch feat/catalog-self-refresh (worktree .tmp/wt-4wd2, off
+        origin/main), pushed to origin, no PR. Two commits:
+
+          1. 2e2d91b — .bin/audit-catalog-pins.sh + Makefile: self-healing
+             default, --check-only flag, backward-compatible --fix
+          2. ec7b511 — README.md: describes the new self-refresh behavior
+
+        ## Design
+
+        audit-catalog-pins.sh's default mode flips: `FIX=true` unless
+        `--check-only` is passed. `--fix` remains accepted, now a no-op
+        alias for the default. On drift, the script still applies the exact
+        same sed_inplace fix logic as the old --fix flag, but now:
+          - prints one "FIXED <repo> pin: OLD -> NEW   version: OLD -> NEW"
+            line per updated project (replacing the old "STALE ... / →
+            updated ..." two-line pair with a single line, since the old
+            STALE framing — "here's what's wrong" — doesn't fit a mode that
+            immediately corrects it)
+          - prints a loud "N catalog pin(s) were auto-fixed — commit
+            .docs/projects-catalog.md with your current work" banner if
+            anything changed, nothing if nothing did
+          - exits 0 on success (only fetch errors or unfixable structural
+            drift force non-zero — see "Bug fixed" below)
+
+        --check-only reproduces today's non-mutating audit exactly: same
+        STALE-line format, same "Run without --check-only..." hint (text
+        updated to name the new flag; behavior — report, no write, exit 1 —
+        is identical), same exit-1-on-drift, exit-0-on-clean.
+
+        Makefile: check-catalog-pins keeps its existing one-line body
+        (`.bin/audit-catalog-pins.sh`, no flags) so it inherits self-healing
+        automatically — no Makefile logic changed, only the help text and a
+        new check-catalog-pins-only target for the --check-only path.
+
+        ## Bug found and fixed in the same code path
+
+        The old script's WARN branch (a catalog entry missing its
+        **Version:** line — a structural problem sed has nothing to
+        replace) added the repo to the STALE bucket but never actually fixed
+        it even under --fix (the WARN `continue` skips the fix block
+        entirely). The final exit-code check was `if STALE>0 && !FIX: exit
+        1` — under --fix, that condition is false whenever FIX is true,
+        regardless of whether everything in STALE actually got fixed. So an
+        unfixable structural problem silently exited 0 under the old --fix
+        flag. I'm making self-heal the *default* mode, which made this much
+        more dangerous (every ordinary `make check` would now silently pass
+        over a real, unresolved catalog problem). Fixed by tracking
+        UNFIXABLE separately from STALE and forcing exit 2 whenever
+        UNFIXABLE is non-empty, in every mode — matching the "gate failure,
+        not a report of drift" semantics already used for fetch errors.
+        Reproduced the old bug against the actual prior script (not my
+        rewrite) to confirm it was real before fixing it — see the
+        "Regression proof" section below.
+
+        ## Verification
+
+        All commands run from /home/jfreeman/Coding/punt-labs/.tmp/wt-4wd2
+        unless noted.
+
+        ### shellcheck + make check
+
+          $ shellcheck -x -P SCRIPTDIR .bin/audit-catalog-pins.sh
+          (no output — clean)
+
+          $ make check   # before each of the two commits
+          ... shellcheck clean, markdownlint 0 issues, audit-catalog-pins.sh
+          all 7 repos OK, exit 0
+
+        ### All-current path is byte-identical to today's script
+
+        Extracted the actual prior-committed script (`git show
+        HEAD:.bin/audit-catalog-pins.sh`, from before my changes) into a
+        scratch root under .tmp/ with its own .bin/lib/portability.sh and a
+        copy of the worktree's current (all-OK) .docs/projects-catalog.md,
+        then compared its output against the new script run on the exact
+        same catalog file:
+
+          $ diff -u old-output-samefile.txt new-output2.txt
+          (exit 0 — zero differences)
+
+        Both exit 0. Confirmed the catalog file itself never moved either
+        run: `md5sum` cf686f5f62ac787651c8f2fc75e1bc85 and `stat mtime`
+        1788355113 identical before and after both invocations. (My first
+        attempt at this comparison ran the true old script against the
+        *primary* repo's .docs/projects-catalog.md, which is on a stale
+        branch with real unrelated drift — caught that it wasn't a fair
+        same-file comparison and redid it correctly against a shared,
+        known-current copy before treating the result as evidence.)
+
+        ### Doctored-pin scratch run — default (self-heal) mode
+
+        Built .tmp/wt-4wd2/scratch-selfheal/ (script + lib/portability.sh +
+        a copy of the current catalog), doctored the quarry pin back to a
+        known-stale value (**Version:** 3.0.3 / punt-labs/quarry/v3.0.3),
+        confirmed md5 5ba66f64108aac42dc1ee65e98438826 (i.e. genuinely
+        different from the current 14148-byte / cf686f5f... file), then ran
+        the script with no flags:
+
+          $ ./.bin/audit-catalog-pins.sh
+          FIXED quarry       pin: v3.0.3 -> v3.2.0   version: 3.0.3 -> 3.2.0
+          ...
+          fixed:   1
+            quarry
+          ############################################################
+          # 1 catalog pin(s) were auto-fixed — the working tree changed.
+          # Commit .docs/projects-catalog.md together with your current work.
+          ############################################################
+          exit_code=0
+
+          $ md5sum .docs/projects-catalog.md
+          cf686f5f62ac787651c8f2fc75e1bc85   # back to the real current value
+          $ diff -u <the real worktree catalog> <the fixed scratch catalog>
+          (exit 0 — identical)
+
+        ### Doctored-pin scratch run — --check-only mode
+
+        Re-copied the current catalog into the scratch dir, re-doctored the
+        same way (md5 5ba66f64... again, confirming a clean re-doctor), ran
+        --check-only:
+
+          $ ./.bin/audit-catalog-pins.sh --check-only
+          STALE quarry       pin=v3.0.3(latest=v3.2.0) version=3.0.3(latest=3.2.0)
+          ...
+          Run without --check-only to auto-fix stale pins, or bump each repo's release tag.
+          exit_code=1
+
+          $ md5sum .docs/projects-catalog.md
+          5ba66f64108aac42dc1ee65e98438826   # unchanged — zero writes
+
+        ### Regression proof for the fixed bug
+
+        Mangled biff's **Version:** line out of the catalog in the scratch
+        copy (structural drift, not a stale pin). New script, default mode:
+
+          $ ./.bin/audit-catalog-pins.sh
+          WARN  biff  Version line not found immediately above Install — cannot auto-fix, needs manual catalog repair
+          ...
+          1 pin(s) have a catalog structure problem no sed replace can fix: biff
+          exit_code=2
+
+        Same mangled file, run through the actual prior-committed script
+        (not my rewrite) with --fix, to confirm the bug was real before I
+        changed anything:
+
+          $ /path/to/true-old-script/.bin/audit-catalog-pins.sh --fix
+          WARN  biff  Version line not found immediately above Install
+          ...
+          old_fix_exit=0    <- the bug: silently "passed" with real drift unresolved
+
+        ## Cleanup
+
+        Scratch directories (.tmp/wt-4wd2/scratch-selfheal/,
+        .tmp/old-script-root/, .tmp/old-script.sh, .tmp/*-output*.txt) are
+        all under .tmp/, gitignored, and were never part of any commit.
+        `rm -rf` on them was denied by the sandbox's destructive-op guard;
+        left in place as harmless scratch — none of it is tracked (`git
+        status --porcelain` on the worktree stays clean after both
+        commits).
+
+        ## Write-set discipline
+
+        Touched only .bin/audit-catalog-pins.sh, Makefile, README.md, and
+        scratch files under .tmp/wt-4wd2/ (plus one shared scratch dir
+        directly under .tmp/ for the true-old-script comparison, which is
+        also gitignored and untracked — not part of the actual mission diff,
+        only used to generate comparison evidence). Did not touch
+        CHANGELOG.md or .bin/README.md, per the contract.
+    - mission: m-2026-09-02-007
+      round: 2
+      created_at: "2026-09-02T13:46:14Z"
+      author: adb
+      verdict: pass
+      confidence: 0.9
+      files_changed:
+        - path: .bin/audit-catalog-pins.sh
+          added: 205
+          removed: 19
+        - path: README.md
+          added: 16
+          removed: 0
+      evidence:
+        - name: shellcheck -x -P SCRIPTDIR .bin/audit-catalog-pins.sh (both commits)
+          status: pass
+        - name: make check green before each of the two round-2 commits
+          status: pass
+        - name: 'finding 1 (HIGH): post-fix re-verification — doctored-pin good path still reaches FIXED/exit 0 with correct restored content'
+          status: pass
+        - name: 'finding 2 (MEDIUM): REPOS-listed repo with Install line removed entirely -> WARN + exit 2 (was SKIP/exit 0)'
+          status: pass
+        - name: 'finding 3 (MEDIUM): Install line present but pin unparseable (extra path segment) -> WARN + exit 2, script completes and summarizes all 7 repos (pipefail guard proven, not a whole-script abort)'
+          status: pass
+        - name: 'finding 4 (cr): partial-drift fix (pin only) shows only the pin arrow, no no-op version arrow'
+          status: pass
+        - name: 'finding 5 (docs+args): --fix --check-only and --check-only --fix both rejected as usage error, exit 2'
+          status: pass
+        - name: 'CRITICAL (djb, exploited live): fake gh fixture returns tag ''v1.2.3&rm -rf /'' for one repo -> WARN + exit 2, catalog md5 unchanged, no injection'
+          status: pass
+        - name: 'transactional writes (djb MEDIUM + leader ruling): one legitimately-fixable repo + one unfixable repo in the same run -> run reports FIXED for the fixable one in stdout, but the real catalog file''s md5 never changes and that repo''s line on disk stays at its pre-run value, because the overall run still exits 2'
+          status: pass
+        - name: 'all-current path (real catalog): exit 0, catalog md5/mtime provably unchanged before and after the run, zero stray temp files'
+          status: pass
+        - name: 'doctored-pin good path re-verified after both round-2 commits: default mode -> FIXED + exit 0 + correct restored content; --check-only -> exit 1 + zero writes'
+          status: pass
+        - name: git push origin feat/catalog-self-refresh (both round-2 commits)
+          status: pass
+      prose: |
+        ## Summary
+
+        Two commits on feat/catalog-self-refresh (worktree .tmp/wt-4wd2),
+        addressing round-2 local review:
+
+          1. 7d250aa — the 5 findings the leader relayed by chat (outcome
+             verification + escaping, missing-Install-line UNFIXABLE,
+             unguarded pin-parse pipeline, no-op arrows, extra-args
+             rejection)
+          2. 99f7c38 — two additional requirements visible only in the
+             mission's own reflection log (`ethos mission show` /
+             `ethos mission reflections m-2026-09-02-007`), not in the
+             chat relay: a CRITICAL sed-injection finding from djb
+             ("exploited live") and a transactional-writes ruling. I read
+             the reflection log before starting (per "the mission contract
+             is the authoritative spec") and caught the gap between what
+             was relayed and what was actually recorded before writing any
+             code — flagging that discrepancy to the leader alongside this
+             result, same as the branch-deletion discrepancy in round 1.
+
+        A third commit, f481601, landed on this branch between my two
+        rounds — that one is the leader's, not mine: the CHANGELOG.md entry
+        and .bin/README.md row for this feature, which the contract
+        reserves to the leader. `git diff origin/main..HEAD` numstat
+        includes those two files as a result (the branch's history now
+        contains that commit); `git diff f481601..HEAD` isolates exactly
+        what round 2 changed on top of it, which is what files_changed
+        above reports.
+
+        ## Fixes, findings 1-5 (chat-relayed)
+
+        1. HIGH — FIXED/exit 0 were derived from "the sed ran," not "the sed
+           matched." An address-restricted sed s/// that doesn't match its
+           target line is silently a no-op, not an error. Added
+           extract_pinned_ref/extract_pinned_version-based re-verification
+           immediately after the sed calls: only report FIXED (and append
+           to the FIXED array) if the file, re-read, now actually shows the
+           target pin and version; any mismatch routes to UNFIXABLE instead.
+           Also added sed_escape_pattern/sed_escape_replacement (pure bash
+           parameter expansion, no subprocess) so a `|`/`&`/BRE-metachar in
+           an existing catalog value doesn't corrupt the sed command or its
+           output — defense in depth alongside the verification, which is
+           what actually closes the bug for every cause of a bad fix.
+        2. MEDIUM — a REPOS-listed repo with no Install line in the catalog
+           at all previously got "SKIP (no pin in catalog)" and exit 0.
+           REPOS is the explicit must-be-pinned list, so that's a missing
+           entry, not a legitimate skip. Now WARN + UNFIXABLE + exit 2, same
+           as the other structural-drift cases. (The separate "no releases"
+           SKIP path for repos with zero GitHub releases is unrelated and
+           untouched.)
+        3. MEDIUM — the stricter pin-parsing pipeline
+           (`grep -oE ".../[^/]+/install\.sh" | awk`) was unguarded under
+           set -e/pipefail. A loose install-line match whose pin doesn't
+           parse (e.g. an extra path segment) makes grep fail while awk
+           downstream still exits 0 — pipefail still aborts the WHOLE
+           script on that one malformed line, taking every other repo's
+           audit down with it and leaving no summary. Wrapped in
+           extract_pinned_ref() with `|| true`, matching the existing guard
+           style already used for the install-line-lookup grep; an empty
+           result now routes just that one repo to UNFIXABLE/exit 2.
+        4. cr — the FIXED line always showed both "pin: X -> Y" and
+           "version: A -> B" arrows even when only one field was actually
+           stale, printing a no-op arrow between identical values on a
+           partial-drift fix. Now gated on pin_ok/version_ok.
+        5. `case "${1:-}"` only ever inspected $1, so `--fix --check-only`
+           silently ran in mutating mode with the second flag dropped.
+           Added an explicit `$# -gt 1` check ahead of the case — any
+           more-than-one-arg invocation is now a usage error (exit 2) in
+           either flag order. README documents that --check-only can also
+           exit 2 (fetch errors, unfixable drift), not just 1.
+
+        ## Fixes, CRITICAL + transactional (reflection-log only)
+
+        CRITICAL (djb, exploited live) — a release tag is data from a
+        GitHub API response, not something this script controls. A tag
+        containing `&` fed into a sed replacement corrupts the catalog line
+        while the run still reports FIXED and exits 0. Added
+        tag_looks_like_a_version(): every tag is checked against a strict
+        `vX.Y.Z[-pre][+meta]` shape BEFORE it's used in any sed command;
+        anything else routes that repo to UNFIXABLE/exit 2 without touching
+        the file. This is the primary defense (rejects the whole class of
+        dangerous input up front); the escaping from finding 1 stays as a
+        second layer for values that predate this validation (the
+        pinned_ref/pinned_version already sitting in the catalog file,
+        which were never validated on their way in by anything).
+
+        Transactional writes (djb MEDIUM + leader ruling) — a failing run
+        could previously still leave partial edits behind: if repo C failed
+        after repos A and B were already fixed in place via direct
+        sed_inplace calls on the real file, A's and B's fixes stayed on
+        disk even though the overall run exited 2. Restructured so every
+        read and edit happens against WORK_FILE, a private `mktemp` copy
+        created next to the real catalog (same filesystem, so the final
+        commit can be a single atomic rename) with permissions explicitly
+        preserved via `cp -p` (mktemp's default mode is 600, which would
+        otherwise silently tighten the catalog's permissions on every
+        self-heal run). An EXIT trap discards WORK_FILE on every exit path.
+        The real .docs/projects-catalog.md is touched exactly once, via
+        `mv`, and only after the ENTIRE run finishes clean (zero fetch
+        errors, zero unfixable repos, every fix re-verified) — reached only
+        after every earlier failure path has already exited. On the
+        all-current path the mv is skipped entirely since nothing was
+        staged, preserving the round-1 "no mtime change when nothing needs
+        fixing" guarantee unchanged.
+
+        ## Verification
+
+        All commands run from /home/jfreeman/Coding/punt-labs/.tmp/wt-4wd2
+        unless noted; scratch work under .tmp/wt-4wd2/scratch-selfheal/.
+
+        ### shellcheck + make check
+
+          $ shellcheck -x -P SCRIPTDIR .bin/audit-catalog-pins.sh
+          (clean, both commits)
+          $ make check   # before each commit
+          ... shellcheck clean, markdownlint 0 issues, all 7 repos OK, exit 0
+
+        ### CRITICAL payload test (djb's exploit, reproduced against the fix)
+
+        Built a deterministic fake `gh` fixture
+        (scratch-selfheal/fake-bin/gh) that never touches the real GitHub
+        API — hardcodes all 7 repos' known-current tags except quarry,
+        which returns the literal payload `v1.2.3&rm -rf /`:
+
+          $ PATH="$(pwd)/fake-bin:${PATH}" ./.bin/audit-catalog-pins.sh
+          WARN  quarry  release tag "v1.2.3&rm -rf /" doesn't match the
+          expected vX.Y.Z shape — refusing to use it, needs manual
+          investigation
+          ...
+          exit_code=2
+
+          $ md5sum .docs/projects-catalog.md
+          cf686f5f62ac787651c8f2fc75e1bc85   # unchanged, matches the real file
+          $ grep -n quarry .docs/projects-catalog.md
+          ...install/punt-labs/quarry/v3.2.0/install.sh...   # original, uncorrupted
+
+        ### Transactional-writes test
+
+        Staged quarry to a legitimately-fixable stale state AND mangled
+        biff's Version: line (unfixable) in the same catalog copy:
+
+          $ md5sum .docs/projects-catalog.md
+          db0472fce7af184fbbef777f3de31abf   # pre-run
+
+          $ ./.bin/audit-catalog-pins.sh
+          FIXED quarry  pin: v3.0.3 -> v3.2.0   version: 3.0.3 -> 3.2.0
+          WARN  biff    Version line not found immediately above Install ...
+          ...
+          exit_code=2
+
+          $ md5sum .docs/projects-catalog.md
+          db0472fce7af184fbbef777f3de31abf   # IDENTICAL to pre-run
+          $ grep -n quarry .docs/projects-catalog.md
+          ...v3.0.3/install.sh...   # quarry's "FIXED" pin never actually landed on disk
+          $ ls .docs/
+          projects-catalog.md   # no stray WORK_FILE left behind
+
+        The run's own stdout claimed quarry was fixed, but the real file on
+        disk was never touched, because the run as a whole failed on biff.
+
+        ### Round-1 and round-2a scenarios re-verified after both commits
+
+        All still hold exactly as before: all-current path against the real
+        catalog (exit 0, md5 cf686f5f... and mtime unchanged, zero stray
+        temp files in .docs/); doctored-pin auto-fix (FIXED, exit 0,
+        restored content matches the real file's md5 exactly); doctored-pin
+        --check-only (STALE, exit 1, md5 unchanged); Install line present
+        but pin unparseable (WARN, exit 2, script still processes and
+        summarizes all 7 repos); Install line missing entirely (WARN, exit
+        2); `--fix --check-only` and `--check-only --fix` (usage error, exit
+        2, both orders); partial-drift fix showing only the changed field's
+        arrow.
+
+        ## Cleanup
+
+        Scratch state (.tmp/wt-4wd2/scratch-selfheal/, including the
+        fake-bin/gh fixture) stays under .tmp/, gitignored, never committed.
+        `git status --porcelain` on the worktree is clean after both
+        commits.
+
+        ## Write-set discipline
+
+        Touched only .bin/audit-catalog-pins.sh and README.md this round
+        (Makefile untouched — round 2 needed no Makefile changes), plus
+        scratch files under .tmp/wt-4wd2/scratch-selfheal/. Did not touch
+        CHANGELOG.md or .bin/README.md — those are the leader's commit
+        (f481601), already on the branch before I started this round.
