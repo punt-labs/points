@@ -10,3 +10,5 @@ does not duplicate project policy. Tool-specific setup remains in
 @.punt-labs/biff/CLAUDE.md
 @.punt-labs/ethos/CLAUDE.md
 @.punt-labs/punt/CLAUDE.md
+@.punt-labs/vox/CLAUDE.md
+@.punt-labs/beadle/CLAUDE.md
