@@ -40,7 +40,6 @@
 # broader or narrower .punt-labs/ethos/* rule survives rollout untouched.
 # This entry is only the minimal shared baseline for repos with no
 # custom policy of their own.
-.punt-labs/ethos/sessions/
 .punt-labs/ethos/missions/**/.lock
 .punt-labs/vox/ephemeral/
 .punt-labs/vox/vox.local.md
