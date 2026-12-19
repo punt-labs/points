@@ -201,8 +201,8 @@ push → wait for CI + Qodo + Bugbot + Copilot
   → repeat until clean → merge
 ```
 
-- **Qodo:** read authoritative structured state with `qodo read
-  pr-review-session findings --pr-url <url> --json`. Act only on a completed
+- **Qodo:** read authoritative structured state with the Qodo MCP
+  tool `get-pr-review-findings` (the PR URL). Act only on a completed
 review whose commit SHA equals the current PR head. Resolve valid findings in
 code; record dismissal only with explicit operator agreement.
 - **Cursor Bugbot:** require its external check to pass and address any linked
