@@ -86,7 +86,7 @@ exec "$bin/node" "$bin/../lib/markdownlint-cli2/node_modules/markdownlint-cli2/m
 SH
 chmod 0755 "$runtime/bin/markdownlint-cli2"
 
-archive=points-handoff-linux-amd64-v1.tar.gz
+archive=points-handoff-linux-amd64-v2.tar.gz
 LC_ALL=C tar --sort=name --format=gnu --mtime=@0 --numeric-owner --owner=0 --group=0 \
     --hard-dereference -C "$runtime" -cf - bin cache go lib licenses | gzip -n > "$output/$archive"
 (cd "$output" && sha256sum "$archive" | tee "$archive.sha256")
