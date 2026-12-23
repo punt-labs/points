@@ -37,7 +37,7 @@ jobs:
           sudo unshare --net --setuid "$(id -u)" --setgid "$(id -g)" -- \
             /usr/bin/bash scripts/smoke-handoff-runtime.sh "$RUNNER_TEMP/runtime-assets"
       - name: Verify runtime release notes
-        run: bash scripts/handoff-runtime/render-release-notes.sh "$RUNNER_TEMP/runtime-assets/points-handoff-linux-amd64-v1.tar.gz"
+        run: bash scripts/handoff-runtime/render-release-notes.sh "$RUNNER_TEMP/runtime-assets/points-handoff-linux-amd64-v2.tar.gz"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: runtime-linux-amd64
@@ -48,7 +48,7 @@ jobs:
   publish:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     needs: build
-    concurrency: handoff-runtime-v1-release
+    concurrency: handoff-runtime-v2-release
     permissions:
       contents: write
     runs-on: ubuntu-24.04
@@ -66,8 +66,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag=handoff-runtime-v1
-          asset=points-handoff-linux-amd64-v1.tar.gz
+          tag=handoff-runtime-v2
+          asset=points-handoff-linux-amd64-v2.tar.gz
           sha256sum --check "$asset.sha256"
           existing_tag=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag" \
             --jq ".[] | select(.ref == \"refs/tags/$tag\") | .ref")
