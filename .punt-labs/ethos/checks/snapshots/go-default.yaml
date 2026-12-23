@@ -4,7 +4,7 @@
 checks:
   full-gate:
     profile: linux-worktree-v1
-    epoch: points-linux-amd64-v1
+    epoch: points-linux-amd64-v2
     sources: {mode: worktree}
     system:
       # The worktree runner is expected to key these host binaries separately
@@ -15,9 +15,9 @@ checks:
         linux-amd64:
           # Run ethos handoff fetch-runtime before handoff; the gate never downloads.
           # A Darwin pin needs a native runtime and separate parity proof.
-          bundle: points-handoff-linux-amd64-v1.tar.gz
-          url: https://github.com/punt-labs/points/releases/download/handoff-runtime-v1/points-handoff-linux-amd64-v1.tar.gz
-          sha256: "174ba04c1be1731d35fa6b7fb3b4c8b75b297983b439cdb185f30c11960ec06b"
+          bundle: points-handoff-linux-amd64-v2.tar.gz
+          url: https://github.com/punt-labs/points/releases/download/handoff-runtime-v2/points-handoff-linux-amd64-v2.tar.gz
+          sha256: "5927f22e2ec08883c509655f7baed560b9678f509195375614bff1553127184c"
           # Node 22 and markdownlint-cli2 come from {runtime}/bin, not system.tools.
           # make markdownlint finds the bundled CLI before its online npx fallback.
           path: ["{runtime}/go/bin", "{runtime}/bin"]
