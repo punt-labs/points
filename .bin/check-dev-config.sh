@@ -89,7 +89,8 @@ test "$actual_mcp" = "$expected_mcp" ||
 
 # `biff enable` renders the watched list from every workflow's name: field, so
 # the list may name more workflows than these two; CI and Security must be in it.
-biff_watched=$(grep -E '^[[:space:]]*workflows:[[:space:]]*\[' .github/workflows/biff-notify.yml || true)
+# Only the bracketed list counts: a name in a trailing YAML comment is not watched.
+biff_watched=$(sed -nE 's/^[[:space:]]*workflows:[[:space:]]*\[([^]#]*)\].*/\1/p' .github/workflows/biff-notify.yml)
 for workflow in CI Security; do
   grep -Fq "\"$workflow\"" <<<"$biff_watched" ||
     fail 'Biff notifications must watch both CI and Security workflows'
