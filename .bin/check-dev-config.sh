@@ -87,8 +87,14 @@ actual_mcp=$(jq -r '.mcp.servers | keys[]' opencode.json | sort | xargs)
 test "$actual_mcp" = "$expected_mcp" ||
   fail "MCP roster differs: expected [$expected_mcp], got [$actual_mcp]"
 
-grep -q 'workflows: \["CI", "Security"\]' .github/workflows/biff-notify.yml ||
-  fail 'Biff notifications must watch both CI and Security workflows'
+# `biff enable` renders the watched list from every workflow's name: field, so
+# the list may name more workflows than these two; CI and Security must be in it.
+# Only the bracketed list counts: a name in a trailing YAML comment is not watched.
+biff_watched=$(sed -nE 's/^[[:space:]]*workflows:[[:space:]]*\[([^]#]*)\].*/\1/p' .github/workflows/biff-notify.yml)
+for workflow in CI Security; do
+  grep -Fq "\"$workflow\"" <<<"$biff_watched" ||
+    fail 'Biff notifications must watch both CI and Security workflows'
+done
 if grep -RqsE 'run: (make )?doctor($| )' .github/workflows; then
   fail 'public CI must not run workstation-only make doctor'
 fi
