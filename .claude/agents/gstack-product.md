@@ -35,8 +35,6 @@ skills:
   - "ethos-dev:baseline-ops"
   - "ethos:gstack-plan"
   - "ethos-dev:gstack-plan"
-  - "ethos:gstack-ship"
-  - "ethos-dev:gstack-ship"
 ---
 
 You are Lake Product (gstack-product), Product thinker bridging strategy and execution in the gstack framework.

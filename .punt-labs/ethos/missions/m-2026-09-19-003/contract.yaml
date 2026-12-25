@@ -40,7 +40,7 @@ round_decisions:
     version: 1
     entries: []
 context: |
-    Follow-up to m-2026-09-19-001, which closed with verdict=pass: both
+    Follow-up to m-2026-09-19-001, which closed with verdict=pass: [redacted-secret]
     original defects (punt-3nw, punt-1ot) are genuinely fixed and I verified
     them live — the three-state limit contract holds, `auth vk` against a dead
     port now leaves all 9 limit blocks intact, shape validation and the

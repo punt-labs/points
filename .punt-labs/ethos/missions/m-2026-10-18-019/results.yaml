@@ -278,7 +278,7 @@ results:
 
            ```text
            GET <deployment-root>/v1/models
-           Authorization: Bearer <BIFROST_VK>
+           Authorization: Bearer [redacted-secret]
            ```
 
         5. Accept only a successful bounded catalog response with a top-level object containing `data`, an array of objects with string `id` fields.
@@ -307,7 +307,7 @@ results:
               "env": ["BIFROST_VK"],
               "settings": {
                 "baseURL": "R/openai/v1",
-                "apiKey": "{env:BIFROST_VK}"
+                "apiKey": "[redacted-secret]"
               },
               "models": {
                 "M": {
@@ -533,7 +533,7 @@ results:
         Example:
 
         ```text
-        /home/operator/.config/opencode/opencode.json.points.bak
+        ~[redacted-user]/.config/opencode/opencode.json.points.bak
         ```
 
         No timestamps, suffix search, content-hash reuse, automatic rotation, or overwrite flag.
@@ -1085,7 +1085,7 @@ results:
         15. **Selected-route establishment:** preconditions plus unconstrained effects establish coherence without assuming the result.
         16. **Refusal totality/exclusivity:** every typed request has a defined success/refusal classification.
         17. **Verify totality/exclusivity:** every observation/probe combination passes or fails, never both.
-        18. **No local-only verification pass:** local coherence or `notRun` alone cannot establish full verify success.
+        18. **No local-only verification pass:[redacted-secret] local coherence or `notRun` alone cannot establish full verify success.
         19. **Exact fixture exclusion:** a same-provider unsupported model is refused.
         20. **Registration preservation:** A→B selects B and retains A’s existing native registration.
         21. **Subscription eligibility:** no non-Claude harness can use `subauth`.

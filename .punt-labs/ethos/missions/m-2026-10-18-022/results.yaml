@@ -263,7 +263,7 @@ results:
 
            ```text
            GET R/v1/models
-           Authorization: Bearer <BIFROST_VK>
+           Authorization: Bearer [redacted-secret]
            ```
 
         4. Require a successful bounded response with an object root and `data`, an array of objects having string `id` fields.
@@ -298,7 +298,7 @@ results:
               "env": ["BIFROST_VK"],
               "settings": {
                 "baseURL": "R/openai/v1",
-                "apiKey": "{env:BIFROST_VK}"
+                "apiKey": "[redacted-secret]"
               },
               "models": {
                 "M": {

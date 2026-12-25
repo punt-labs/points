@@ -37,8 +37,6 @@ skills:
   - "ethos-dev:baseline-ops"
   - "ethos:gstack-ship"
   - "ethos-dev:gstack-ship"
-  - "ethos:gstack-plan"
-  - "ethos-dev:gstack-plan"
 hooks:
   PostToolUse:
     - matcher: "Write|Edit"
