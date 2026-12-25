@@ -93,7 +93,7 @@ results:
 
         ## Verification
 
-        All commands run from ~[redacted-user]/Coding/punt-labs/.tmp/wt-4wd2
+        All commands run from /home/jfreeman/Coding/punt-labs/.tmp/wt-4wd2
         unless noted.
 
         ### shellcheck + make check
@@ -350,7 +350,7 @@ results:
 
         ## Verification
 
-        All commands run from ~[redacted-user]/Coding/punt-labs/.tmp/wt-4wd2
+        All commands run from /home/jfreeman/Coding/punt-labs/.tmp/wt-4wd2
         unless noted; scratch work under .tmp/wt-4wd2/scratch-selfheal/.
 
         ### shellcheck + make check

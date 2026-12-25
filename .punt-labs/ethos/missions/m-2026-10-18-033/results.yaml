@@ -38,7 +38,7 @@ results:
       open_questions:
         - Is the defect in the assembled validator reverse-binding logic or the synthetic fixture expectation for external-final launch failure with a missing pair?
       prose: |
-        Full validated worker artifact: .tmp/mission033-round2.md from session ses_eac77cb20ffeWhIZO3T1cexM5Z. Evidence root remains immutable in the merged-main synthetic worktree at ~[redacted-user]/Coding/personal/.tmp/opencode/points-synthetic-worker/.tmp/mission032/synthetic-round1. Verification correctly fails because no aggregate report was published.
+        Full validated worker artifact: .tmp/mission033-round2.md from session ses_eac77cb20ffeWhIZO3T1cexM5Z. Evidence root remains immutable in the merged-main synthetic worktree at /home/jfreeman/Coding/personal/.tmp/opencode/points-synthetic-worker/.tmp/mission032/synthetic-round1. Verification correctly fails because no aggregate report was published.
     - mission: m-2026-10-18-033
       round: 3
       created_at: "2026-10-19T10:42:26Z"

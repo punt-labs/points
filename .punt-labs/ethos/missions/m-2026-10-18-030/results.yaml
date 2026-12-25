@@ -69,7 +69,7 @@ results:
         - `.tmp/mission026/init-single.out`
         - `.tmp/proz-topology.tex` and `.tmp/proz-topology.out`
         - `DESIGN.md`, `docs/adr/0007-formal-spec-as-design-source.md`, `internal/doc.go`
-        - Installed ProZ documentation: `~[redacted-user]/Applications/ProB/tcl/proz_summary.txt`.
+        - Installed ProZ documentation: `/home/jfreeman/Applications/ProB/tcl/proz_summary.txt`.
 
         The spec and ADR require preserving the modeled semantics; the implementation remains downstream of formal acceptance. Nothing in this diagnostic authorizes product work.
 

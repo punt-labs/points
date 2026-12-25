@@ -77,9 +77,9 @@ results:
           - `docs/adr/0004-multi-source-per-harness-routing.md`
         - `docs/WORKFLOW.md`, the incremental-delivery skill, `Makefile`, `cmd/points/main.go`, `internal/doc.go`, and the existing native-provider/catalog pattern in `.bin/check-live-models.sh`.
         - Installed ProB documentation, particularly:
-          - `~[redacted-user]/Applications/ProB/tcl/proz_summary.txt`
-          - `~[redacted-user]/Applications/ProB/tcl/ltl_summary.txt`
-          - `~[redacted-user]/Applications/ProB/tcl/ctl_summary.txt`
+          - `/home/jfreeman/Applications/ProB/tcl/proz_summary.txt`
+          - `/home/jfreeman/Applications/ProB/tcl/ltl_summary.txt`
+          - `/home/jfreeman/Applications/ProB/tcl/ctl_summary.txt`
 
         The working diff reports five modified files, 2,698 insertions and 248 deletions. This mission made no edits.
 
@@ -1270,7 +1270,7 @@ results:
         Use the installed executable:
 
         ```sh
-        PROB=~[redacted-user]/Applications/ProB/probcli
+        PROB=/home/jfreeman/Applications/ProB/probcli
         OUT=.tmp/mission026
         ```
 
@@ -1850,7 +1850,7 @@ results:
         - The relevant accepted normalizer contract in `.tmp/mission023-design.md`.
         - `internal/doc.go` and `cmd/points/main.go`.
         - Installed ProB documentation:
-          - `~[redacted-user]/Applications/ProB/README`
+          - `/home/jfreeman/Applications/ProB/README`
           - `tcl/proz_summary.txt`
           - `tcl/prob_summary.txt`
           - `tcl/ltl_summary.txt`
@@ -3906,8 +3906,8 @@ results:
         The leader must execute and retain:
 
         ```sh
-        ~[redacted-user]/Applications/ProB/probcli -version
-        ~[redacted-user]/Applications/ProB/probcli -help
+        /home/jfreeman/Applications/ProB/probcli -version
+        /home/jfreeman/Applications/ProB/probcli -help
         ```
 
         Validate these option spellings against that installed help:
@@ -3953,9 +3953,9 @@ results:
           label=$1
           shift
           printf '%s\n' "$label"
-          printf '%q ' ~[redacted-user]/Applications/ProB/probcli "$@"
+          printf '%q ' /home/jfreeman/Applications/ProB/probcli "$@"
           printf '\n'
-          ~[redacted-user]/Applications/ProB/probcli "$@"
+          /home/jfreeman/Applications/ProB/probcli "$@"
         }
         ```
 

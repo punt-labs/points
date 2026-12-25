@@ -599,7 +599,7 @@ results:
                         if value is not None and not record["valuation_valid"]:
                             e.bad(vp, "invalid_or_incomplete_valuation")
 
-                        phase_pass = [redacted-secret]
+                        phase_pass = {
                             "init": "INIT_PASS",
                             "invariant": "INVARIANT_PASS",
                         }
@@ -1761,8 +1761,8 @@ results:
         Approved installation candidates are:
 
         ```text
-        ~[redacted-user]/Applications/ProB/probcli
-        ~[redacted-user]/Applications/ProB/lib/fuzz
+        /home/jfreeman/Applications/ProB/probcli
+        /home/jfreeman/Applications/ProB/lib/fuzz
         ```
 
         The approval contains their **resolved absolute paths, SHA-256 hashes, and regular-file identities**. No hash is invented in this artifact.
@@ -1792,8 +1792,8 @@ results:
         FROZEN = ROOT / "frozen-inputs.json"
 
         CANDIDATES = {
-            "probcli": Path("~[redacted-user]/Applications/ProB/probcli"),
-            "fuzz": Path("~[redacted-user]/Applications/ProB/lib/fuzz"),
+            "probcli": Path("/home/jfreeman/Applications/ProB/probcli"),
+            "fuzz": Path("/home/jfreeman/Applications/ProB/lib/fuzz"),
         }
         STAT_KEYS = (
             "dev", "ino", "mode", "uid", "gid", "size", "mtime_ns", "ctime_ns",
@@ -1992,7 +1992,7 @@ results:
 
         def begin_supervision(attempt, name):
             private_parent(LEDGER)
-            token = [redacted-secret]
+            token = uuid.uuid4().hex
             started = LEDGER / (token + ".started.json")
             xjson(started, {
                 "attempt": str(attempt), "name": name, **stamp(),
@@ -2708,7 +2708,7 @@ results:
                             if h is not None and pc["specimen_sha256"] != h:
                                 e.bad(pcp, "phase_specimen_hash")
 
-                            expected_pass = [redacted-secret]
+                            expected_pass = (
                                 "INIT_PASS" if phase == "init" else "INVARIANT_PASS"
                             )
                             if pc["classification"] == expected_pass:

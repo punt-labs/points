@@ -146,9 +146,9 @@ results:
         Result:
 
         ```text
-        "~[redacted-user]/go/bin/golangci-lint" run ./...
+        "/home/jfreeman/go/bin/golangci-lint" run ./...
         0 issues.
-        "~[redacted-user]/go/bin/golangci-lint" fmt --diff
+        "/home/jfreeman/go/bin/golangci-lint" fmt --diff
         go test -race -count=1 ./...
         ok  	github.com/punt-labs/points/cmd/points	1.017s
         ?   	github.com/punt-labs/points/internal	[no test files]
@@ -156,7 +156,7 @@ results:
         Finding: **/*.md !node_modules !.punt-labs !node_modules/** !.tmp/** !**/copilot-session-*.md !.claude/agents/** !.punt-labs/ethos/agents/**
         Linting: 49 file(s)
         Summary: 0 error(s)
-        "~[redacted-user]/go/bin/actionlint" .github/workflows/*.yml
+        "/home/jfreeman/go/bin/actionlint" .github/workflows/*.yml
         ./.bin/check-ethos-evaluator-models.sh
         ```
 
@@ -167,14 +167,14 @@ results:
         The installed executable was located at:
 
         ```text
-        ~[redacted-user]/Applications/ProB/probcli
+        /home/jfreeman/Applications/ProB/probcli
         ```
 
         Every attempted invocation was rejected by the execution environment before ProB started, including:
 
         ```text
         probcli -version
-        ~[redacted-user]/Applications/ProB/probcli -version
+        /home/jfreeman/Applications/ProB/probcli -version
         ./probcli -version
         PATH="$HOME/Applications/ProB:$PATH" probcli -version
         ```
@@ -226,7 +226,7 @@ results:
         Continue mission round 1 or issue a correction round with execution access to the installed ProB distribution. Do not close `points-yy5.1.4` and do not begin product Go implementation until ProB verification, final gates, and workspace cleanup are complete.
 
         Leader follow-up evidence:
-        - `~[redacted-user]/Applications/ProB/probcli -version` reports ProB 1.15.1-final.
+        - `/home/jfreeman/Applications/ProB/probcli -version` reports ProB 1.15.1-final.
         - `probcli docs/spec/points.current.spec.tex -cbc_assertions -strict` passes.
         - `probcli docs/spec/points.target.spec.tex -cbc_assertions -strict -global_time_out 120000` fails while loading after fuzz AST generation with `load_main_file` and one error.
         - Final `make spec`, `make check`, and `git diff --check` pass.
@@ -397,9 +397,9 @@ results:
         Result:
 
         ```text
-        "~[redacted-user]/go/bin/golangci-lint" run ./...
+        "/home/jfreeman/go/bin/golangci-lint" run ./...
         0 issues.
-        "~[redacted-user]/go/bin/golangci-lint" fmt --diff
+        "/home/jfreeman/go/bin/golangci-lint" fmt --diff
         go test -race -count=1 ./...
         ok  	github.com/punt-labs/points/cmd/points	1.013s
         ?   	github.com/punt-labs/points/internal	[no test files]
@@ -407,7 +407,7 @@ results:
         Finding: **/*.md !node_modules !.punt-labs !node_modules/** !.tmp/** !**/copilot-session-*.md !.claude/agents/** !.punt-labs/ethos/agents/**
         Linting: 49 file(s)
         Summary: 0 error(s)
-        "~[redacted-user]/go/bin/actionlint" .github/workflows/*.yml
+        "/home/jfreeman/go/bin/actionlint" .github/workflows/*.yml
         ./.bin/check-ethos-evaluator-models.sh
         ```
 
@@ -602,9 +602,9 @@ results:
         Output:
 
         ```text
-        "~[redacted-user]/go/bin/golangci-lint" run ./...
+        "/home/jfreeman/go/bin/golangci-lint" run ./...
         0 issues.
-        "~[redacted-user]/go/bin/golangci-lint" fmt --diff
+        "/home/jfreeman/go/bin/golangci-lint" fmt --diff
         go test -race -count=1 ./...
         ok  	github.com/punt-labs/points/cmd/points	1.016s
         ?   	github.com/punt-labs/points/internal	[no test files]
@@ -612,7 +612,7 @@ results:
         Finding: **/*.md !node_modules !.punt-labs !node_modules/** !**/copilot-session-*.md !.claude/agents/** !.punt-labs/ethos/agents/**
         Linting: 49 file(s)
         Summary: 0 error(s)
-        "~[redacted-user]/go/bin/actionlint" .github/workflows/*.yml
+        "/home/jfreeman/go/bin/actionlint" .github/workflows/*.yml
         ./.bin/check-ethos-evaluator-models.sh
         ```
 
