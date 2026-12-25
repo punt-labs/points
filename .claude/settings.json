@@ -3,16 +3,19 @@
     "allow": [
       "Bash(claude mcp:*)",
       "Bash(claude plugin:*)",
+      "Bash(ethos:*)",
       "Bash(gh:*)",
       "Bash(git:*)",
       "Bash(grep:*)",
       "Bash(make:*)",
       "Bash(shellcheck:*)",
       "Bash(tail:*)",
+      "Skill(ethos:*)",
       "mcp__context7__*",
       "mcp__github__*",
       "mcp__GitLab__*",
       "mcp__linear__*",
+      "mcp__plugin_ethos_self__*",
       "mcp__rider__*"
     ],
     "ask": [
