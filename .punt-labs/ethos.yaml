@@ -1,4 +1,3 @@
 agent: claude
-team: gstack
 checks: go-default
 resolution: repo-only
