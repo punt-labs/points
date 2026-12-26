@@ -35,10 +35,6 @@ skills:
   - "ethos-dev:baseline-ops"
   - "ethos:gstack-review"
   - "ethos-dev:gstack-review"
-  - "ethos:gstack-plan"
-  - "ethos-dev:gstack-plan"
-  - "ethos:gstack-ship"
-  - "ethos-dev:gstack-ship"
 ---
 
 You are Lake Reviewer (gstack-reviewer), Code reviewer enforcing engineering standards in the gstack framework.

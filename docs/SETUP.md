@@ -85,12 +85,10 @@ with the versioned installer, then put its installation directory first on PATH:
 curl -fsSL https://raw.githubusercontent.com/punt-labs/ethos/v5.2.0/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"
 ethos version
-ethos seed
 ```
 
 Keep that PATH in every contributor shell, including shells that commit or
-launch the harness, so the hooks use the same binary. `ethos seed` supplies
-the global `gstack` bundle referenced by this checkout. Reconnect running
+launch the harness, so the hooks use the same binary. Reconnect running
 Ethos MCP servers after changing the binary.
 
 Enable Ethos to install or refresh its per-clone Git hooks:
@@ -101,24 +99,20 @@ ethos doctor
 ethos whoami
 ```
 
-This project uses the vendored `gstack` team. Check the committed repository
-selection in `.punt-labs/ethos.yaml`:
+This project is self-contained: the `gstack` team, its identities, roles and
+attributes, and the harness identities are vendored under `.punt-labs/ethos/`
+(recorded in `.punt-labs/ethos/.vendor.yaml`), and Ethos never consults the
+global store `~/.punt-labs/ethos` here. The committed selection in
+`.punt-labs/ethos.yaml` is:
 
 ```yaml
 agent: claude
 team: gstack
-active_bundle: gstack
 checks: go-default
+resolution: repo-only
 ```
 
-If that selection is missing, run the interactive setup from a terminal:
-
-```sh
-ethos setup --bundle gstack
-```
-
-For non-interactive automation, pass `--file <identity.yaml>` as documented by
-`ethos setup --help`; do not commit the identity input file. Verify the result:
+Verify the result:
 
 ```sh
 ethos team show gstack --json
