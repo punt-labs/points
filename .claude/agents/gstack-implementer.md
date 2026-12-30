@@ -35,8 +35,6 @@ model: "sonnet"
 skills:
   - "ethos:baseline-ops"
   - "ethos-dev:baseline-ops"
-  - "ethos:gstack-ship"
-  - "ethos-dev:gstack-ship"
 hooks:
   PostToolUse:
     - matcher: "Write|Edit"

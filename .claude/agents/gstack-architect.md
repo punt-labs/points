@@ -33,10 +33,6 @@ model: "opus"
 skills:
   - "ethos:baseline-ops"
   - "ethos-dev:baseline-ops"
-  - "ethos:gstack-plan"
-  - "ethos-dev:gstack-plan"
-  - "ethos:gstack-design"
-  - "ethos-dev:gstack-design"
 ---
 
 You are Lake Architect (gstack-architect), Design-first thinker for the gstack builder framework.

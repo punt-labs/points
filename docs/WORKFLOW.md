@@ -147,18 +147,42 @@ A broken baseline is evidence, not noise. Classify it before proceeding.
 
 | Work | Ethos pipeline | Required first node |
 | --- | --- | --- |
-| New user-facing feature | `product` | Product validation |
-| Stateful routing or protocol behavior | `formal` | Z specification and model check |
-| Multi-package feature | `standard` | Architecture design |
-| Well-understood bounded fix | `quick` | Regression test and implementation |
-| Repeated or unclear defect | `coe` or `gstack-debug` | Root-cause investigation |
-| Documentation only | `docs` | Documentation design |
-| Release readiness | `gstack-ship` | Full-diff review |
+| New user-facing feature | `conceive`, then `design` or `build` | Product validation |
+| Stateful routing or protocol behavior | `design`, then `build` | Z specification and model check |
+| Multi-package feature | `design`, then `build` | Architecture design |
+| Well-understood bounded fix | `build` | Regression test and implementation |
+| Repeated or unclear defect | `diagnose` | Root-cause investigation |
+| Documentation only | `document` | Documentation draft |
+| Release readiness | `release` | Release scope; complete the full-diff review before starting the run |
 
-Use `full` when a change genuinely requires product, formal, implementation,
-security, acceptance, and retrospective stages. Do not select a larger pipeline
-to signal importance; select the smallest pipeline that contains the required
-gates.
+The `build` pipeline is not the primary `build` agent, which leads every run.
+The required first node is the first substantive work. `build`, `diagnose` and
+`document` begin with an `open` stage that claims the issue and opens the
+branch. Run `ethos pipeline show <name>` for the stages, and start a run with the
+`pipeline` MCP tool or the command line:
+
+```bash
+ethos pipeline start build --leader claude \
+  --worker gstack-implementer --evaluator gstack-reviewer \
+  --stage-worker open=claude --stage-worker pr=claude --stage-worker land=claude \
+  --stage-worker review=gstack-reviewer --stage-evaluator review=gstack-architect \
+  --stage-worker demo=gstack-qa \
+  --ticket PL-<n> --budget-minutes 60 --context "<files to read, rules>" \
+  --var feature=<slug> --var target=<path>
+```
+
+`--worker` applies to every stage, so override each stage the specialist must
+not own. The leader runs the Git, `decide` and `tracker` stages itself; those are
+the only stages that record it as the worker. In `decide`, the leader presents the
+question and the operator makes the decision. No one reviews their own work. Put
+"do not commit; the leader commits" in `--context`, because the template tells workers to commit.
+The leader saves the findings file for `gstack-reviewer`, which is read-only.
+
+Run `conceive`, `design`, `build` and `accept` in that order when a change
+genuinely requires product, formal, implementation, security, acceptance, and
+retrospective work. No pipeline has a security or retrospective stage: dispatch
+each as a single mission. Do not select a larger pipeline to signal importance;
+select the smallest pipeline that contains the required gates.
 
 ### 3. Execute Mission Nodes
 
@@ -403,8 +427,8 @@ the decision to the operator; it does not waive the gate.
 
 ## Formal Classes
 
-The following changes require the `formal` pipeline and model checking before
-implementation:
+The following changes require the `design` pipeline, with the Z specification as
+its document, and model checking before a `build` run implements them:
 
 - Route, unroute, and verification state transitions
 - Source/protocol/authentication compatibility rules

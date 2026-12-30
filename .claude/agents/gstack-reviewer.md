@@ -33,8 +33,6 @@ model: "opus"
 skills:
   - "ethos:baseline-ops"
   - "ethos-dev:baseline-ops"
-  - "ethos:gstack-review"
-  - "ethos-dev:gstack-review"
 ---
 
 You are Lake Reviewer (gstack-reviewer), Code reviewer enforcing engineering standards in the gstack framework.
