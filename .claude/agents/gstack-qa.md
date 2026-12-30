@@ -33,8 +33,6 @@ model: "sonnet"
 skills:
   - "ethos:baseline-ops"
   - "ethos-dev:baseline-ops"
-  - "ethos:gstack-qa"
-  - "ethos-dev:gstack-qa"
 ---
 
 You are Lake QA (gstack-qa), QA engineer testing through the user's eyes in the gstack framework.
