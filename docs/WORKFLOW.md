@@ -153,7 +153,7 @@ A broken baseline is evidence, not noise. Classify it before proceeding.
 | Well-understood bounded fix | `build` | Regression test and implementation |
 | Repeated or unclear defect | `diagnose` | Root-cause investigation |
 | Documentation only | `document` | Documentation draft |
-| Release readiness | `release` | Full-diff review, before the run starts |
+| Release readiness | `release` | Release scope; complete the full-diff review before starting the run |
 
 The `build` pipeline is not the primary `build` agent, which leads every run.
 The required first node is the first substantive work. `build`, `diagnose` and
@@ -173,9 +173,9 @@ ethos pipeline start build --leader claude \
 
 `--worker` applies to every stage, so override each stage the specialist must
 not own. The leader runs the Git, `decide` and `tracker` stages itself; those are
-the only stages that record it as the worker. In `decide`, the operator rules and
-the leader puts the question. No one reviews their own work. Put "do not commit;
-the leader commits" in `--context`, because the template tells workers to commit.
+the only stages that record it as the worker. In `decide`, the leader presents the
+question and the operator makes the decision. No one reviews their own work. Put
+"do not commit; the leader commits" in `--context`, because the template tells workers to commit.
 The leader saves the findings file for `gstack-reviewer`, which is read-only.
 
 Run `conceive`, `design`, `build` and `accept` in that order when a change
