@@ -164,9 +164,19 @@ branch. Run `ethos pipeline show <name>` for the stages, and start a run with th
 ```bash
 ethos pipeline start build --leader claude \
   --worker gstack-implementer --evaluator gstack-reviewer \
+  --stage-worker open=claude --stage-worker pr=claude --stage-worker land=claude \
+  --stage-worker review=gstack-reviewer --stage-evaluator review=gstack-architect \
+  --stage-worker demo=gstack-qa \
   --ticket PL-<n> --budget-minutes 60 --context "<files to read, rules>" \
   --var feature=<slug> --var target=<path>
 ```
+
+`--worker` applies to every stage, so override each stage the specialist must
+not own. The leader runs the Git, `decide` and `tracker` stages itself; those are
+the only stages that record it as the worker. In `decide`, the operator rules and
+the leader puts the question. No one reviews their own work. Put "do not commit;
+the leader commits" in `--context`, because the template tells workers to commit.
+The leader saves the findings file for `gstack-reviewer`, which is read-only.
 
 Run `conceive`, `design`, `build` and `accept` in that order when a change
 genuinely requires product, formal, implementation, security, acceptance, and
